@@ -1,0 +1,5 @@
+<%- include('top') %>
+<header class="title"><h1>Users</h1><div class="actions"><button class="btn main" type="button" data-user='{"role":"editor"}'>Add user</button></div></header>
+<table class="list"><thead><tr><th>Name</th><th>Email</th><th class="mid">Role</th><th class="date">Last login</th></tr></thead><tbody><% rows.forEach((u) => { %><tr><td class="name"><div><strong><%= u.name %></strong><% if (u.id === user.id) { %><span class="tag">You</span><% } %><div class="row-acts"><button data-user='<%= JSON.stringify({ id: u.id, name: u.name, email: u.email, role: u.role }) %>'>Edit</button><% if (u.id !== user.id) { %><button data-remove="/users/<%= u.id %>" data-ask="Delete <%= u.name %>? Their posts will move to you.">Delete</button><% } %></div></div></td><td><%= u.email %></td><td class="mid"><%= roles[u.role] %></td><td class="date"><%= u.last_login ? showDate(u.last_login, 'medium') : 'Never' %></td></tr><% }) %></tbody></table>
+<dl class="roles"><% Object.entries(roleHelp).forEach(([key, text]) => { %><dt><%= roles[key] %></dt><dd><%= text %></dd><% }) %></dl>
+<%- include('bottom') %>

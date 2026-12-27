@@ -1,0 +1,32 @@
+<% const titles = { setup: 'Create your account', login: 'Log in', forgot: 'Forgot your password?', reset: 'Choose a new password' }; const title = titles[screen]; %>
+<%- include('head', { title }) %>
+<body class="door">
+<main>
+  <p class="door-brand"><%= site.name %></p>
+  <h1><%= title %></h1>
+  <% if (screen === 'setup') { %><p>This is the administrator of the site. You can add more people later.</p><% } %>
+  <% if (note) { %><p class="note" role="status"><%= note %></p><% } %>
+  <% if (error) { %><p class="wrong" role="alert"><%= error %></p><% } %>
+  <% const field = (name, label, type, auto, extra = '') => { %>
+  <label class="f"><span><%= label %></span><input name="<%= name %>" type="<%= type %>" autocomplete="<%= auto %>" value="<%= type === 'password' ? '' : values[name] || '' %>" required <%- extra %><% if (errors[name]) { %> aria-invalid="true"<% } %>><% if (errors[name]) { %><small class="wrong"><%= errors[name] %></small><% } %></label>
+  <% }; %>
+  <% if (screen === 'forgot' && !mailReady) { %>
+  <p>Email is not set up on this site, so reset your password on the computer that runs it. Open a terminal in the project folder and run:</p>
+  <pre>npm run admin:password -- you@example.com</pre>
+  <p>Another administrator can also change it for you under Users.</p>
+  <% } else { %>
+  <form method="post" action="/admin/<%= screen %><%= token ? `/${token}` : '' %>">
+    <% if (screen === 'setup') { %>
+    <% if (needCode) { field('code', 'Setup code', 'text', 'off'); %><p class="help">It is shown in the terminal or log where the site was started.</p><% } %>
+    <% field('name', 'Your name', 'text', 'name', 'maxlength="120"'); } %>
+    <% if (screen !== 'reset') field('email', 'Email', 'email', 'username', 'maxlength="190"'); %>
+    <% if (screen !== 'forgot') field('password', screen === 'login' ? 'Password' : 'Password, at least 10 characters', 'password', screen === 'login' ? 'current-password' : 'new-password', screen === 'login' ? '' : 'minlength="10"'); %>
+    <% if (screen === 'login') { %><input type="hidden" name="next" value="<%= next %>"><label class="tick"><input type="checkbox" name="remember"> Stay logged in for 30 days</label><% } %>
+    <button class="btn main"><%= { setup: 'Create account', login: 'Log in', forgot: 'Email me a link', reset: 'Save password' }[screen] %></button>
+  </form>
+  <% } %>
+  <p class="door-links"><% if (screen === 'login') { %><a href="/admin/forgot">Forgot your password?</a><% } else if (screen !== 'setup') { %><a href="/admin/login">Back to log in</a><% } %> <a href="/">Go to the site</a></p>
+</main>
+<div class="door-wall" aria-hidden="true"></div>
+</body>
+</html>

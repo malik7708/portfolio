@@ -1,0 +1,6 @@
+<%- include('top') %>
+<header class="title"><h1><%= title %></h1><div class="actions"><button class="btn main" type="button" data-term='<%= JSON.stringify({ kind }) %>'>Add <%= kind %></button></div></header>
+<% if (!rows.length) { %><div class="nothing"><p><%= kind === 'category' ? 'Categories group your posts by subject. Each one gets its own page.' : 'Tags appear here when you add them to posts.' %></p></div><% } else { %>
+<table class="list"><thead><tr><th>Name</th><th class="mid">Address</th><th class="date">Posts</th></tr></thead><tbody>
+<% rows.forEach((t) => { %><tr data-id="<%= t.id %>"><td class="name"><div><strong><%= t.name %></strong><% if (t.description) { %><p class="soft"><%= t.description %></p><% } %><div class="row-acts"><button data-term='<%= JSON.stringify({ id: t.id, kind, name: t.name, slug: t.slug, description: t.description || '' }) %>'>Edit</button><a href="<%= t.path %>">View</a><button data-remove="/terms/<%= t.id %>" data-ask="Delete “<%= t.name %>”? Posts stay where they are.">Delete</button></div></div></td><td class="mid"><%= t.slug %></td><td class="date"><%= t.posts %></td></tr><% }) %></tbody></table><% } %>
+<%- include('bottom') %>

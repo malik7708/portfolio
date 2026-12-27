@@ -1,0 +1,27 @@
+<%- include('top') %>
+<header class="title"><h1>Dashboard</h1><div class="actions"><a class="btn" href="/admin/new/post">Write a post</a><% if (can('content')) { %><a class="btn main" href="/admin/new/page">Add page</a><% } %></div></header>
+<p class="glance"><% glance.forEach(([label, n, url]) => { %><a href="<%= url %>"><strong><%= n %></strong> <%= n === 1 ? label.toLowerCase().replace(/s$/, '') : label.toLowerCase() %></a> <% }) %></p>
+
+<section class="visits">
+  <div class="visits-head"><h2>Visits in the last 30 days</h2><p><strong><%= total.toLocaleString('en') %></strong><% if (before) { const change = Math.round(((total - before) / before) * 100); %> <span><%= change >= 0 ? `${change}% more` : `${-change}% fewer` %> than the 30 days before</span><% } %></p></div>
+  <% const most = Math.max(4, ...days.map((d) => d.hits)); const day = (d) => d.toLocaleDateString('en-GB', { day: 'numeric', month: 'short', timeZone: 'UTC' }); %>
+  <div class="chart" role="img" aria-label="Bar chart of visits per day. The table below has the same numbers.">
+    <span class="chart-top"><%= most %></span>
+    <% days.forEach((d) => { %><div class="col" data-tip="<%= day(d.date) %>: <%= d.hits %> <%= d.hits === 1 ? 'visit' : 'visits' %>"><i style="height:<%= (d.hits / most) * 100 %>%"></i></div><% }) %>
+  </div>
+  <div class="chart-days" aria-hidden="true"><span><%= day(days[0].date) %></span><span><%= day(days[14].date) %></span><span>Today</span></div>
+  <% if (!total) { %><p class="empty">Nobody has visited yet. Your own visits are not counted while you are logged in.</p><% } %>
+  <div class="visits-more">
+    <% if (top.length) { %><div><h3>Most visited</h3><ol><% top.forEach((t) => { %><li><a href="<%= encodeURI(t.path) %>"><%= t.title %></a><span><%= Number(t.hits).toLocaleString('en') %></span></li><% }) %></ol></div><% } %>
+    <details><summary>Show the numbers as a table</summary><table class="small"><thead><tr><th>Day</th><th>Visits</th></tr></thead><tbody><% [...days].reverse().forEach((d) => { %><tr><td><%= day(d.date) %></td><td><%= d.hits %></td></tr><% }) %></tbody></table></details>
+  </div>
+</section>
+
+<div class="pair">
+  <% if (todo.length) { %><section><h2>To finish</h2><ul class="rows"><% todo.slice(0, 5).forEach(([label, why, url]) => { %><li><a href="<%= url %>"><strong><%= label %></strong><span><%= why %></span></a></li><% }) %></ul></section><% } %>
+  <% if (can('messages')) { %><section><h2>Messages</h2><% if (messages.length) { %><ul class="rows"><% messages.forEach((m) => { %><li<%- m.status === 'new' ? ' class="new"' : '' %>><a href="/admin/messages?id=<%= m.id %>"><strong><%= m.name %></strong><span><%= m.message.slice(0, 90) %></span></a><time><%= showDate(m.created_at, 'medium') %></time></li><% }) %></ul><% } else { %><p class="empty">Messages from your contact form will appear here.</p><% } %></section><% } %>
+  <% if (drafts.length) { %><section><h2>Drafts</h2><ul class="rows"><% drafts.forEach((e) => { %><li><a href="/admin/edit/<%= e.id %>"><strong><%= e.title %></strong><span><%= kinds[e.type] %></span></a><time><%= showDate(e.updated_at, 'medium') %></time></li><% }) %></ul></section><% } %>
+  <% if (weak.length) { %><section><h2>SEO to improve</h2><ul class="rows"><% weak.forEach(({ e, r }) => { %><li><a href="/admin/edit/<%= e.id %>?tab=seo"><strong><i class="dot <%= grade(r.score) %>"></i><%= e.title %></strong><span><%= r.seo[0]?.text %></span></a></li><% }) %></ul><% if (weakTotal > weak.length) { %><a class="link" href="/admin/seo">See all <%= weakTotal %></a><% } %></section><% } %>
+  <% if (comments.length) { %><section><h2>Comments waiting</h2><ul class="rows"><% comments.forEach((c) => { %><li><a href="/admin/comments"><strong><%= c.name %></strong><span><%= c.body.slice(0, 90) %></span></a></li><% }) %></ul></section><% } %>
+</div>
+<%- include('bottom') %>

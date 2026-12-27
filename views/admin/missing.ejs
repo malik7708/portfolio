@@ -1,0 +1,6 @@
+<%- include('top') %>
+<header class="title"><h1>Pages not found</h1><% if (rows.length) { %><div class="actions"><button class="btn" type="button" data-clear>Clear the list</button></div><% } %></header>
+<p class="help">Addresses visitors asked for that do not exist. Redirect the ones that used to be real pages.</p>
+<% if (!rows.length) { %><div class="nothing"><p>No visitor has hit a missing page.</p></div><% } else { %>
+<table class="list"><thead><tr><th>Address</th><th class="mid">Came from</th><th class="score">Times</th><th class="date">Last seen</th></tr></thead><tbody><% rows.forEach((r) => { %><tr data-path="<%= r.path %>"><td class="name"><div><strong><%= r.path %></strong><div class="row-acts"><a href="/admin/seo/redirects?from=<%= encodeURIComponent(r.path) %>">Redirect</a><button data-forget>Ignore</button></div></div></td><td class="mid"><%= r.referrer || 'Unknown' %></td><td class="score"><%= r.hits %></td><td class="date"><%= showDate(r.last_seen, 'medium') %></td></tr><% }) %></tbody></table><% } %>
+<%- include('bottom') %>

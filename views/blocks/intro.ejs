@@ -1,0 +1,3 @@
+<section <%- at('intro') %>>
+  <% [['main', b.main], ['more', b.more]].forEach(([name, line]) => { if (edit) { %><p<%- ed(name, name === 'main' ? 'First part' : 'Second part') %>><%= line %></p><% } else if (line) { %><p><% line.split(/\s+/).forEach((word) => { %><span><%= word %></span> <% }) %></p><% } }) %>
+</section>

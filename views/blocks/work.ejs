@@ -1,0 +1,26 @@
+<% let list = projects.filter((p) => b.source === 'all' || Boolean(p.featured) === (b.source === 'featured')); if (b.limit) list = list.slice(0, b.limit); %>
+<% if (b.look === 'grid') { %>
+<section <%- at('work') %>>
+  <% if (b.heading || edit) { %><h2 class="big work-heading"<%- ed('heading', 'Heading (hidden when empty)') %>><%= b.heading %></h2><% } else { %><h2 class="sr">Projects</h2><% } %>
+  <% const odd = list.length % 2; list.forEach((p, i) => { const full = odd && !i, narrow = !full && [1, 2].includes((i - odd) % 4); %>
+  <a class="project<%= full ? ' full' : narrow ? ' narrow' : '' %>" href="<%= p.path %>">
+    <%- include('../partials/tile', { project: p, narrow, full }) %>
+    <h3><%= p.title %></h3>
+    <p><%= p.category %></p>
+  </a>
+  <% }) %>
+  <% if (!list.length && edit) { %><div class="slot">No projects match. Add one under Projects.</div><% } %>
+</section>
+<% } else { %>
+<section <%- at('row tools') %>>
+  <h2<%- ed('heading', 'Heading') %>><%= b.heading %></h2>
+  <ul>
+    <% list.forEach((p) => { %>
+    <li data-slug="<%= p.slug %>"><a href="<%= p.path %>"><h3><%= p.title %></h3><p><%= p.summary || p.tech.join(', ') %></p></a></li>
+    <% }) %>
+  </ul>
+  <div class="preview" aria-hidden="true">
+    <% list.filter((p) => image(p.images[0])).forEach((p) => { %><div data-for="<%= p.slug %>"><%- include('../partials/picture', { name: p.images[0], alt: '', sizes: '320px' }) %></div><% }) %>
+  </div>
+</section>
+<% } %>

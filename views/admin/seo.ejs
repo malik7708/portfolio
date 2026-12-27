@@ -1,0 +1,13 @@
+<%- include('top') %>
+<header class="title"><h1>SEO</h1></header>
+<div class="pair">
+  <section><h2>This site</h2><ul class="checks"><% site.forEach(([ok, yes, no, url], i) => { %><li><i class="dot <%= ok ? 'good' : i < 2 ? 'bad' : 'ok' %>"></i><% if (ok) { %><%= yes %><% } else { %><a href="<%= url %>"><%= no %></a><% } %></li><% }) %></ul></section>
+  <section><h2>Broken links</h2><% if (broken.length) { %><ul class="checks"><% broken.slice(0, 12).forEach((b) => { %><li><i class="dot bad"></i><span><a href="<%= b.id ? `/admin/edit/${b.id}` : '/admin/menus' %>"><%= b.title %></a> links to <code><%= b.url %></code>. <%= b.text %></span></li><% }) %></ul><% } else { %><ul class="checks"><li><i class="dot good"></i>Every link to your own pages works</li></ul><% } %></section>
+</div>
+<h2 class="over" id="pages">Pages in search results</h2>
+<p class="help">Click a title or description to change it. It saves when you leave the field. Grey text is what Google gets while the field is empty.</p>
+<table class="list seo-table"><thead><tr><th>Page</th><th class="score">SEO</th><th class="score">Reading</th><th>Title in Google</th><th>Description</th></tr></thead><tbody>
+<% rows.forEach((r) => { %><tr data-id="<%= r.id %>"><td class="name"><div><a href="/admin/edit/<%= r.id %>?tab=seo"><strong><%= r.title %></strong></a><p class="soft"><%= r.kind %><% if (r.seo.keyword) { %>, “<%= r.seo.keyword %>”<% } %></p></div></td>
+<td class="score"><i class="dot <%= grade(r.review.score) %>"></i><%= r.review.score %></td><td class="score"><i class="dot <%= grade(r.review.readScore) %>"></i><%= r.review.readScore %></td>
+<td><textarea rows="2" data-seo="title" aria-label="Title of <%= r.title %>" placeholder="<%= r.shown %>"><%= r.seo.title %></textarea></td><td><textarea rows="2" data-seo="description" aria-label="Description of <%= r.title %>" placeholder="<%= r.fallback %>"><%= r.seo.description %></textarea></td></tr><% }) %></tbody></table>
+<%- include('bottom') %>

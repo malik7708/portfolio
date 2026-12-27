@@ -1,0 +1,4 @@
+<section <%- at(b.place === 'right' ? 'row text' : `text text-${b.place}`) %>>
+  <% if (b.place === 'right') { %><% if (b.label || edit) { %><h2<%- ed('label', 'Side heading') %>><%= b.label %></h2><% } %><% } %>
+  <%- rich('html', b.html, b.large ? 'large' : '') %>
+</section>

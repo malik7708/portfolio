@@ -1,0 +1,4 @@
+<section <%- at(`beside beside-${b.side}`) %>>
+  <% if (image(b.image)) { %><%- include('../partials/picture', { name: b.image, sizes: '(min-width: 900px) 48vw, 92vw' }) %><% } else if (edit) { %><button type="button" class="slot" data-pick="image">Choose a picture</button><% } %>
+  <%- rich('html', b.html) %>
+</section>

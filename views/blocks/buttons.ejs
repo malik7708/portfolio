@@ -1,0 +1,3 @@
+<div <%- at(`buttons buttons-${b.place}`) %>>
+  <% b.items.forEach((item, i) => { if (item.label || edit) { %><a class="<%= item.style === 'solid' ? 'send' : 'go' %>" href="<%= item.href || '#' %>"><span<%- ed(`items.${i}.label`, 'Button') %>><%= item.label %></span></a><% } }) %>
+</div>

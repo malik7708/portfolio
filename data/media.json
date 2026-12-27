@@ -1,0 +1,483 @@
+{
+ "abbasia-welfare-trust-1": {
+  "width": 2160,
+  "height": 1350,
+  "sizes": [
+   320,
+   640,
+   1080,
+   1600
+  ]
+ },
+ "abbasia-welfare-trust-2": {
+  "width": 2160,
+  "height": 1350,
+  "sizes": [
+   320,
+   640,
+   1080,
+   1600
+  ]
+ },
+ "abbasia-welfare-trust-3": {
+  "width": 2160,
+  "height": 1350,
+  "sizes": [
+   320,
+   640,
+   1080,
+   1600
+  ]
+ },
+ "abbasia-welfare-trust-phone": {
+  "width": 780,
+  "height": 1688,
+  "sizes": [
+   320,
+   640,
+   780
+  ]
+ },
+ "abbasia-welfare-trust-tablet": {
+  "width": 1230,
+  "height": 1770,
+  "sizes": [
+   320,
+   640,
+   1080,
+   1230
+  ]
+ },
+ "cyber-pro-1": {
+  "width": 2160,
+  "height": 1350,
+  "sizes": [
+   320,
+   640,
+   1080,
+   1600
+  ]
+ },
+ "cyber-pro-phone": {
+  "width": 780,
+  "height": 1688,
+  "sizes": [
+   320,
+   640,
+   780
+  ]
+ },
+ "cyber-pro-tablet": {
+  "width": 1230,
+  "height": 1770,
+  "sizes": [
+   320,
+   640,
+   1080,
+   1230
+  ]
+ },
+ "digitaldine-1": {
+  "width": 2160,
+  "height": 1350,
+  "sizes": [
+   320,
+   640,
+   1080,
+   1600
+  ]
+ },
+ "digitaldine-2": {
+  "width": 1272,
+  "height": 578,
+  "sizes": [
+   320,
+   640,
+   1080,
+   1272
+  ]
+ },
+ "digitaldine-phone": {
+  "width": 780,
+  "height": 1688,
+  "sizes": [
+   320,
+   640,
+   780
+  ]
+ },
+ "digitaldine-tablet": {
+  "width": 1230,
+  "height": 1770,
+  "sizes": [
+   320,
+   640,
+   1080,
+   1230
+  ]
+ },
+ "eduit-1": {
+  "width": 2160,
+  "height": 1350,
+  "sizes": [
+   320,
+   640,
+   1080,
+   1600
+  ]
+ },
+ "eduit-2": {
+  "width": 2160,
+  "height": 1350,
+  "sizes": [
+   320,
+   640,
+   1080,
+   1600
+  ]
+ },
+ "eduit-phone": {
+  "width": 780,
+  "height": 1688,
+  "sizes": [
+   320,
+   640,
+   780
+  ]
+ },
+ "eduit-tablet": {
+  "width": 1230,
+  "height": 1770,
+  "sizes": [
+   320,
+   640,
+   1080,
+   1230
+  ]
+ },
+ "islamabad-pestcontrol-1": {
+  "width": 2160,
+  "height": 1350,
+  "sizes": [
+   320,
+   640,
+   1080,
+   1600
+  ]
+ },
+ "islamabad-pestcontrol-2": {
+  "width": 2160,
+  "height": 1350,
+  "sizes": [
+   320,
+   640,
+   1080,
+   1600
+  ]
+ },
+ "islamabad-pestcontrol-3": {
+  "width": 2160,
+  "height": 1350,
+  "sizes": [
+   320,
+   640,
+   1080,
+   1600
+  ]
+ },
+ "islamabad-pestcontrol-phone": {
+  "width": 780,
+  "height": 1688,
+  "sizes": [
+   320,
+   640,
+   780
+  ]
+ },
+ "islamabad-pestcontrol-tablet": {
+  "width": 1230,
+  "height": 1770,
+  "sizes": [
+   320,
+   640,
+   1080,
+   1230
+  ]
+ },
+ "lr-fragrances-1": {
+  "width": 2160,
+  "height": 1350,
+  "sizes": [
+   320,
+   640,
+   1080,
+   1600
+  ]
+ },
+ "lr-fragrances-2": {
+  "width": 2160,
+  "height": 1350,
+  "sizes": [
+   320,
+   640,
+   1080,
+   1600
+  ]
+ },
+ "lr-fragrances-3": {
+  "width": 2160,
+  "height": 1350,
+  "sizes": [
+   320,
+   640,
+   1080,
+   1600
+  ]
+ },
+ "lr-fragrances-phone": {
+  "width": 780,
+  "height": 1688,
+  "sizes": [
+   320,
+   640,
+   780
+  ]
+ },
+ "lr-fragrances-tablet": {
+  "width": 1230,
+  "height": 1770,
+  "sizes": [
+   320,
+   640,
+   1080,
+   1230
+  ]
+ },
+ "mg-rawalpindi-1": {
+  "width": 2160,
+  "height": 1350,
+  "sizes": [
+   320,
+   640,
+   1080,
+   1600
+  ]
+ },
+ "mg-rawalpindi-2": {
+  "width": 2160,
+  "height": 1350,
+  "sizes": [
+   320,
+   640,
+   1080,
+   1600
+  ]
+ },
+ "mg-rawalpindi-3": {
+  "width": 2160,
+  "height": 1350,
+  "sizes": [
+   320,
+   640,
+   1080,
+   1600
+  ]
+ },
+ "mg-rawalpindi-phone": {
+  "width": 780,
+  "height": 1688,
+  "sizes": [
+   320,
+   640,
+   780
+  ]
+ },
+ "mg-rawalpindi-tablet": {
+  "width": 1230,
+  "height": 1770,
+  "sizes": [
+   320,
+   640,
+   1080,
+   1230
+  ]
+ },
+ "netscan-pro-1": {
+  "width": 1134,
+  "height": 744,
+  "sizes": [
+   320,
+   640,
+   1080,
+   1134
+  ]
+ },
+ "netscan-pro-2": {
+  "width": 1225,
+  "height": 792,
+  "sizes": [
+   320,
+   640,
+   1080,
+   1225
+  ]
+ },
+ "passguard-1": {
+  "width": 1166,
+  "height": 707,
+  "sizes": [
+   320,
+   640,
+   1080,
+   1166
+  ]
+ },
+ "passguard-2": {
+  "width": 1124,
+  "height": 669,
+  "sizes": [
+   320,
+   640,
+   1080,
+   1124
+  ]
+ },
+ "speedup-net-1": {
+  "width": 1272,
+  "height": 742,
+  "sizes": [
+   320,
+   640,
+   1080,
+   1272
+  ]
+ },
+ "speedup-net-2": {
+  "width": 1272,
+  "height": 740,
+  "sizes": [
+   320,
+   640,
+   1080,
+   1272
+  ]
+ },
+ "speedup-net-3": {
+  "width": 1176,
+  "height": 792,
+  "sizes": [
+   320,
+   640,
+   1080,
+   1176
+  ]
+ },
+ "voipterminator-telecom-1": {
+  "width": 2160,
+  "height": 1350,
+  "sizes": [
+   320,
+   640,
+   1080,
+   1600
+  ]
+ },
+ "voipterminator-telecom-2": {
+  "width": 2160,
+  "height": 1350,
+  "sizes": [
+   320,
+   640,
+   1080,
+   1600
+  ]
+ },
+ "voipterminator-telecom-3": {
+  "width": 2160,
+  "height": 1350,
+  "sizes": [
+   320,
+   640,
+   1080,
+   1600
+  ]
+ },
+ "voipterminator-telecom-phone": {
+  "width": 780,
+  "height": 1688,
+  "sizes": [
+   320,
+   640,
+   780
+  ]
+ },
+ "voipterminator-telecom-tablet": {
+  "width": 1230,
+  "height": 1770,
+  "sizes": [
+   320,
+   640,
+   1080,
+   1230
+  ]
+ },
+ "vt-telecom-1": {
+  "width": 2160,
+  "height": 1350,
+  "sizes": [
+   320,
+   640,
+   1080,
+   1600
+  ]
+ },
+ "vt-telecom-2": {
+  "width": 2160,
+  "height": 1350,
+  "sizes": [
+   320,
+   640,
+   1080,
+   1600
+  ]
+ },
+ "vt-telecom-3": {
+  "width": 2160,
+  "height": 1350,
+  "sizes": [
+   320,
+   640,
+   1080,
+   1600
+  ]
+ },
+ "vt-telecom-phone": {
+  "width": 780,
+  "height": 1688,
+  "sizes": [
+   320,
+   640,
+   780
+  ]
+ },
+ "vt-telecom-tablet": {
+  "width": 1230,
+  "height": 1770,
+  "sizes": [
+   320,
+   640,
+   1080,
+   1230
+  ]
+ },
+ "wifi-auditor-1": {
+  "width": 1215,
+  "height": 763,
+  "sizes": [
+   320,
+   640,
+   1080,
+   1215
+  ]
+ }
+}

@@ -1,0 +1,137 @@
+-- Every table the site and the admin panel use. Safe to run again: nothing here deletes data.
+
+CREATE TABLE IF NOT EXISTS users (
+  id INT UNSIGNED AUTO_INCREMENT PRIMARY KEY,
+  name VARCHAR(120) NOT NULL,
+  email VARCHAR(190) NOT NULL UNIQUE,
+  password VARCHAR(255) NOT NULL,
+  role ENUM('admin','editor','author') NOT NULL DEFAULT 'editor',
+  reset_hash CHAR(64) NULL,
+  reset_expires DATETIME NULL,
+  last_login DATETIME NULL,
+  created_at DATETIME NOT NULL
+) DEFAULT CHARSET=utf8mb4;
+
+CREATE TABLE IF NOT EXISTS sessions (
+  id CHAR(64) PRIMARY KEY,
+  user_id INT UNSIGNED NOT NULL,
+  csrf CHAR(43) NOT NULL,
+  expires_at DATETIME NOT NULL,
+  created_at DATETIME NOT NULL,
+  KEY (user_id)
+) DEFAULT CHARSET=utf8mb4;
+
+-- Pages, posts and projects.
+CREATE TABLE IF NOT EXISTS entries (
+  id INT UNSIGNED AUTO_INCREMENT PRIMARY KEY,
+  type ENUM('page','post','project') NOT NULL,
+  title VARCHAR(200) NOT NULL,
+  slug VARCHAR(160) NOT NULL,
+  status ENUM('draft','published','trash') NOT NULL DEFAULT 'draft',
+  excerpt TEXT,
+  image VARCHAR(160) NULL,
+  parent_id INT UNSIGNED NULL,
+  author_id INT UNSIGNED NULL,
+  sort_order INT NOT NULL DEFAULT 0,
+  published_at DATETIME NULL,
+  blocks MEDIUMTEXT NOT NULL,
+  seo TEXT NOT NULL,
+  meta TEXT NOT NULL,
+  version INT UNSIGNED NOT NULL DEFAULT 1,
+  created_at DATETIME NOT NULL,
+  updated_at DATETIME NOT NULL,
+  KEY (type, status)
+) DEFAULT CHARSET=utf8mb4;
+
+CREATE TABLE IF NOT EXISTS revisions (
+  id INT UNSIGNED AUTO_INCREMENT PRIMARY KEY,
+  entry_id INT UNSIGNED NOT NULL,
+  user_id INT UNSIGNED NULL,
+  data MEDIUMTEXT NOT NULL,
+  created_at DATETIME NOT NULL,
+  KEY (entry_id, id)
+) DEFAULT CHARSET=utf8mb4;
+
+CREATE TABLE IF NOT EXISTS terms (
+  id INT UNSIGNED AUTO_INCREMENT PRIMARY KEY,
+  kind ENUM('category','tag') NOT NULL,
+  name VARCHAR(120) NOT NULL,
+  slug VARCHAR(140) NOT NULL,
+  description TEXT,
+  UNIQUE KEY kind_slug (kind, slug)
+) DEFAULT CHARSET=utf8mb4;
+
+CREATE TABLE IF NOT EXISTS entry_terms (
+  entry_id INT UNSIGNED NOT NULL,
+  term_id INT UNSIGNED NOT NULL,
+  PRIMARY KEY (entry_id, term_id),
+  KEY (term_id)
+) DEFAULT CHARSET=utf8mb4;
+
+CREATE TABLE IF NOT EXISTS media (
+  id INT UNSIGNED AUTO_INCREMENT PRIMARY KEY,
+  name VARCHAR(160) NOT NULL UNIQUE,
+  kind ENUM('image','file','video') NOT NULL DEFAULT 'image',
+  file VARCHAR(200) NOT NULL,
+  title VARCHAR(200) NOT NULL DEFAULT '',
+  alt VARCHAR(300) NOT NULL DEFAULT '',
+  caption VARCHAR(500) NOT NULL DEFAULT '',
+  mime VARCHAR(80) NOT NULL DEFAULT '',
+  width INT UNSIGNED NOT NULL DEFAULT 0,
+  height INT UNSIGNED NOT NULL DEFAULT 0,
+  bytes INT UNSIGNED NOT NULL DEFAULT 0,
+  sizes VARCHAR(100) NOT NULL DEFAULT '[]',
+  user_id INT UNSIGNED NULL,
+  created_at DATETIME NOT NULL
+) DEFAULT CHARSET=utf8mb4;
+
+CREATE TABLE IF NOT EXISTS settings (
+  name VARCHAR(60) PRIMARY KEY,
+  value MEDIUMTEXT NOT NULL
+) DEFAULT CHARSET=utf8mb4;
+
+CREATE TABLE IF NOT EXISTS redirects (
+  id INT UNSIGNED AUTO_INCREMENT PRIMARY KEY,
+  from_path VARCHAR(190) NOT NULL UNIQUE,
+  to_url VARCHAR(500) NOT NULL,
+  code SMALLINT UNSIGNED NOT NULL DEFAULT 301,
+  automatic BOOLEAN NOT NULL DEFAULT FALSE,
+  hits INT UNSIGNED NOT NULL DEFAULT 0,
+  created_at DATETIME NOT NULL
+) DEFAULT CHARSET=utf8mb4;
+
+-- Addresses visitors asked for that do not exist.
+CREATE TABLE IF NOT EXISTS missing (
+  path VARCHAR(190) PRIMARY KEY,
+  hits INT UNSIGNED NOT NULL DEFAULT 1,
+  referrer VARCHAR(500) NULL,
+  last_seen DATETIME NOT NULL
+) DEFAULT CHARSET=utf8mb4;
+
+CREATE TABLE IF NOT EXISTS comments (
+  id INT UNSIGNED AUTO_INCREMENT PRIMARY KEY,
+  entry_id INT UNSIGNED NOT NULL,
+  parent_id INT UNSIGNED NULL,
+  user_id INT UNSIGNED NULL,
+  name VARCHAR(120) NOT NULL,
+  email VARCHAR(200) NOT NULL,
+  body TEXT NOT NULL,
+  status ENUM('pending','approved','spam','trash') NOT NULL DEFAULT 'pending',
+  created_at DATETIME NOT NULL,
+  KEY (entry_id, status)
+) DEFAULT CHARSET=utf8mb4;
+
+CREATE TABLE IF NOT EXISTS views (
+  day DATE NOT NULL,
+  path VARCHAR(190) NOT NULL,
+  hits INT UNSIGNED NOT NULL DEFAULT 0,
+  PRIMARY KEY (day, path)
+) DEFAULT CHARSET=utf8mb4;
+
+CREATE TABLE IF NOT EXISTS messages (
+  id INT UNSIGNED AUTO_INCREMENT PRIMARY KEY,
+  name VARCHAR(120) NOT NULL,
+  email VARCHAR(200) NOT NULL,
+  message TEXT NOT NULL,
+  created_at TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP
+) DEFAULT CHARSET=utf8mb4;

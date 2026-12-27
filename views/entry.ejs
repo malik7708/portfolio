@@ -1,0 +1,7 @@
+<%- include('partials/head') %>
+<main id="main" class="entry entry-<%= entry.type %>">
+<% if (locals.edit) { %><div data-shell="before"><% } %><%- include(`shell/${entry.type}-before`) %><% if (locals.edit) { %></div><div data-blocks><% } %>
+<%- include('partials/blocks', { list: entry.blocks }) %>
+<% if (locals.edit) { %></div><div data-shell="after"><% } %><%- include(`shell/${entry.type}-after`) %><% if (locals.edit) { %></div><% } %>
+</main>
+<%- include('partials/foot') %>

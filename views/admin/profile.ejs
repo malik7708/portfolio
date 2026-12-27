@@ -1,0 +1,10 @@
+<%- include('top') %>
+<header class="title"><h1>Your profile</h1></header>
+<form class="simple" data-api="PUT /profile" data-done="Profile saved">
+  <label class="f"><span>Name</span><input name="name" value="<%= user.name %>" maxlength="120" autocomplete="name" required></label>
+  <label class="f"><span>Email</span><input name="email" type="email" value="<%= user.email %>" maxlength="190" autocomplete="username" required></label>
+  <label class="f"><span>New password</span><input name="password" type="password" minlength="10" autocomplete="new-password"><small>Leave empty to keep the one you have.</small></label>
+  <label class="f"><span>Current password</span><input name="current" type="password" autocomplete="current-password"><small>Only needed when you change your email or password.</small></label>
+  <button class="btn main">Save profile</button>
+</form>
+<%- include('bottom') %>

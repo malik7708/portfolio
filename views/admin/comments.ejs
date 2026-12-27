@@ -1,0 +1,11 @@
+<%- include('top') %>
+<header class="title"><h1>Comments</h1></header>
+<div class="tools"><nav class="tabs" aria-label="Filter"><% tabs.forEach(([key, label, n]) => { %><a href="/admin/comments?status=<%= key %>"<%- key === status ? ' aria-current="true"' : '' %>><%= label %> <span><%= n %></span></a><% }) %></nav></div>
+<% if (!rows.length) { %><div class="nothing"><p><%= status === 'pending' ? 'Nothing is waiting for you.' : 'Nothing here.' %></p></div><% } else { %>
+<div class="bulk" data-bulk="/comments/bulk" hidden><span></span><% if (status !== 'approved') { %><button class="btn" data-do="approved">Approve</button><% } %><% if (status !== 'spam') { %><button class="btn" data-do="spam">Spam</button><% } %><% if (status === 'spam' || status === 'trash') { %><button class="btn danger" data-do="delete" data-ask="Delete these for good?">Delete for good</button><% } else { %><button class="btn danger" data-do="trash">Trash</button><% } %></div>
+<table class="list"><thead><tr><th class="check"><input type="checkbox" data-all aria-label="Select all"></th><th>Comment</th><th class="mid">On</th><th class="date">Date</th></tr></thead><tbody>
+<% rows.forEach((c) => { const e = byId.get(c.entry_id); %><tr data-id="<%= c.id %>"><td class="check"><input type="checkbox" value="<%= c.id %>" aria-label="Select comment by <%= c.name %>"></td>
+<td class="name"><div><strong><%= c.name %></strong> <a class="soft" href="mailto:<%= c.email %>"><%= c.email %></a><p class="mail-body"><%= c.body %></p>
+<div class="row-acts"><% if (status !== 'approved') { %><button data-one="approved">Approve</button><% } %><% if (['pending', 'approved'].includes(status)) { %><button data-reply>Reply</button><button data-one="spam">Spam</button><button data-one="trash">Trash</button><% } else { %><button data-one="delete" data-ask="Delete this comment for good?">Delete for good</button><% } %></div></div></td>
+<td class="mid"><% if (e) { %><a href="<%= e.path %>#comments"><%= e.title %></a><% } %></td><td class="date"><%= showDate(c.created_at, 'medium') %></td></tr><% }) %></tbody></table><% } %>
+<%- include('bottom') %>

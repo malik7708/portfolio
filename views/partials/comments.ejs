@@ -1,0 +1,19 @@
+<section class="row comments" id="comments">
+  <h2><%= comments.list.length ? `${comments.list.length} ${comments.list.length === 1 ? 'comment' : 'comments'}` : 'Comments' %></h2>
+  <div>
+    <% const show = (parent) => comments.list.filter((c) => (c.parent_id || null) === parent); %>
+    <% const draw = (parent) => { const list = show(parent); if (!list.length) return; %><ol><% list.forEach((c) => { %><li id="comment-<%= c.id %>"><p><strong><%= c.name %></strong> <time datetime="<%= c.created_at.toISOString() %>"><%= showDate(c.created_at, 'medium') %></time></p><p class="lines"><%= c.body %></p><% draw(c.id); %></li><% }) %></ol><% }; draw(null); %>
+    <% if (comments.open) { %>
+    <form class="send-form" action="/api/comments" method="post" novalidate data-thanks="<%= comments.moderate ? 'Thank you. Your comment will appear once it is approved.' : 'Thank you. Reload the page to see your comment.' %>">
+      <input type="hidden" name="entry" value="<%= entry.id %>">
+      <label class="trap" aria-hidden="true">Leave this empty<input name="website" tabindex="-1" autocomplete="off"></label>
+      <div class="field"><label for="c-name">Name</label><input id="c-name" name="name" autocomplete="name" maxlength="120" required aria-describedby="c-name-error"><p class="field-error" id="c-name-error"></p></div>
+      <div class="field"><label for="c-email">Email</label><input id="c-email" name="email" type="email" autocomplete="email" maxlength="200" required aria-describedby="c-email-error"><p class="field-error" id="c-email-error"></p></div>
+      <div class="field"><label for="c-message">Comment</label><textarea id="c-message" name="message" rows="3" maxlength="5000" required aria-describedby="c-message-error"></textarea><p class="field-error" id="c-message-error"></p></div>
+      <p class="hint">Your email is not shown.</p>
+      <button class="send" type="submit">Post comment</button>
+      <p class="form-status" role="status"></p>
+    </form>
+    <% } else { %><p>Comments are closed.</p><% } %>
+  </div>
+</section>

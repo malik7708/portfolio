@@ -1,0 +1,3 @@
+<div <%- at('figure map') %>>
+  <% if (b.place) { %><iframe src="https://www.google.com/maps?q=<%= encodeURIComponent(b.place) %>&z=<%= b.zoom %>&output=embed" title="Map of <%= b.place %>" loading="lazy"></iframe><% } else if (edit) { %><div class="slot">Type an address in the side panel</div><% } %>
+</div>

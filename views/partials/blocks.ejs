@@ -1,0 +1,2 @@
+<% list.forEach((block) => { if ((block.hidden && !locals.edit) || !known(block.type)) return; %><%- include(`../blocks/${block.type}`, { b: block.data, id: block.id, ...toolsFor(block, Boolean(locals.edit)) }) %>
+<% }) %>

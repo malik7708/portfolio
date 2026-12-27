@@ -1,0 +1,4 @@
+<figure <%- at(`figure figure-${b.size}`) %>>
+  <% const has = image(b.image); if (has) { %><% if (b.href) { %><a href="<%= b.href %>"><% } %><%- include('../partials/picture', { name: b.image, sizes: b.size === 'column' ? '(min-width: 900px) 56vw, 92vw' : '96vw' }) %><% if (b.href) { %></a><% } %><% } else if (edit) { %><button type="button" class="slot" data-pick="image">Choose a picture</button><% } %>
+  <% if (b.caption || (edit && has)) { %><figcaption<%- ed('caption', 'Caption') %>><%= b.caption %></figcaption><% } %>
+</figure>

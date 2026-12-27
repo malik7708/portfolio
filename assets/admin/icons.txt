@@ -1,0 +1,2 @@
+menu external-link layout-dashboard file-text newspaper layout-grid image inbox message-square search list-tree palette users wrench settings grip-vertical trash-2 x check play
+plus undo-2 redo-2 monitor tablet smartphone panel-right copy arrow-up arrow-down eye eye-off list history bold italic underline strikethrough link list-ordered text-quote code table text-align-start text-align-center text-align-end minus chevron-down chevron-left ellipsis remove-formatting pilcrow heading unlink rows-3 columns-3

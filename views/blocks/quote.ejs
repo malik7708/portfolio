@@ -1,0 +1,4 @@
+<figure <%- at('row quote') %>>
+  <figcaption><% if (b.name || edit) { %><strong<%- ed('name', 'Name') %>><%= b.name %></strong><% } %><% if (b.role || edit) { %><span<%- ed('role', 'Role or company') %>><%= b.role %></span><% } %></figcaption>
+  <blockquote class="lines"<%- ed('text', 'What they said') %>><%= b.text %></blockquote>
+</figure>

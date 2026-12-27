@@ -1,0 +1,7 @@
+<%- include('head', { css: 'studio.css' }) %>
+<body class="writing">
+<div id="editor"><p class="loading">Opening the editor</p></div>
+<script type="application/json" id="data"><%- JSON.stringify(data).replace(/</g, '\\u003c') %></script>
+<script type="module" src="<%= asset('editor.js') %>"></script>
+</body>
+</html>

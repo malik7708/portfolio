@@ -1,0 +1,21 @@
+<%- include('top') %>
+<header class="title"><h1>Messages</h1><div class="actions"><a class="btn" href="/admin/messages.csv">Download as CSV</a></div></header>
+<div class="tools"><nav class="tabs" aria-label="Folders"><% [['inbox', 'Inbox'], ['spam', 'Spam'], ['trash', 'Trash']].forEach(([key, label]) => { %><a href="/admin/messages<%= key === 'inbox' ? '' : `?box=${key}` %>"<%- key === box ? ' aria-current="true"' : '' %>><%= label %></a><% }) %></nav>
+<form class="search" role="search"><% if (box !== 'inbox') { %><input type="hidden" name="box" value="<%= box %>"><% } %><input type="search" name="q" value="<%= q %>" placeholder="Search messages" aria-label="Search messages"></form></div>
+<% if (!rows.length) { %><div class="nothing"><p><%= q ? `Nothing matches “${q}”.` : box === 'inbox' ? 'No messages yet. They arrive here when someone uses a contact form.' : 'Nothing here.' %></p></div>
+<% } else { %>
+<div class="mail<%= open ? ' reading' : '' %>">
+  <ul class="mail-list"><% rows.forEach((m) => { %><li<%- m.status === 'new' ? ' class="new"' : '' %>><a href="?<%= box !== 'inbox' ? `box=${box}&` : '' %><%= q ? `q=${encodeURIComponent(q)}&` : '' %>id=<%= m.id %>"<%- open?.id === m.id ? ' aria-current="true"' : '' %>><strong><%= m.name %></strong><time><%= showDate(m.created_at, 'medium') %></time><span><%= m.message.slice(0, 120) %></span></a></li><% }) %></ul>
+  <% if (open) { %>
+  <article class="mail-open" data-message="<%= open.id %>"<%- open.status === 'new' ? ' data-new' : '' %>>
+    <a class="link mail-back" href="/admin/messages<%= box === 'inbox' ? '' : `?box=${box}` %>">All messages</a>
+    <h2><%= open.name %></h2>
+    <p class="mail-facts"><a href="mailto:<%= open.email %>"><%= open.email %></a><% if (open.phone) { %><br><a href="tel:<%= open.phone.replace(/[^\d+]/g, '') %>"><%= open.phone %></a><% } %><br><%= showDate(open.created_at) %><% if (open.page) { %>, from <a href="<%= encodeURI(open.page) %>"><%= open.page === '/' ? 'the homepage' : open.page %></a><% } %></p>
+    <p class="mail-body"><%= open.message %></p>
+    <div class="actions"><a class="btn main" href="mailto:<%= encodeURIComponent(open.email).replace('%40', '@') %>?subject=<%= encodeURIComponent(`Re: your message to ${siteName}`) %>">Reply by email</a>
+      <% if (box === 'inbox') { %><button class="btn" data-mail="new">Mark as unread</button><button class="btn" data-mail="spam">Spam</button><button class="btn danger" data-mail="trash">Trash</button><% } else { %><button class="btn" data-mail="read">Move to inbox</button><button class="btn danger" data-mail="delete" data-ask="Delete this message for good?">Delete for good</button><% } %></div>
+  </article>
+  <% } else { %><p class="mail-none">Choose a message to read it.</p><% } %>
+</div>
+<% } %>
+<%- include('bottom') %>

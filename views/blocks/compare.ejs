@@ -1,0 +1,16 @@
+<section <%- at('attack') %>>
+  <h2 class="big lines"<%- ed('title', 'Title') %>><%= b.title %></h2>
+  <% if (!image(b.image) && edit) { %><button type="button" class="slot" data-pick="image">Choose a picture</button><% } %>
+  <div class="inspect">
+    <% if (image(b.image)) { %><%- include('../partials/picture', { name: b.image, sizes: '94vw' }) %><% } %>
+    <div class="inspect-under"><ul>
+      <% b.checks.forEach((c, i) => { %><li><strong<%- ed(`checks.${i}.title`, 'Question') %>><%= c.title %></strong><span class="lines"<%- ed(`checks.${i}.text`, 'Answer') %>><%= c.text %></span></li><% }) %>
+    </ul></div>
+    <div class="inspect-line" aria-hidden="true"></div>
+    <% if (!edit) { %><input type="range" min="0" max="100" value="46" aria-label="Move between the two views"><% } %>
+  </div>
+  <div class="attack-notes">
+    <p class="lines"<%- ed('note', 'Note') %>><%= b.note %></p>
+    <p class="lines"<%- ed('more', 'Second note') %>><%= b.more %></p>
+  </div>
+</section>

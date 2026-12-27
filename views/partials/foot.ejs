@@ -1,0 +1,16 @@
+<footer class="bottom">
+  <p>© <%= new Date().getFullYear() %> <%= site.name %></p>
+  <% if (site.location) { %><p><%= site.location %></p><% } %>
+  <% if (site.phone) { %><p><a href="<%= site.phoneHref %>"><%= site.phone %></a></p><% } %>
+  <% if (site.menus.footer.length || site.social.length) { %><p class="bottom-links"><% site.menus.footer.forEach((i) => { %><a href="<%= i.url %>"<%- i.newTab ? ' target="_blank" rel="noopener"' : '' %>><%= i.label %></a> <% }); site.social.forEach((s) => { if (s.url) { %><a href="<%= s.url %>" target="_blank" rel="noopener"><%= s.label || s.url %></a> <% } }) %></p><% } %>
+  <% if (site.showLights) { %><p><button class="lights" type="button"><%= lights === 'off' ? 'Lights on' : 'Lights off' %></button></p><% } %>
+</footer>
+<% if (locals.user && !locals.edit) { %>
+<aside class="staff" aria-label="Site tools">
+  <% if (locals.notice) { %><span><%= notice %></span><% } %>
+  <% if (locals.editLink) { %><a href="<%= editLink %>">Edit this page</a><% } %>
+  <a href="/admin">Dashboard</a>
+</aside>
+<% } %>
+</body>
+</html>

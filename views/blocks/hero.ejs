@@ -1,0 +1,9 @@
+<section <%- at('hero') %>>
+  <canvas data-word="<%= b.word %>" aria-hidden="true"></canvas>
+  <p class="hero-word" aria-hidden="true"><%= b.word %></p>
+  <h1 class="lines"<%- ed('title', 'Headline') %>><%= b.title %></h1>
+  <div class="hero-links">
+    <% if (b.knock) { %><button class="knock" type="button"<%- edit ? '' : ' hidden' %>><%= b.knock %></button><% } %>
+    <% if (b.button || edit) { %><a class="go" href="<%= b.href || '#' %>"><span<%- ed('button', 'Button text') %>><%= b.button %></span></a><% } %>
+  </div>
+</section>

@@ -1,0 +1,36 @@
+<%- include('head') %>
+<% const icon = (name) => `<svg class="i" aria-hidden="true"><use href="${asset('icons.svg')}#${name}"/></svg>`;
+const nav = [
+  ['/admin', 'Dashboard', 'layout-dashboard', true],
+  ['/admin/pages', 'Pages', 'file-text', can('content')],
+  ['/admin/posts', 'Posts', 'newspaper', can('posts'), can('content') ? [['/admin/posts', 'All posts'], ['/admin/categories', 'Categories'], ['/admin/tags', 'Tags']] : null],
+  ['/admin/projects', 'Projects', 'layout-grid', can('content')],
+  ['/admin/media', 'Media', 'image', can('media')],
+  ['/admin/messages', 'Messages', 'inbox', can('messages'), null, counts.messages],
+  ['/admin/comments', 'Comments', 'message-square', can('comments'), null, counts.comments],
+  ['/admin/seo', 'SEO', 'search', can('seo'), [['/admin/seo', 'Overview'], ['/admin/seo/titles', 'Titles and sharing'], ['/admin/seo/search', 'Search engines'], ['/admin/seo/redirects', 'Redirects'], ['/admin/seo/missing', 'Pages not found']]],
+  ['/admin/menus', 'Menus', 'list-tree', can('menus')],
+  ['/admin/appearance', 'Appearance', 'palette', can('settings')],
+  ['/admin/users', 'Users', 'users', can('users')],
+  ['/admin/tools', 'Tools', 'wrench', can('tools')],
+  ['/admin/settings', 'Settings', 'settings', can('settings'), [['/admin/settings', 'General'], ['/admin/settings/contact', 'Contact details'], ['/admin/settings/comments', 'Comments']]],
+];
+const path = '/admin' + (here === '/' ? '' : here); %>
+<body class="panel">
+<a class="skip" href="#main">Skip to content</a>
+<header class="bar"><button class="btn plain" type="button" data-side aria-expanded="false" aria-controls="side"><%- icon('menu') %> Menu</button><strong><%= siteName %></strong></header>
+<aside class="side" id="side">
+  <a class="side-brand" href="/" title="Open the site"><%= siteName %> <%- icon('external-link') %></a>
+  <nav aria-label="Panel">
+    <% nav.filter((n) => n[3]).forEach(([url, label, glyph, , kids, count]) => { const inKids = kids?.some(([k]) => k === path); const on = path === url || inKids || (url !== '/admin' && path.startsWith(`${url}/`)); %>
+    <a href="<%= url %>"<%- on && !kids ? ' aria-current="page"' : '' %><%- on ? ' class="on"' : '' %>><%- icon(glyph) %><span><%= label %></span><% if (count) { %><b><%= count %></b><% } %></a>
+    <% if (kids && on) { %><div class="kids"><% kids.forEach(([k, text]) => { %><a href="<%= k %>"<%- k === path ? ' aria-current="page"' : '' %>><%= text %></a><% }) %></div><% } %>
+    <% }) %>
+  </nav>
+  <div class="side-foot">
+    <a href="/admin/profile"<%- path === '/admin/profile' ? ' aria-current="page"' : '' %>><%= user.name %></a>
+    <button type="button" data-lights><%= lights === 'off' ? 'Lights on' : 'Lights off' %></button>
+    <form method="post" action="/admin/logout"><input type="hidden" name="csrf" value="<%= csrf %>"><button>Log out</button></form>
+  </div>
+</aside>
+<main class="screen" id="main">

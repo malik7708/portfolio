@@ -1,0 +1,7 @@
+<% const src = videoAddress(b.url), own = fileOf(b.file); %>
+<figure <%- at('figure video') %>>
+  <% if (src) { %><iframe src="<%= src %>" title="<%= b.caption || 'Video' %>" loading="lazy" allow="fullscreen; picture-in-picture; encrypted-media" allowfullscreen></iframe>
+  <% } else if (own && own.kind === 'video') { %><video src="/files/<%= encodeURIComponent(own.file) %>" controls preload="metadata"></video>
+  <% } else if (edit) { %><div class="slot">Paste a YouTube or Vimeo address in the side panel</div><% } %>
+  <% if (b.caption || edit) { %><figcaption<%- ed('caption', 'Caption') %>><%= b.caption %></figcaption><% } %>
+</figure>

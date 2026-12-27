@@ -1,0 +1,3 @@
+<section <%- at(`gallery gallery-${b.columns}${b.crop ? ' crop' : ''}`) %>>
+  <% if (b.images.length) { b.images.forEach((name) => { %><%- include('../partials/picture', { name, sizes: `(min-width: 700px) ${Math.round(94 / b.columns)}vw, 46vw` }) %><% }) } else if (edit) { %><button type="button" class="slot" data-pick="images">Choose pictures</button><% } %>
+</section>

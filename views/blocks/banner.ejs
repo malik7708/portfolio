@@ -1,0 +1,10 @@
+<section <%- at('banner') %>>
+  <div class="case-head">
+    <h1 class="big lines"<%- ed('title', 'Page title') %>><%= b.title %></h1>
+    <div>
+      <% if (b.text || edit) { %><p class="lines"<%- ed('text', 'One or two sentences') %>><%= b.text %></p><% } %>
+      <% if (b.button || edit) { %><a class="go" href="<%= b.href || '#' %>"><span<%- ed('button', 'Button text') %>><%= b.button %></span></a><% } %>
+    </div>
+  </div>
+  <% if (image(b.image)) { %><div class="case-lead"><%- include('../partials/picture', { name: b.image, sizes: '94vw', kind: 'post-image', eager: true }) %></div><% } %>
+</section>

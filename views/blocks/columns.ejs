@@ -1,0 +1,3 @@
+<section <%- at(`columns columns-${b.items.length}`) %>>
+  <% b.items.forEach((item, i) => { %><%- rich(`items.${i}.html`, item.html) %><% }) %>
+</section>

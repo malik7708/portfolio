@@ -1,0 +1,6 @@
+<%- include('top') %>
+<header class="title"><h1>Redirects</h1><div class="actions"><button class="btn main" type="button" data-redirect='<%= JSON.stringify({ from, code: 301 }) %>'<%= from ? ' data-now' : '' %>>Add redirect</button></div></header>
+<p class="help">Sends people from an old address to a new one. When you change the address of a live page, one is added here for you.</p>
+<% if (!rows.length) { %><div class="nothing"><p>No redirects yet.</p></div><% } else { %>
+<table class="list"><thead><tr><th>Old address</th><th>Goes to</th><th class="mid">Type</th><th class="date">Used</th></tr></thead><tbody><% rows.forEach((r) => { %><tr><td class="name"><div><strong><%= r.from_path %></strong><% if (r.automatic) { %><span class="tag">Automatic</span><% } %><div class="row-acts"><button data-redirect='<%= JSON.stringify({ id: r.id, from: r.from_path, to: r.to_url, code: r.code }) %>'>Edit</button><button data-remove="/redirects/<%= r.id %>" data-ask="Delete this redirect?">Delete</button></div></div></td><td><%= r.code === 410 ? 'Gone' : r.to_url %></td><td class="mid"><%= { 301: 'Permanent', 302: 'Temporary', 410: 'Gone' }[r.code] %></td><td class="date"><%= r.hits %></td></tr><% }) %></tbody></table><% } %>
+<%- include('bottom') %>

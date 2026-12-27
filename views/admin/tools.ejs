@@ -1,0 +1,9 @@
+<%- include('top') %>
+<header class="title"><h1>Tools</h1></header>
+<div class="tool-list">
+  <section><h2>Back up</h2><div><p>Downloads every page, post, project, menu, redirect and setting as one file. Copy the <% if (uploadsDir) { %><code><%= uploadsDir %></code> folder<% } else { %><code>uploads</code>, <code>public/img</code> and <code>public/files</code> folders<% } %> too, because pictures are not inside it.</p><a class="btn" href="/admin/export.json">Download backup</a></div></section>
+  <section><h2>Restore</h2><div><p>Pages with the same address are replaced, and their current version stays under History. Everything else is left alone.</p><label class="tick"><input type="checkbox" id="with-settings" checked> Also restore settings and menus</label><input type="file" id="import" accept=".json,application/json" hidden><button class="btn" type="button" data-import>Choose a backup file</button></div></section>
+  <section><h2>Import from GitHub</h2><form data-api="POST /github" data-done="github"><p>Adds public repositories that have a description as draft projects. Ones you already have are skipped.</p><label class="f"><span>GitHub username</span><input name="username" value="<%= github %>" maxlength="39" required></label><button class="btn">Import repositories</button></form></section>
+  <section><h2>Email</h2><div><p><%= mailReady ? 'Email is on. New messages can be sent to the address under Settings, Contact details.' : 'Email is off. Fill in the SMTP_ lines in .env and restart to get message alerts and password reset links.' %></p></div></section>
+</div>
+<%- include('bottom') %>

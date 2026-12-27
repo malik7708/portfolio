@@ -1,0 +1,43 @@
+<%- include('top') %>
+<% const icon = (name) => `<svg class="i" aria-hidden="true"><use href="${asset('icons.svg')}#${name}"/></svg>`; const labels = { draft: 'Draft', scheduled: 'Scheduled', trash: 'In trash' }; const low = kind.toLowerCase();
+const url = (over) => { const p = new URLSearchParams(Object.entries({ status, q, category: category || '', ...over }).filter(([, v]) => v)); return `/admin/${name}${p.size ? `?${p}` : ''}`; }; %>
+<header class="title"><h1><%= title %></h1><div class="actions"><a class="btn main" href="/admin/new/<%= type %>">Add <%= low %></a></div></header>
+<div class="tools">
+  <nav class="tabs" aria-label="Filter"><% tabs.filter((t) => t[2] || !t[0] || t[0] === status).forEach(([key, label, n]) => { %><a href="<%= url({ status: key, page: '' }) %>"<%- key === status ? ' aria-current="true"' : '' %>><%= label %> <span><%= n %></span></a><% }) %></nav>
+  <form class="search" role="search"><% if (status) { %><input type="hidden" name="status" value="<%= status %>"><% } %>
+    <% if (type === 'post' && categories.length) { %><select name="category" aria-label="Category" data-submit><option value="">All categories</option><% categories.forEach((c) => { %><option value="<%= c.id %>"<%= c.id === category ? ' selected' : '' %>><%= c.name %></option><% }) %></select><% } %>
+    <input type="search" name="q" value="<%= q %>" placeholder="Search <%= title.toLowerCase() %>" aria-label="Search <%= title.toLowerCase() %>"></form>
+</div>
+<% if (!rows.length) { %>
+<div class="nothing"><p><%= q ? `Nothing matches “${q}”.` : status === 'trash' ? 'The trash is empty.' : type === 'post' ? 'No posts yet. Useful articles bring people in from search.' : `No ${title.toLowerCase()} here yet.` %></p><% if (!q && status !== 'trash') { %><a class="btn main" href="/admin/new/<%= type %>">Add <%= low %></a><% } %></div>
+<% } else { %>
+<div class="bulk" data-bulk="/entries/bulk" hidden><span></span>
+  <% if (status === 'trash') { %><button class="btn" data-do="restore">Restore</button><button class="btn danger" data-do="delete" data-ask="Delete these for good? This cannot be undone.">Delete for good</button>
+  <% } else { %><button class="btn" data-do="publish">Publish</button><button class="btn" data-do="draft">Switch to draft</button><button class="btn danger" data-do="trash">Move to trash</button><% } %></div>
+<table class="list"<%- orderable ? ' data-order="/entries/order"' : '' %>>
+  <thead><tr><th class="check"><input type="checkbox" data-all aria-label="Select all"></th><th>Title</th><% if (type === 'post') { %><th class="mid">Categories</th><th class="mid">Author</th><% } %><% if (type === 'project') { %><th class="mid">Category</th><th class="mid">Homepage</th><% } %><% if (status !== 'trash') { %><th class="score">SEO</th><th class="score">Reading</th><% } %><th class="date">Date</th></tr></thead>
+  <tbody>
+    <% rows.forEach((e) => { const state = statusOf(e); %>
+    <tr data-id="<%= e.id %>">
+      <td class="check"><input type="checkbox" value="<%= e.id %>" aria-label="Select <%= e.title %>"></td>
+      <td class="name"><div class="name-in"><% if (orderable) { %><button class="grip" type="button" aria-label="Drag to reorder"><%- icon('grip-vertical') %></button><% } %>
+        <div<%- e.depth ? ` style="padding-left:${e.depth * 1.4}rem"` : '' %>>
+          <% if (state === 'trash') { %><strong><%= e.title %></strong><% } else { %><a href="/admin/edit/<%= e.id %>"><strong><%= e.title %></strong></a><% } %>
+          <% if (e.id === homepage) { %><span class="tag">Homepage</span><% } %><% if (labels[state] && !status) { %><span class="tag"><%= labels[state] %></span><% } %><% if (e.seo.noindex) { %><span class="tag">Hidden from search</span><% } %>
+          <div class="row-acts">
+            <% if (state === 'trash') { %><button data-one="restore">Restore</button><button data-one="delete" data-ask="Delete “<%= e.title %>” for good? This cannot be undone.">Delete for good</button>
+            <% } else { %><a href="/admin/edit/<%= e.id %>">Edit</a><button data-quick='<%= JSON.stringify({ id: e.id, title: e.title, slug: e.slug, status: e.status, published_at: e.published_at, home: e.id === homepage }) %>'>Quick edit</button><button data-copy>Duplicate</button><% if (state === 'published') { %><a href="<%= e.path %>">View</a><% } %><% if (e.id !== homepage) { %><button data-one="trash">Trash</button><% } %><% } %>
+          </div>
+        </div></div></td>
+      <% if (type === 'post') { %><td class="mid"><%= e.terms.filter((t) => t.kind === 'category').map((t) => t.name).join(', ') || 'None' %></td><td class="mid"><%= e.author %></td><% } %>
+      <% if (type === 'project') { %><td class="mid"><%= e.meta.category %></td><td class="mid"><label class="switch"><input type="checkbox" data-featured<%= e.meta.featured ? ' checked' : '' %>><span></span><b class="sr">Show <%= e.title %> large on the homepage</b></label></td><% } %>
+      <% if (status !== 'trash') { %><td class="score"><a href="/admin/edit/<%= e.id %>?tab=seo" title="<%= e.review.score %> out of 100"><i class="dot <%= grade(e.review.score) %>"></i><%= e.review.score %></a></td><td class="score"><a href="/admin/edit/<%= e.id %>?tab=seo" title="<%= e.review.readScore %> out of 100"><i class="dot <%= grade(e.review.readScore) %>"></i><%= e.review.readScore %></a></td><% } %>
+      <td class="date"><%= state === 'scheduled' ? 'Goes live' : state === 'published' ? 'Published' : 'Changed' %><br><%= showDate(state === 'published' || state === 'scheduled' ? e.published_at : e.updated_at, 'medium') %></td>
+    </tr>
+    <% }) %>
+  </tbody>
+</table>
+<% if (orderable && rows.length > 1) { %><p class="help">Drag projects into the order you want them on the site. The switch decides which ones get a large picture.</p><% } %>
+<% if (pages > 1) { %><nav class="pager" aria-label="Pages"><% if (page > 1) { %><a class="btn" href="<%= url({ page: page - 1 }) %>">Previous</a><% } %><span>Page <%= page %> of <%= pages %>, <%= total %> in total</span><% if (page < pages) { %><a class="btn" href="<%= url({ page: page + 1 }) %>">Next</a><% } %></nav><% } %>
+<% } %>
+<%- include('bottom') %>
