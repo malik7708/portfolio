@@ -1,1 +1,0 @@
-Vercel needs a folder to publish. The site itself runs on Hostinger; vercel.json passes every address on to it.

@@ -4,9 +4,7 @@
   "installCommand": "echo 'Nothing to install: the site runs on Hostinger'",
   "buildCommand": "echo 'Nothing to build: the site runs on Hostinger'",
   "outputDirectory": "vercel",
-  "rewrites": [
-    { "source": "/robots.txt", "destination": "https://nifty-seashell-oryx-80.hostingersite.com/robots-txt" },
-    { "source": "/", "destination": "https://nifty-seashell-oryx-80.hostingersite.com/" },
-    { "source": "/:path*", "destination": "https://nifty-seashell-oryx-80.hostingersite.com/:path*" }
+  "redirects": [
+    { "source": "/((?!robots\\.txt$).*)", "destination": "https://nifty-seashell-oryx-80.hostingersite.com/$1", "statusCode": 307 }
   ]
 }
