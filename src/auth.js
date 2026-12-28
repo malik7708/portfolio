@@ -1,6 +1,7 @@
 // Logins, sessions and who may do what.
 import { createHash, randomBytes, scrypt, timingSafeEqual } from 'node:crypto';
 import { promisify } from 'node:util';
+import { config } from './config.js';
 import { Invalid, one, query } from './db.js';
 import { plain } from './clean.js';
 
@@ -87,7 +88,9 @@ export function sameOrigin(req, res, next) {
   const { origin } = req.headers;
   let host = '';
   try { host = origin ? new URL(origin).host : ''; } catch { /* "null" and broken values are refused below */ }
-  const foreign = origin ? host !== req.host : !['same-origin', undefined].includes(req.headers['sec-fetch-site']);
+  // Behind another server the address visitors see can differ from the one this program is asked for.
+  const own = [req.host, URL.canParse(config.siteUrl) && new URL(config.siteUrl).host];
+  const foreign = origin ? !host || !own.includes(host) : !['same-origin', undefined].includes(req.headers['sec-fetch-site']);
   next(foreign ? new Invalid('This request came from another site.', 403) : undefined);
 }
 /** Changes in the panel also need the secret that only its pages know. */
