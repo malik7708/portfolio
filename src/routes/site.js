@@ -1,9 +1,9 @@
 // Everything visitors can open.
 import express, { Router } from 'express';
-import { rateLimit } from 'express-rate-limit';
 import { Invalid, query } from '../db.js';
 import { canEdit } from '../auth.js';
 import { plain } from '../clean.js';
+import { limit } from '../limits.js';
 import { sendMail } from '../mail.js';
 import { special } from '../media.js';
 import { pageLocals } from '../render.js';
@@ -23,7 +23,8 @@ site.get(/^\/img\/(.+)-(share\.jpg|icon\.png)$/, async (req, res, next) => {
   return file ? res.sendFile(file, { maxAge: '7d' }) : next();
 });
 site.get('/theme.css', (req, res) => res.type('css').set('Cache-Control', 'public, max-age=31536000').send(themeCss(now().settings.appearance)));
-site.get('/robots.txt', (req, res) => res.type('text').send(robots(req)));
+// Hostinger answers /robots.txt itself on its free addresses and keeps Google out, so vercel.json asks for the second name.
+site.get(['/robots.txt', '/robots-txt'], (req, res) => res.type('text').send(robots(req)));
 site.get('/feed.xml', (req, res) => res.type('application/rss+xml').send(feed(req)));
 site.get('/llms.txt', (req, res) => res.type('text').send(llms(req)));
 site.get('/sitemap.xml', (req, res, next) => (now().settings.search.sitemap ? res.type('application/xml').send(sitemap(req)) : next()));
@@ -35,10 +36,9 @@ site.use((req, res, next) => {
 });
 
 /* Forms */
-const limit = (minutes, count, error) => rateLimit({ windowMs: minutes * 60_000, limit: count, standardHeaders: true, legacyHeaders: false, message: { error } });
 const form = express.json({ limit: '20kb' });
 
-site.post('/api/contact', limit(15, 5, 'Too many messages from this connection. Try again in 15 minutes.'), form, async (req, res) => {
+site.post('/api/contact', limit(15, 5, { message: { error: 'Too many messages from this connection. Try again in 15 minutes.' } }), form, async (req, res) => {
   // Only robots fill in the hidden field. They get a normal answer so they don't try again.
   if (req.body?.website) return res.status(201).json({ ok: true });
   const { errors, value } = validateMessage(req.body);
@@ -54,7 +54,7 @@ const commentsOpen = (e) => {
   const s = now().settings.comments;
   return s.on && e.meta.comments !== false && !(s.closeAfter && Date.now() - e.published_at > s.closeAfter * 86_400_000);
 };
-site.post('/api/comments', limit(15, 6, 'Too many comments from this connection. Try again in 15 minutes.'), form, async (req, res) => {
+site.post('/api/comments', limit(15, 6, { message: { error: 'Too many comments from this connection. Try again in 15 minutes.' } }), form, async (req, res) => {
   if (req.body?.website) return res.status(201).json({ ok: true });
   const entry = now().byId.get(Number(req.body?.entry));
   if (!entry || entry.type !== 'post' || !isLive(entry) || !commentsOpen(entry)) throw new Invalid('Comments are closed here.', 403);

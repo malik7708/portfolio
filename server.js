@@ -66,7 +66,12 @@ const plainSecurity = security(false), withAnalytics = security(true);
 
 app.use(compression());
 // To find the right PROXIES number on a new host: how many addresses arrive, without saying whose.
-if (process.env.SHOW_PROXIES) app.use((req, res, next) => { console.log(`proxies: ${(req.headers['x-forwarded-for'] || '').split(',').filter(Boolean).length} forwarded, from ${req.socket.remoteAddress || 'a socket'}, host ${req.headers.host}, asked for ${req.headers['x-forwarded-host']}, ${req.headers['x-forwarded-proto']}, secure ${req.secure}, picked no. ${(req.headers['x-forwarded-for'] || '').split(',').map((a) => a.trim()).indexOf(req.ip) + 1}`); next(); });
+if (process.env.SHOW_PROXIES) app.use((req, res, next) => {
+  const list = (name) => String(req.headers[name] || '').split(',').map((a) => a.trim()).filter(Boolean);
+  const all = list('x-forwarded-for'), vercel = list('x-vercel-forwarded-for');
+  console.log(`proxies: ${req.method} ${req.path}, ${all.length} forwarded, picked no. ${all.indexOf(req.ip) + 1}, vercel names ${vercel.length} at no. ${all.indexOf(vercel[0]) + 1}, own ${req.host}, secure ${req.secure}, headers ${Object.keys(req.headers).filter((h) => h.startsWith('x-')).join(' ')}`);
+  next();
+});
 app.use('/build', express.static(buildDir, dev ? { maxAge: 0 } : { maxAge: '1y', immutable: true }));
 app.use(async (req, res, next) => { await ready(/pakka_session=/.test(req.headers.cookie)); next(); });
 app.use((req, res, next) => (now().settings.search.analytics && !req.path.startsWith('/admin') ? withAnalytics : plainSecurity)(req, res, next));
