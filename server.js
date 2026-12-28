@@ -66,7 +66,7 @@ const plainSecurity = security(false), withAnalytics = security(true);
 
 app.use(compression());
 app.use('/build', express.static(buildDir, dev ? { maxAge: 0 } : { maxAge: '1y', immutable: true }));
-app.use(async (req, res, next) => { await ready(); next(); });
+app.use(async (req, res, next) => { await ready(/pakka_session=/.test(req.headers.cookie)); next(); });
 app.use((req, res, next) => (now().settings.search.analytics && !req.path.startsWith('/admin') ? withAnalytics : plainSecurity)(req, res, next));
 if (config.uploads) for (const dir of ['img', 'files']) app.use(`/${dir}`, express.static(path.join(config.uploads, dir), { index: false, dotfiles: 'ignore', maxAge: '7d' }));
 app.use(express.static(path.join(root, 'public'), { index: false, dotfiles: 'ignore', ...(dev ? {} : { maxAge: '7d' }) }));

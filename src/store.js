@@ -1,5 +1,7 @@
-// Keeps the site's content in memory so visitors never wait for the database.
-// Every change in the panel reloads it straight away.
+// Keeps the site's content in memory so visitors rarely wait for the database.
+// Hosts often run several copies of the site side by side. Every change in the panel
+// leaves a new mark in the database, and a copy that sees an unknown mark reads again.
+import { randomUUID } from 'node:crypto';
 import { Invalid, one, query, transaction } from './db.js';
 import { defaults, groups } from './settings.js';
 import { cleanBlocks, cleanFields, cleanMeta, cleanSeo, mediaName, plain, slugify, whole, address } from './clean.js';
@@ -8,12 +10,20 @@ const json = (value, fallback) => { try { return JSON.parse(value) ?? fallback; 
 const reserved = new Set(['admin', 'api', 'build', 'img', 'files', 'blog', 'search', 'feed.xml', 'sitemap.xml', 'robots.txt', 'theme.css', 'llms.txt']);
 export const kinds = { page: 'Page', post: 'Post', project: 'Project' };
 
-let state = null, loading = null, loadedAt = 0;
+let state = null, loading = null, loadedAt = 0, checkedAt = 0;
 
 export const fromRow = (row) => ({ ...row, blocks: json(row.blocks, []), seo: json(row.seo, {}), meta: json(row.meta, {}) });
 
+const lastChange = async () => json((await one("SELECT value FROM settings WHERE name = 'changed'"))?.value, '');
+
+/** Call after every change: tells the other copies, then reads the new content. */
 export async function load() {
+  await query("INSERT INTO settings (name, value) VALUES ('changed', ?) ON DUPLICATE KEY UPDATE value = VALUES(value)", [JSON.stringify(randomUUID().slice(0, 13))]);
+  return read();
+}
+async function read() {
   loading = (async () => {
+    const stamp = await lastChange(); // before the content, so a change made meanwhile is noticed next time
     const [rows, terms, links, media, settings, redirects, users] = await Promise.all([
       query('SELECT * FROM entries ORDER BY sort_order, published_at DESC, id'), query('SELECT * FROM terms ORDER BY name'), query('SELECT * FROM entry_terms'),
       query('SELECT * FROM media'), query('SELECT * FROM settings'), query('SELECT * FROM redirects'), query('SELECT id, name FROM users')]);
@@ -44,15 +54,26 @@ export async function load() {
       settings: s, entries, byId, paths, homepage, terms: [...termById.values()], people,
       media: new Map(media.map((m) => [m.name, { ...m, sizes: json(m.sizes, []) }])),
       redirects: new Map(redirects.map((r) => [r.from_path, r])),
-      stamp: Date.now().toString(36),
+      stamp,
     };
-    loadedAt = Date.now();
+    loadedAt = checkedAt = Date.now();
     return state;
   })();
   try { return await loading; } finally { loading = null; }
 }
-/** Current content. Reloads once a minute in case another program changed the database. */
-export const ready = async () => (state && Date.now() - loadedAt < 60_000 ? state : loading || load());
+/**
+ * Current content. Looks for changes once a second, or every time for someone who is logged in.
+ * Reads everything again once a minute in case another program changed the database.
+ */
+export async function ready(loggedIn = false) {
+  if (!state) return loading || read();
+  if (!loggedIn && Date.now() - checkedAt < 1000) return state;
+  checkedAt = Date.now();
+  try {
+    if (Date.now() - loadedAt > 60_000 || await lastChange() !== state.stamp) await (loggedIn ? read() : loading || read());
+  } catch (err) { console.error(`Showing the last known content: ${err.message || err.code}`); }
+  return state;
+}
 export const now = () => state;
 
 export const isLive = (e) => e.status === 'published' && e.published_at && e.published_at.getTime() <= Date.now();

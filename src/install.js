@@ -6,7 +6,7 @@ import { config } from './config.js';
 import { one, query } from './db.js';
 import { makeBlock } from './blocks.js';
 import { hashPassword } from './auth.js';
-import { load, now, saveEntry, saveSettings } from './store.js';
+import { load, now, ready, saveEntry, saveSettings } from './store.js';
 
 const newColumns = {
   messages: { phone: "VARCHAR(60) NOT NULL DEFAULT ''", page: "VARCHAR(190) NOT NULL DEFAULT ''", status: "ENUM('new','read','spam','trash') NOT NULL DEFAULT 'new'" },
@@ -22,18 +22,20 @@ export async function install() {
       await conn.query(`USE ${name}`).catch(() => { throw err; });
     });
     await conn.query(`USE ${name}`);
+    // Copies of the site that start together take turns, so the content is added once.
+    await conn.query('SELECT GET_LOCK(?, 60)', [`pakka ${database}`.slice(0, 64)]);
     await conn.query(await readFile(new URL('../db/schema.sql', import.meta.url), 'utf8'));
     for (const [table, columns] of Object.entries(newColumns)) {
       const [have] = await conn.query('SELECT COLUMN_NAME AS name FROM information_schema.COLUMNS WHERE TABLE_SCHEMA = ? AND TABLE_NAME = ?', [database, table]);
       for (const [column, type] of Object.entries(columns)) if (!have.some((c) => c.name === column)) await conn.query(`ALTER TABLE ${table} ADD COLUMN ${column} ${type}`);
     }
+    const fresh = !(await one('SELECT id FROM entries LIMIT 1')) && !(await one('SELECT name FROM settings LIMIT 1'));
+    if (fresh) await fill();
+    await ready();
+    if (fresh) await setVersion();
+    else await upgrade();
+    return fresh;
   } finally { await conn.end(); }
-  const fresh = !(await one('SELECT id FROM entries LIMIT 1')) && !(await one('SELECT name FROM settings LIMIT 1'));
-  if (fresh) await fill();
-  await load();
-  if (fresh) await setVersion();
-  else await upgrade();
-  return fresh;
 }
 
 const VERSION = 5;

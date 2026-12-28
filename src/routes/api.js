@@ -13,7 +13,6 @@ import { sameKeyword } from '../seo.js';
 import { cleanEntry, duplicateEntry, isLive, kinds, liveProjects, livePosts, load, movePaths, now, saveEntry, saveSettings, setStatus, statusOf, toProject } from '../store.js';
 
 export const api = Router();
-export const previews = new Map();
 
 const big = express.json({ limit: '60mb' }), normal = express.json({ limit: '6mb' });
 api.use((req, res, next) => (req.path === '/import' ? big : normal)(req, res, next));
@@ -100,15 +99,15 @@ api.post('/render', (req, res, next) => {
   };
   work().catch(next);
 });
-api.post('/preview', (req, res) => {
+api.post('/preview', async (req, res) => {
   const old = now().byId.get(Number(req.body.id));
   if (old) mine(req, old.id); else mayCreate(req, req.body.type);
   const entry = { ...cleanEntry(trusted(req, req.body), old), id: old?.id || 0, updated_at: new Date(), author: req.user.name, terms: now().terms.filter((t) => ids(req.body.categories || []).includes(t.id)) };
   entry.published_at ||= new Date();
   entry.path = old?.path || '#';
   const key = randomUUID();
-  previews.set(key, { entry, user: req.user.id });
-  if (previews.size > 40) previews.delete(previews.keys().next().value);
+  await query('INSERT INTO previews SET ?', [{ id: key, user_id: req.user.id, data: JSON.stringify(entry), created_at: new Date() }]);
+  await query('DELETE FROM previews WHERE created_at < ?', [new Date(Date.now() - 24 * 3600_000)]);
   res.json({ url: `/admin/preview/${key}` });
 });
 /** Pages to link to, for the link field and the menu editor. */

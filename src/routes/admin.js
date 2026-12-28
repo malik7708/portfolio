@@ -11,7 +11,7 @@ import { brokenLinks, descriptionOf, headFor, origin, reviewOf, titleOf } from '
 import { grade } from '../seo-check.js';
 import { groups } from '../settings.js';
 import { isLive, kinds, liveEntries, load, now, statusOf } from '../store.js';
-import { api, forEditor, forMedia, previews } from './api.js';
+import { api, forEditor, forMedia } from './api.js';
 import { showEntry } from './site.js';
 
 export const admin = Router();
@@ -184,9 +184,11 @@ admin.get('/canvas/:type', (req, res, next) => {
   return res.render('entry', { ...pageLocals(), entry, project: { ...entry, images: [], features: [], tech: [], summary: '' }, following: null, edit: true, head: headFor(req, { title: 'Editor', noindex: true }) });
 });
 admin.get('/preview/:key', async (req, res, next) => {
-  const found = previews.get(req.params.key);
-  if (!found || found.user !== req.user.id) return next();
-  return showEntry(req, res, found.entry, { notice: 'Preview' });
+  const found = await one('SELECT data FROM previews WHERE id = ? AND user_id = ?', [req.params.key, req.user.id]);
+  if (!found) return next();
+  const entry = JSON.parse(found.data);
+  for (const date of ['published_at', 'updated_at']) entry[date] = new Date(entry[date]);
+  return showEntry(req, res, entry, { notice: 'Preview' });
 });
 
 /* Other screens */
