@@ -94,7 +94,7 @@ Hosting aisi chahiye jis mein Node.js 20.12 ya naya, aur MySQL dono hon. Misal: 
 
 1. Hosting ke panel mein MySQL database banayein. Naam, user aur password sambhal lein.
 2. Nayi Node.js app banayein, GitHub jorein aur ye repo chunein.
-3. Start command `npm start`, aur file `server.js`.
+3. Hosting entry file mange to `start.cjs` likhein (Hostinger par yehi). Start command mange to `npm start`.
 4. Environment variables mein ye likhein:
 
 | Naam | Kya likhna hai |
