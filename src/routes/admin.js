@@ -1,10 +1,10 @@
 // The panel's screens. Buttons and forms on them talk to api.js.
 import express, { Router } from 'express';
+import { rateLimit } from 'express-rate-limit';
 import { Invalid, one, query } from '../db.js';
 import { can, canEdit, checkToken, createUser, findReset, logIn, logOut, passwordMatches, roleHelp, roles, setPassword, startReset } from '../auth.js';
 import { plain } from '../clean.js';
 import { config } from '../config.js';
-import { limit } from '../limits.js';
 import { mailReady, sendMail } from '../mail.js';
 import { pageLocals, showDate } from '../render.js';
 import { brokenLinks, descriptionOf, headFor, origin, reviewOf, titleOf } from '../seo.js';
@@ -16,7 +16,7 @@ import { showEntry } from './site.js';
 
 export const admin = Router();
 const form = express.urlencoded({ extended: false, limit: '20kb' });
-const slowDown = limit(15, 12, { skipSuccessfulRequests: true, handler: (req, res) => door(res.status(429), 'login', { error: 'Too many tries. Wait 15 minutes, then try again.' }) });
+const slowDown = rateLimit({ windowMs: 15 * 60_000, limit: 12, standardHeaders: true, legacyHeaders: false, skipSuccessfulRequests: true, handler: (req, res) => door(res.status(429), 'login', { error: 'Too many tries. Wait 15 minutes, then try again.' }) });
 const door = (res, screen, data = {}) => res.render('admin/door', { screen, error: '', errors: {}, values: {}, note: '', site: now().settings.general, mailReady, needCode: false, next: '', token: '', ...data });
 
 admin.use((req, res, next) => {
