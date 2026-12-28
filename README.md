@@ -108,6 +108,10 @@ Hosting aisi chahiye jis mein Node.js 20.12 ya naya, aur MySQL dono hon. Misal: 
 6. Site theek chale to domain us par le aayein.
 7. Panel mein SEO, Search engines mein Google Search Console ka code dalein, phir wahan `/sitemap.xml` jama karein.
 
+### Domain Vercel par, hosting kahin aur
+
+`vercel.json` Vercel ko kehta hai ke har address Hostinger wali site se laaye. Vercel sirf domain aur HTTPS sambhalta hai, wahan kuch banta nahi. Hosting ka address badle to `vercel.json` mein teeno jagah naya address likhein. `vercel` folder is liye hai ke Vercel ko koi folder chahiye hota hai.
+
 Panel mein login ke baad har kaam par "another site" wala error aaye to `PROXIES` mein `1` likhein.
 
 ## Code badalna ho
