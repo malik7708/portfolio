@@ -27,7 +27,8 @@ admin.use((req, res, next) => {
 
 /* First account, login and forgotten passwords */
 const noUsers = async () => !(await one('SELECT id FROM users LIMIT 1'));
-const atHome = (req) => ['127.0.0.1', '::1', '::ffff:127.0.0.1'].includes(req.socket.remoteAddress) && !req.headers['x-forwarded-for'] && !req.headers.forwarded;
+// A chosen SETUP_CODE means the site is on a host, where every visitor can look local behind the proxy.
+const atHome = (req) => !config.setupCode && ['127.0.0.1', '::1', '::ffff:127.0.0.1'].includes(req.socket.remoteAddress) && !req.headers['x-forwarded-for'] && !req.headers.forwarded;
 admin.get('/setup', async (req, res) => (await noUsers() ? door(res, 'setup', { needCode: !atHome(req) }) : res.redirect('/admin/login')));
 admin.post('/setup', slowDown, form, async (req, res) => {
   if (!(await noUsers())) return res.redirect('/admin/login');
