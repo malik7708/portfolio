@@ -5,6 +5,6 @@
   "buildCommand": "echo 'Nothing to build: the site runs on Hostinger'",
   "outputDirectory": "vercel",
   "redirects": [
-    { "source": "/((?!robots\\.txt$).*)", "destination": "https://nifty-seashell-oryx-80.hostingersite.com/$1", "statusCode": 307 }
+    { "source": "/((?!robots\\.txt$).*)", "destination": "https://its.abdurrehman.xyz/$1", "statusCode": 307 }
   ]
 }

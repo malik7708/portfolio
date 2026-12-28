@@ -112,7 +112,7 @@ Hosting aisi chahiye jis mein Node.js 20.12 ya naya, aur MySQL dono hon. Misal: 
 
 ### Domain Vercel par, hosting Hostinger par
 
-Vercel mein Domains, apna domain, DNS Records: Type `A`, Name `its`, Value Hostinger ka IP. Jab tak ye record na ho, `vercel.json` visitors ko Hostinger wale muft pate par bhejta hai. Record lag jaye to Vercel ke projects ki zaroorat nahi rehti.
+Vercel mein Domains, apna domain, DNS Records: Type `A`, Name `its`, Value Hostinger ka IP. Purana `vercel.app` wala pata `vercel.json` ke zariye asli domain par bhej deta hai.
 
 Panel mein login ke baad har kaam par "another site" wala error aaye to `PROXIES` mein `1` likhein.
 
