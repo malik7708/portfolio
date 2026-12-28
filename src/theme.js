@@ -14,4 +14,4 @@ export function themeCss({ paper, ink, accent, css }) {
 }
 
 /** Offered next to every color field. */
-export const swatches = ['#12302a', '#1b46f5', '#6a4bd8', '#d3122b', '#ff8a1e', '#ffc629', '#1a7a4a', '#16a3c2', '#000000', '#ffffff'];
+export const swatches = ['#0b3527', '#0f6f93', '#3a2a94', '#4a1f33', '#8e1423', '#b8440a', '#4c6b17', '#ffc629', '#bfe5cf', '#b9c7e8', '#000000', '#ffffff'];

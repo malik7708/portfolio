@@ -2,23 +2,23 @@
 <% if (b.look === 'phones') { %>
 <section <%- at('phones') %>>
   <h2 class="sr">Projects on a phone</h2>
-  <ul><% list.forEach((p) => { %><li><a href="<%= p.path %>"><%- include('../partials/picture', { name: p.phone, alt: `${p.title} on a phone`, sizes: '(min-width: 760px) 12vw, 8rem' }) %></a></li><% }) %></ul>
+  <ul><% list.forEach((p) => { %><li><a href="<%= p.path %>"><%- include('../partials/picture', { name: p.phone, alt: `${p.title} on a phone`, sizes: '(min-width: 760px) 14vw, 9rem' }) %></a></li><% }) %></ul>
 </section>
 <% } else if (b.look === 'list') { %>
 <section <%- at('row tools') %>>
-  <h2<%- ed('heading', 'Heading') %>><%= b.heading %></h2>
+  <h2 class="h2"<%- ed('heading', 'Heading') %>><%= b.heading %></h2>
   <ul class="rows"><% list.forEach((p) => { %><li><a href="<%= p.path %>"><h3 class="h3"><span><%= p.title %></span></h3><p><%= p.summary || p.tech.join(', ') %></p></a></li><% }) %></ul>
 </section>
-<% } else { const mixed = b.look === 'mixed'; %>
-<section <%- at(`work${mixed ? ' mixed' : ''}`) %>>
-  <% if (b.heading || b.more || edit) { %><div class="head"><h2 class="h2"<%- ed('heading', 'Heading (hidden when empty)') %>><%= b.heading %></h2><% if (b.more || edit) { %><a class="under" href="<%= b.href || '#' %>"><span<%- ed('more', 'Link') %>><%= b.more %></span></a><% } %></div><% } else { %><h2 class="sr">Projects</h2><% } %>
-  <div class="projects"><% list.forEach((p, i) => { %>
-    <a class="project tint" style="--c:<%= p.color || '#12302a' %>" href="<%= p.path %>">
-      <%- include('../partials/tile', { project: p, full: mixed && i % 3 === 0, first: mixed && !i }) %>
-      <h3 class="h3"><span><%= p.title %></span></h3>
-      <p><%= mixed ? p.summary : p.category %></p>
+<% } else { const full = b.look === 'mixed'; %>
+<section <%- at('work') %>>
+  <% if (b.heading || b.more || edit) { %><div class="head"><h2 class="h2"<%- ed('heading', 'Heading (hidden when empty)') %>><%= b.heading %></h2><% if (b.more || edit) { %><a class="under" href="<%= b.href || '#' %>"><span<%- ed('more', 'Link') %>><%= b.more %></span></a><% } %></div><% } else if (!full) { %><h2 class="sr">Projects</h2><% } %>
+  <% if (full) { %><div class="panels"><% list.forEach((p, i) => { %><%- include('../partials/project-panel', { project: p, flip: i % 2 }) %><% }) %></div>
+  <% } else { %><div class="mosaic"><% list.forEach((p) => { %>
+    <a class="project tone" style="<%= field(p.color) %>" href="<%= p.path %>">
+      <div><h3 class="h2"><span><%= p.title %></span></h3><p><%= p.category %></p></div>
+      <%- include('../partials/lineup', { project: p, tile: true }) %>
     </a><% }) %>
-  </div>
+  </div><% } %>
   <% if (!list.length && edit) { %><div class="slot">No projects match. Add one under Projects.</div><% } %>
 </section>
 <% } %>

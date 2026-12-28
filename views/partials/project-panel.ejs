@@ -1,0 +1,7 @@
+<a class="project full tone" style="<%= field(project.color) %>" href="<%= project.path %>">
+  <div class="stage<%= locals.flip ? ' flip' : '' %>">
+    <div class="stage-title"><<%= locals.level || 'h2' %> class="h1"><%= project.title %></<%= locals.level || 'h2' %>><p><%= project.category %></p></div>
+    <div class="stage-say"><p><%= project.summary %></p><span class="btn">View project</span></div>
+    <%- include('lineup', { project, alt: true, eager: locals.eager }) %>
+  </div>
+</a>

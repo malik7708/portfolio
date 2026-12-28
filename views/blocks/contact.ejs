@@ -1,8 +1,8 @@
 <% const steps = b.steps || [], has = site.email || site.phone || site.whatsapp; %>
 <section <%- at('contact') %>>
-  <div class="contact-head">
+  <div class="contact-head gold">
     <<%= heads ? 'h1' : 'h2' %> class="lines<%= heads ? '' : ' h2' %>"<%- ed('title', 'Title') %>><%= b.title %></<%= heads ? 'h1' : 'h2' %>>
-    <% if (b.text || edit) { %><p class="big lines"<%- ed('text', 'Text') %>><%= b.text %></p><% } %>
+    <% if (b.text || edit) { %><p class="lines"<%- ed('text', 'Text') %>><%= b.text %></p><% } %>
   </div>
   <form class="send-form" action="/api/contact" method="post" novalidate data-thanks="<%= b.thanks %>">
     <label class="trap" aria-hidden="true">Leave this empty<input name="website" tabindex="-1" autocomplete="off"></label>
@@ -13,7 +13,7 @@
     <button class="btn send" type="submit"><span<%- ed('button', 'Send message') %>><%= b.button || (edit ? '' : 'Send message') %></span></button>
     <p class="form-status" role="status"></p>
   </form>
-  <% if (steps.length || has) { %><div class="contact-side">
+  <% if (steps.length || has) { %><div class="contact-side gold">
     <% if (steps.length) { %><div><h2 class="h3"<%- ed('next', 'What happens next') %>><%= b.next %></h2><ol><% steps.forEach((s, i) => { %><li><span<%- ed(`steps.${i}.text`, 'Step') %>><%= s.text %></span></li><% }) %></ol></div><% } %>
     <% if (has) { %><address>
       <% if (site.email) { %><a class="under" href="mailto:<%= site.email %>"><%= site.email %></a><% } %>

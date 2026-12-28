@@ -1,6 +1,8 @@
-<section <%- at('page-head') %>>
+<section <%- at(`page-head${b.tone === 'dark' ? ' dark' : b.tone === 'accent' ? ' gold' : ''}`) %>>
   <h1 class="lines"<%- ed('title', 'Page title') %>><%= b.title %></h1>
-  <% if (b.text || edit) { %><p class="big lines"<%- ed('text', 'One or two sentences') %>><%= b.text %></p><% } %>
-  <% if (b.button || edit) { %><p class="acts"><a class="btn" href="<%= b.href || '#' %>"><span<%- ed('button', 'Button text') %>><%= b.button %></span></a></p><% } %>
+  <% if (b.text || b.button || edit) { %><div class="page-say">
+    <% if (b.text || edit) { %><p class="lines"<%- ed('text', 'One or two sentences') %>><%= b.text %></p><% } %>
+    <% if (b.button || edit) { %><a class="btn" href="<%= b.href || '#' %>"><span<%- ed('button', 'Button text') %>><%= b.button %></span></a><% } %>
+  </div><% } %>
   <% if (image(b.image)) { %><div class="banner-image"><%- include('../partials/picture', { name: b.image, sizes: '94vw', kind: 'post-image', eager: true }) %></div><% } %>
 </section>

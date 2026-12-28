@@ -5,6 +5,8 @@ const t = (name, label, more = {}) => ({ name, label, type: 'text', inline: true
 const link = (name, label, more = {}) => ({ name, label, type: 'link', ...more });
 const pick = (name, label, options, more = {}) => ({ name, label, type: 'select', options, ...more });
 
+const figures = [['none', 'None'], ['screens', 'Three screens'], ['board', 'A board with cards'], ['scan', 'A scan that finds a gap'], ['tidy', 'Lines falling into order']];
+
 const lorem = { q: 'A question customers ask', a: 'A short, direct answer.' };
 
 export const blocks = {
@@ -20,8 +22,8 @@ export const blocks = {
   },
   banner: {
     label: 'Page heading', icon: 'heading-1', group: 'Basics', about: 'The title at the top of a page',
-    fields: [t('title', 'Title', { placeholder: 'Page title' }), t('text', 'Introduction', { long: true, placeholder: 'One or two sentences' }), t('button', 'Button', { placeholder: 'Button text' }), link('href', 'Button link'), { name: 'image', label: 'Picture', type: 'image' }],
-    start: { title: 'Page title', text: '', button: '', href: '', image: '' },
+    fields: [t('title', 'Title', { placeholder: 'Page title' }), t('text', 'Introduction', { long: true, placeholder: 'One or two sentences' }), t('button', 'Button', { placeholder: 'Button text' }), link('href', 'Button link'), { name: 'image', label: 'Picture', type: 'image' }, pick('tone', 'Background', [['light', 'Light'], ['dark', 'Dark'], ['accent', 'Accent color']])],
+    start: { title: 'Page title', text: '', button: '', href: '', image: '', tone: 'light' },
   },
   image: {
     label: 'Picture', icon: 'image', group: 'Basics', about: 'One picture with a caption',
@@ -54,9 +56,9 @@ export const blocks = {
     start: { text: '', name: '', role: '' },
   },
   list: {
-    label: 'List with details', icon: 'list', group: 'Basics', about: 'Services, steps or prices in rows',
-    fields: [t('heading', 'Heading', { placeholder: 'Heading' }), { name: 'items', label: 'Rows', type: 'list', item: 'row', fields: [t('title', 'Title', { placeholder: 'Title' }), t('text', 'Details', { long: true, placeholder: 'Details' }), link('href', 'Link')] }],
-    start: { heading: 'Services', items: [{ title: 'First service', text: 'What it includes.', href: '' }, { title: 'Second service', text: 'What it includes.', href: '' }] },
+    label: 'List with details', icon: 'list', group: 'Basics', about: 'Services, steps or prices in rows or side by side',
+    fields: [t('heading', 'Heading', { placeholder: 'Heading' }), pick('look', 'Look', [['rows', 'Rows'], ['cells', 'Side by side']]), { name: 'items', label: 'Rows', type: 'list', item: 'row', fields: [t('title', 'Title', { placeholder: 'Title' }), t('text', 'Details', { long: true, placeholder: 'Details' }), link('href', 'Link'), pick('figure', 'Drawing', figures, { help: 'Shown when the list is side by side.' })] }],
+    start: { heading: 'Services', look: 'rows', items: [{ title: 'First service', text: 'What it includes.', href: '' }, { title: 'Second service', text: 'What it includes.', href: '' }] },
   },
   faq: {
     label: 'Questions', icon: 'circle-help', group: 'Basics', about: 'Answers that open on click. Google can read them as an FAQ',
@@ -84,23 +86,23 @@ export const blocks = {
     start: { code: '' },
   },
   hero: {
-    label: 'Opening', icon: 'panels-top-left', group: 'Crashworthy', about: 'A headline, two buttons and your projects, one after the other',
-    fields: [t('title', 'Headline', { long: true, placeholder: 'Headline' }), t('text', 'Text', { long: true, placeholder: 'One or two sentences' }), t('button', 'Button', { placeholder: 'Button text' }), link('href', 'Button link'), t('more', 'Second button', { placeholder: 'Second button' }), link('moreHref', 'Second button link'), pick('show', 'Below the headline', [['projects', 'Featured projects'], ['none', 'Nothing']]), { name: 'limit', label: 'How many projects', type: 'number', min: 1, max: 7 }],
+    label: 'Opening', icon: 'panels-top-left', group: 'Crashworthy', about: 'A headline, a button and your projects on three screens, one after the other',
+    fields: [t('title', 'Headline', { long: true, placeholder: 'Headline' }), t('text', 'Text', { long: true, placeholder: 'One or two sentences' }), t('button', 'Button', { placeholder: 'Button text' }), link('href', 'Button link'), t('more', 'Second button', { placeholder: 'Second button' }), link('moreHref', 'Second button link'), pick('show', 'Below the headline', [['projects', 'Featured projects'], ['none', 'Nothing']]), { name: 'limit', label: 'How many projects', type: 'number', min: 1, max: 6, help: 'Only projects with a computer, a tablet and a phone picture appear here.' }],
     start: { title: 'Your headline', text: '', button: 'Start a project', href: '/contact', more: '', moreHref: '', show: 'projects', limit: 5 },
   },
   panel: {
-    label: 'Call to action', icon: 'panel-bottom', group: 'Crashworthy', about: 'A dark band with a few words and a button',
+    label: 'Call to action', icon: 'panel-bottom', group: 'Crashworthy', about: 'A band in the accent color with a few words and a button',
     fields: [t('title', 'Title', { long: true, placeholder: 'Title' }), t('text', 'Text', { long: true, placeholder: 'Text' }), t('button', 'Button', { placeholder: 'Button text' }), link('href', 'Button link')],
     start: { title: 'Have a project in mind?', text: '', button: 'Start a project', href: '/contact' },
   },
   intro: {
-    label: 'Statement', icon: 'whole-word', group: 'Crashworthy', about: 'One or two paragraphs in larger text',
+    label: 'Statement', icon: 'whole-word', group: 'Crashworthy', about: 'A dark band with one or two paragraphs in larger text',
     fields: [t('main', 'First part', { long: true, placeholder: 'First part' }), t('more', 'Second part', { long: true, placeholder: 'Second part' })],
     start: { main: 'Say the one thing people should remember.', more: '' },
   },
   work: {
-    label: 'Projects', icon: 'layout-grid', group: 'Crashworthy', about: 'Your projects as pictures, phones or a list',
-    fields: [t('heading', 'Heading', { placeholder: 'Heading (hidden when empty)' }), pick('source', 'Which projects', [['featured', 'Featured'], ['other', 'Not featured'], ['all', 'All']]), pick('look', 'Look', [['grid', 'Two in a row'], ['mixed', 'One large, two small'], ['phones', 'A row of phones'], ['list', 'List']]), { name: 'skip', label: 'Leave out the first', type: 'number', min: 0, max: 60, help: 'For example the ones already shown at the top of the page.' }, { name: 'limit', label: 'How many', type: 'number', min: 0, max: 60, help: '0 shows all of them.' }, t('more', 'Link next to the heading', { placeholder: 'Link' }), link('href', 'Link goes to')],
+    label: 'Projects', icon: 'layout-grid', group: 'Crashworthy', about: 'Your projects on their own colors, as phones or as a list',
+    fields: [t('heading', 'Heading', { placeholder: 'Heading (hidden when empty)' }), pick('source', 'Which projects', [['featured', 'Featured'], ['other', 'Not featured'], ['all', 'All']]), pick('look', 'Look', [['grid', 'Two in a row'], ['mixed', 'Full screen, one over the other'], ['phones', 'A row of phones'], ['list', 'List']]), { name: 'skip', label: 'Leave out the first', type: 'number', min: 0, max: 60, help: 'For example the ones already shown at the top of the page.' }, { name: 'limit', label: 'How many', type: 'number', min: 0, max: 60, help: '0 shows all of them.' }, t('more', 'Link next to the heading', { placeholder: 'Link' }), link('href', 'Link goes to')],
     start: { heading: '', source: 'all', look: 'grid', skip: 0, limit: 0, more: '', href: '' },
   },
   demos: {
@@ -114,9 +116,9 @@ export const blocks = {
     start: { title: 'Try to break this form', text: 'Pick a test and compare. Everything runs in your browser, and nothing is sent anywhere.', weak: 'A typical form', strong: 'Our form' },
   },
   stages: {
-    label: 'Steps', icon: 'list-ordered', group: 'Crashworthy', about: 'Numbered steps next to each other',
-    fields: [t('heading', 'Heading', { placeholder: 'Heading (hidden when empty)' }), { name: 'items', label: 'Steps', type: 'list', item: 'step', max: 12, fields: [t('title', 'Title', { placeholder: 'Title' }), t('text', 'Text', { long: true, placeholder: 'What happens' })] }],
-    start: { heading: '', items: [{ title: 'First step', text: 'What happens.' }, { title: 'Second step', text: 'What happens.' }] },
+    label: 'Steps', icon: 'list-ordered', group: 'Crashworthy', about: 'Steps in order, as a staircase or as bars that fill up',
+    fields: [t('heading', 'Heading', { placeholder: 'Heading (hidden when empty)' }), pick('look', 'Look', [['stairs', 'Staircase'], ['bars', 'Bars']]), { name: 'items', label: 'Steps', type: 'list', item: 'step', max: 12, fields: [t('title', 'Title', { placeholder: 'Title' }), t('text', 'Text', { long: true, placeholder: 'What happens' })] }],
+    start: { heading: '', look: 'stairs', items: [{ title: 'First step', text: 'What happens.' }, { title: 'Second step', text: 'What happens.' }] },
   },
   compare: {
     label: 'Guest and attacker', icon: 'square-split-horizontal', group: 'Crashworthy', about: 'Drag to see what hides behind a page',

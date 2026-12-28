@@ -115,7 +115,7 @@ function breaker(box) {
     for (const name of ['name', 'message', 'note', 'send']) part(rig, name).textContent = now[name] || (['name', 'message'].includes(name) ? '\u00a0' : '');
     for (const el of $$('.rig-error', rig)) el.remove();
     for (const [name, text] of Object.entries(state.errors || {})) part(rig, name).after(Object.assign(document.createElement('p'), { className: 'rig-error', textContent: text }));
-    part(rig, 'name').style.cssText = state.spill ? 'white-space:nowrap;color:#b0301a' : state.wrap ? 'overflow-wrap:anywhere' : '';
+    part(rig, 'name').style.cssText = state.spill ? 'white-space:nowrap;color:#000' : state.wrap ? 'overflow-wrap:anywhere' : '';
     part(rig, 'send').classList.toggle('is-off', Boolean(state.off));
     $('.rig-pop', rig)?.remove();
     if (state.pop) $('.rig-card', rig).append(Object.assign(document.createElement('div'), { className: 'rig-pop', textContent: state.pop }));
@@ -129,11 +129,13 @@ function breaker(box) {
     for (const b of buttons) b.setAttribute('aria-pressed', String(b === button));
     show(rigs.weak, tests[test].weak);
     show(rigs.strong, tests[test].strong);
+    box.classList.add('tested');
     reset.hidden = false;
   });
   reset.addEventListener('click', () => {
     for (const b of buttons) b.removeAttribute('aria-pressed');
     for (const rig of Object.values(rigs)) show(rig);
+    box.classList.remove('tested');
     reset.hidden = true;
     buttons[0].focus({ preventScroll: true });
   });

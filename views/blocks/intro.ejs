@@ -1,3 +1,3 @@
-<section <%- at('intro') %>>
+<section <%- at('intro dark') %>>
   <% [['main', b.main, 'First part'], ['more', b.more, 'Second part']].forEach(([name, line, hint]) => { if (line || edit) { %><p class="lines"<%- ed(name, hint) %>><%= line %></p><% } }) %>
 </section>

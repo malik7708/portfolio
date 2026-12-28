@@ -1,5 +1,5 @@
 <% const tags = entry.terms.filter((t) => t.kind === 'tag'); if (tags.length) { %>
-<section class="row"><h2>Tags</h2><p class="tags"><% tags.forEach((t) => { %><a href="<%= t.path %>"><%= t.name %></a> <% }) %></p></section>
+<section class="row"><h2 class="h2">Tags</h2><p class="tags"><% tags.forEach((t) => { %><a href="<%= t.path %>"><%= t.name %></a> <% }) %></p></section>
 <% } %>
 <% if (locals.comments) { %><%- include('../partials/comments') %><% } %>
-<% if (following) { %><section class="row next"><h2>Next post</h2><ul class="rows"><li><a href="<%= following.path %>"><h3 class="h3"><span><%= following.title %></span></h3><p><%= following.excerpt || '' %></p></a></li></ul></section><% } %>
+<% if (following) { %><section class="row next"><h2 class="h2">Next post</h2><ul class="rows"><li><a href="<%= following.path %>"><h3 class="h3"><span><%= following.title %></span></h3><p><%= following.excerpt || '' %></p></a></li></ul></section><% } %>

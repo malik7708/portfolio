@@ -1,6 +1,7 @@
 /* Marks drawn over the page while it is being edited. */
 :root { --brick: #1a7a4a; --tile: var(--soft); }
 .top { position: relative; pointer-events: none; }
+body:has([data-blocks] > .dark:first-child) .top { --bg: var(--text); --ink: var(--page); --line: color-mix(in srgb, var(--ink) 18%, var(--bg)); }
 .skip, .staff { display: none; }
 .entry { padding-bottom: 8rem; }
 [data-blocks] { min-height: 8rem; }
@@ -16,20 +17,21 @@
 span[data-edit] { display: inline-block; }
 [contenteditable]:focus { outline: 0; }
 :is([data-edit], [data-entry]):empty::before { content: attr(data-placeholder); opacity: .45; pointer-events: none; }
-.ed-tools { border-radius: 6px; overflow: hidden; position: absolute; z-index: 40; right: 0; display: flex; align-items: center; background: #12302a; color: #fff; font: 500 14px/1 "Schibsted", system-ui, sans-serif; }
+.ed-tools { overflow: hidden; position: absolute; z-index: 40; right: 0; display: flex; align-items: center; background: #0b3527; color: #fff; font: 500 14px/1 "Special Gothic", system-ui, sans-serif; }
 .ed-tools span { padding: 0 .4rem 0 .8rem; }
 .ed-tools button { display: grid; place-items: center; width: 38px; height: 38px; }
 .ed-tools button:hover { background: #1a7a4a; }
 .ed-tools button:disabled { opacity: .35; pointer-events: none; }
 .ed-tools svg, .ed-plus svg { width: 18px; height: 18px; fill: none; stroke: currentColor; stroke-width: 1.75; stroke-linecap: round; stroke-linejoin: round; }
-.ed-plus { border-radius: 6px; position: absolute; z-index: 40; left: 50%; translate: -50% 0; display: flex; align-items: center; gap: 6px; padding: 9px 14px 9px 10px; background: #1a7a4a; color: #fff; font: 500 14px/1 "Schibsted", system-ui, sans-serif; }
-.ed-plus:hover { background: #12302a; }
-.slot { display: grid; place-items: center; width: 100%; border-radius: var(--round); min-height: 15rem; padding: 1rem; background: var(--tile); color: var(--muted); font-weight: 500; }
+.ed-plus { position: absolute; z-index: 40; left: 50%; translate: -50% 0; display: flex; align-items: center; gap: 6px; padding: 9px 14px 9px 10px; background: #1a7a4a; color: #fff; font: 500 14px/1 "Special Gothic", system-ui, sans-serif; }
+.ed-plus:hover { background: #0b3527; }
+.slot { display: grid; place-items: center; width: 100%; min-height: 15rem; padding: 1rem; background: var(--tile); color: var(--muted); font-weight: 500; }
 button.slot:hover { color: var(--ink); }
 .send-form .field { pointer-events: none; }
 .next, .shots, [data-shell] .comments { pointer-events: none; opacity: .5; }
-.breaker-tests button, .demo-stage, .show, .phones a, .project, .rows a { pointer-events: none; }
-.hero .slide .tile { height: 24rem; }
+.breaker-tests button, .demo-stage, .hero .lineup, .strip, .phones a, .project a, .rows a, .cells a { pointer-events: none; }
+.panels .project { position: static; }
+.contact:first-child .contact-head .h2 { font-size: clamp(2.375rem, 4.1vw, 4rem); line-height: 1.03; }
 .inspect .shot { width: 46%; }
 .inspect .shot img { object-position: left top; }
 .video iframe, .map iframe { pointer-events: none; }

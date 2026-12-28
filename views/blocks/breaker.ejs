@@ -1,5 +1,5 @@
 <% const tests = [['empty', 'Send it empty'], ['long', 'Paste a very long name'], ['double', 'Click Send seven times'], ['script', 'Inject a script'], ['offline', 'Cut the connection'], ['zoom', 'Double the text size']]; %>
-<section <%- at('breaker') %>>
+<section <%- at('breaker dark') %>>
   <div class="breaker-head">
     <h2 class="h2 lines"<%- ed('title', 'Title') %>><%= b.title %></h2>
     <% if (b.text || edit) { %><p class="lines"<%- ed('text', 'Text') %>><%= b.text %></p><% } %>
@@ -8,14 +8,14 @@
   <div class="breaker-pair">
     <% [['weak', b.weak || 'A typical form'], ['strong', b.strong || 'Our form']].forEach(([kind, name]) => { %>
     <div class="rig rig-<%= kind %>" data-rig="<%= kind %>">
+      <h3 class="h3"<%- ed(kind, 'Name') %>><%= name %></h3>
+      <p class="rig-verdict" data-part="verdict" aria-live="polite"></p>
       <div class="rig-card sheet">
-        <h3 class="h3"<%- ed(kind, 'Name') %>><%= name %></h3>
         <div class="rig-row"><span>Name</span><b data-part="name">Dana Reyes</b></div>
         <div class="rig-row"><span>Message</span><b data-part="message">Can you fix our checkout?</b></div>
         <span class="rig-send" data-part="send">Send</span>
         <p class="rig-note" data-part="note">Ready for a test.</p>
       </div>
-      <p class="rig-verdict" data-part="verdict" aria-live="polite"></p>
     </div>
     <% }) %>
   </div>

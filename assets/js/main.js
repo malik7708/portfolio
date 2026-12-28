@@ -38,7 +38,6 @@ document.addEventListener('keydown', (e) => {
 let lastY = scrollY;
 const header = () => {
   const y = scrollY;
-  top.classList.toggle('solid', y > 8);
   if (Math.abs(y - lastY) < 6) return;
   top.classList.toggle('away', y > lastY && y > innerHeight * 0.4);
   lastY = y;
@@ -47,73 +46,80 @@ addEventListener('scroll', header, { passive: true });
 header();
 top.addEventListener('focusin', () => top.classList.remove('away'));
 
-/* Showcase on the homepage: one project at a time. The bar under a project's name is the clock. */
+/* First screen: one project at a time, drawn from the bottom up. The bar under it is the clock. */
 for (const show of $$('.show')) {
-  const slides = $$('.slide', show), tabs = $$('.show-tabs button', show), stage = $('.show-stage', show), play = $('.show-play', show);
-  if (slides.length < 2) continue;
-  let at = 0;
-  const load = (i) => { for (const img of $$('img', slides[i % slides.length])) img.loading = 'eager'; };
-  const go = (i) => {
-    at = (i + slides.length) % slides.length;
-    slides.forEach((s, n) => s.classList.toggle('is-on', n === at));
-    tabs.forEach((t, n) => t.setAttribute('aria-pressed', String(n === at)));
-    stage.style.setProperty('--c', slides[at].dataset.color);
-    load(at);
-    load(at + 1);
+  const tabs = $$('.strip [data-href]', show), panes = $$('.pane', show).map((p) => $$('picture', p)), lineup = $('.lineup', show), strip = $('.strip', show), play = $('.strip-play', show);
+  if (tabs.length < 2) continue;
+  let at = 0, asked = 0;
+  // A project's pictures are fetched one turn ahead.
+  const fetchNext = (i) => { for (const pics of panes) { const pic = pics[i % tabs.length]; pic.classList.add('near'); $('img', pic).loading = 'eager'; } };
+  const go = async (to) => {
+    const i = (to + tabs.length) % tabs.length, turn = ++asked;
+    if (i === at) return;
+    fetchNext(i);
+    await Promise.race([Promise.all(panes.map((pics) => $('img', pics[i]).decode().catch(() => {}))), new Promise((done) => setTimeout(done, 900))]);
+    if (turn !== asked) return;
+    for (const pics of panes) pics.forEach((pic, n) => { pic.classList.toggle('was-on', n === at); pic.classList.toggle('is-on', n === i); });
+    at = i;
+    tabs.forEach((t, n) => t.setAttribute('aria-pressed', String(n === i)));
+    lineup.href = tabs[i].dataset.href;
+    lineup.setAttribute('aria-label', `View project: ${$('strong', tabs[i]).textContent}`);
+    if (strip.scrollWidth > strip.clientWidth) strip.scrollTo({ left: tabs[i].offsetLeft, behavior: calm ? 'auto' : 'smooth' });
+    fetchNext(i + 1);
   };
   tabs.forEach((tab, i) => tab.addEventListener('click', () => go(i)));
   const stop = (stopped) => { show.classList.toggle('stopped', stopped); play.setAttribute('aria-label', stopped ? 'Play' : 'Pause'); };
   play.addEventListener('click', () => stop(!show.classList.contains('stopped')));
-  // It rests while someone reads it, or when it is off the screen.
+  // It rests while someone looks closer, or when it is off the screen.
   const rest = { pointer: false, focus: false, away: false };
   const check = () => show.classList.toggle('resting', Object.values(rest).some(Boolean));
-  if (matchMedia('(hover: hover)').matches) for (const [name, is] of [['pointerenter', true], ['pointerleave', false]]) stage.addEventListener(name, () => { rest.pointer = is; check(); });
-  stage.addEventListener('focusin', (e) => { rest.focus = e.target.matches(':focus-visible'); check(); });
-  stage.addEventListener('focusout', () => { rest.focus = false; check(); });
-  new IntersectionObserver(([entry]) => { rest.away = !entry.isIntersecting; check(); }, { threshold: 0.35 }).observe(show);
+  if (matchMedia('(hover: hover)').matches) for (const [name, is] of [['pointerenter', true], ['pointerleave', false]]) lineup.addEventListener(name, () => { rest.pointer = is; check(); });
+  lineup.addEventListener('focusin', () => { rest.focus = lineup.matches(':focus-visible'); check(); });
+  lineup.addEventListener('focusout', () => { rest.focus = false; check(); });
+  new IntersectionObserver(([entry]) => { rest.away = !entry.isIntersecting; check(); }, { threshold: 0.35 }).observe(lineup);
   show.addEventListener('animationend', (e) => { if (e.animationName === 'fill') go(at + 1); });
   // Swiping on a phone
   let from = null;
-  stage.addEventListener('touchstart', (e) => { from = [e.touches[0].clientX, e.touches[0].clientY]; }, { passive: true });
-  stage.addEventListener('touchend', (e) => {
+  lineup.addEventListener('touchstart', (e) => { from = [e.touches[0].clientX, e.touches[0].clientY]; }, { passive: true });
+  lineup.addEventListener('touchend', (e) => {
     const x = e.changedTouches[0].clientX - from[0], y = e.changedTouches[0].clientY - from[1];
     if (Math.abs(x) > 45 && Math.abs(x) > Math.abs(y) * 1.5) go(at + (x < 0 ? 1 : -1));
   }, { passive: true });
   // The other projects' pictures wait until the page has finished loading.
   const begin = () => setTimeout(() => {
-    load(1);
+    fetchNext(1);
     show.classList.add('ready');
     if (!calm) { show.classList.add('plays'); play.hidden = false; }
   }, 600);
   if (document.readyState === 'complete') begin(); else addEventListener('load', begin, { once: true });
 }
 
-/* Devices rise into place when they come into view, and the front ones drift as the page scrolls */
+/* Things are drawn once, when they come into view */
 if (!calm) {
-  const tiles = $$('.project .tile, .project-lead .tile'), drifting = new Set();
-  const seen = new IntersectionObserver((list) => { for (const { target, isIntersecting } of list) if (isIntersecting) { target.classList.remove('wait'); seen.unobserve(target); } }, { threshold: 0.2 });
-  for (const tile of tiles) {
-    tile.classList.add('drift');
-    if (tile.getBoundingClientRect().top > innerHeight) { tile.classList.add('wait'); seen.observe(tile); }
+  const seen = new IntersectionObserver((list) => { for (const { target, isIntersecting } of list) if (isIntersecting) { target.classList.remove('wait'); seen.unobserve(target); } }, { threshold: 0.25 });
+  for (const el of $$('.project .lineup, .shots, .phones, .stairs, .bars')) if (el.getBoundingClientRect().top > innerHeight * 0.9) { el.classList.add('wait'); seen.observe(el); }
+  for (const fig of $$('.fig')) {
+    fig.classList.add('wait');
+    seen.observe(fig);
+    // Pointing at one plays it again.
+    fig.closest('a')?.addEventListener('pointerenter', () => { if (fig.classList.contains('wait')) return; fig.classList.add('wait'); setTimeout(() => fig.classList.remove('wait'), 420); });
   }
-  const near = new IntersectionObserver((list) => { for (const { target, isIntersecting } of list) drifting[isIntersecting ? 'add' : 'delete'](target); drift(); }, { rootMargin: '10%' });
+
+  // The phones move sideways with the page.
+  const rows = $$('.phones ul');
   const drift = () => {
-    const boxes = [...drifting].map((el) => [el, el.getBoundingClientRect()]);
-    for (const [el, box] of boxes) el.style.setProperty('--d', Math.max(-1, Math.min(1, (box.top + box.height / 2 - innerHeight / 2) / innerHeight)).toFixed(3));
+    for (const el of rows) {
+      const box = el.getBoundingClientRect();
+      if (box.bottom > 0 && box.top < innerHeight) el.style.setProperty('--d', ((box.top + box.height / 2 - innerHeight / 2) / innerHeight).toFixed(3));
+    }
   };
-  for (const el of [...tiles, ...$$('.phones ul')]) near.observe(el);
-  addEventListener('scroll', drift, { passive: true });
+  if (rows.length) { drift(); addEventListener('scroll', drift, { passive: true }); }
 
-  // The line above the steps is drawn once.
-  const lines = new IntersectionObserver((list) => { for (const { target, isIntersecting } of list) if (isIntersecting) { target.classList.remove('wait'); lines.unobserve(target); } }, { threshold: 0.35 });
-  for (const el of $$('.stages')) { el.classList.add('wait'); lines.observe(el); }
-
-  // Opening a project: its picture grows into the one at the top of the project's page.
+  // Opening a project: its main picture grows into the one at the top of the project's page.
   document.addEventListener('click', (e) => {
-    const tile = e.target.closest('a.project')?.querySelector('.tile');
-    if (!tile || e.ctrlKey || e.metaKey || e.shiftKey) return;
-    for (const el of $$('.tile')) el.style.viewTransitionName = 'none';
-    tile.style.viewTransitionName = 'lead';
+    const pane = e.target.closest('a.project, .show a.lineup')?.querySelector('.pane.pc');
+    if (!pane || e.ctrlKey || e.metaKey || e.shiftKey) return;
+    pane.style.viewTransitionName = 'lead';
   });
 }
 

@@ -2,7 +2,7 @@
 <% const words = status === 404 ? ['This page doesn’t exist', 'The address may have changed, or it was typed wrong.'] : status === 503 ? ['We’ll be right back', site.maintenanceText] : ['Something went wrong', 'Reload the page in a minute. If it keeps happening, send us a message.']; %>
 <main id="main" class="entry"><section class="page-head">
   <h1><%= words[0] %></h1>
-  <p class="big"><%= words[1] %></p>
-  <% if (status !== 503) { %><p class="acts"><a class="btn" href="/">Go to the homepage</a><a class="btn quiet" href="/contact">Contact us</a></p><% } %>
+  <div class="page-say"><p><%= words[1] %></p>
+  <% if (status !== 503) { %><p class="acts"><a class="btn" href="/">Go to the homepage</a><a class="btn quiet" href="/contact">Contact us</a></p><% } %></div>
 </section></main>
 <%- include('partials/foot') %>

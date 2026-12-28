@@ -12,7 +12,7 @@
   <% }) %><meta name="theme-color" content="<%= site.paper %>">
   <% if (site.favicon && image(site.favicon)) { %><link rel="icon" href="/img/<%= encodeURIComponent(site.favicon) %>-icon.png" type="image/png"><% } else { %><link rel="icon" href="/favicon.svg" type="image/svg+xml"><% } %>
   <link rel="alternate" href="/feed.xml" type="application/rss+xml" title="<%= site.name %>">
-  <link rel="preload" href="/build/schibsted.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="/build/special-gothic.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="<%= asset('style.css') %>">
   <% if (theme) { %><link rel="stylesheet" href="<%= theme %>"><% } %>
   <% if (locals.edit) { %><link rel="stylesheet" href="<%= asset('paper.css') %>"><script type="module" src="<%= asset('canvas.js') %>"></script>
@@ -21,7 +21,9 @@
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
-<header class="top">
+<% const page = locals.entry, opens = page?.type === 'page' ? page.blocks.find((b) => !b.hidden) : null; // The header takes the color of what is under it.
+const tone = opens?.type === 'hero' || opens?.data.tone === 'dark' ? ' dark' : opens?.data.tone === 'accent' ? ' gold' : ''; %>
+<header class="top<%= tone %><%= locals.project && !locals.edit ? ' tone' : '' %>"<% if (locals.project && !locals.edit) { %> style="<%= field(project.color) %>"<% } %>>
   <a class="brand" href="/"><% const logo = image(site.logo); if (logo) { %><img src="/img/<%= encodeURIComponent(site.logo) %>-<%= logo.sizes.find((w) => w >= 320) || logo.sizes.at(-1) %>.webp" alt="<%= site.name %>" width="<%= logo.width %>" height="<%= logo.height %>"><% } else { %><%- include('mark') %><%= site.name %><% } %></a>
   <button class="menu-button" type="button" aria-expanded="false" aria-controls="nav">Menu</button>
   <nav id="nav" aria-label="Main"><%- include('menu', { items: site.menus.header, here: locals.entry?.path || '' }) %></nav>

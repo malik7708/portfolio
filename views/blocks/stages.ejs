@@ -1,4 +1,4 @@
-<section <%- at('stages') %>>
+<section <%- at(b.look === 'bars' ? 'bars' : 'stairs') %> style="--n:<%= b.items.length %>">
   <% if (b.heading || edit) { %><h2 class="h2"<%- ed('heading', 'Heading (hidden when empty)') %>><%= b.heading %></h2><% } %>
   <ol>
     <% b.items.forEach((s, i) => { %>

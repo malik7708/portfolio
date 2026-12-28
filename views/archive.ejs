@@ -2,8 +2,8 @@
 <main id="main" class="entry">
   <section class="page-head">
     <h1><%= title %></h1>
-    <% if (about) { %><p class="big lines"><%= about %></p><% } %>
-    <% if (locals.query !== undefined || total > 6) { %><form class="find" action="/search" role="search"><label class="sr" for="q">Search</label><input id="q" name="q" type="search" value="<%= locals.query || '' %>" placeholder="Search" maxlength="100"><button class="btn" type="submit">Search</button></form><% } %>
+    <div class="page-say"><% if (about) { %><p class="lines"><%= about %></p><% } %>
+    <% if (locals.query !== undefined || total > 6) { %><form class="find" action="/search" role="search"><label class="sr" for="q">Search</label><input id="q" name="q" type="search" value="<%= locals.query || '' %>" placeholder="Search" maxlength="100"><button class="btn" type="submit">Search</button></form><% } %></div>
   </section>
   <section class="archive">
     <% if (locals.results) { %>

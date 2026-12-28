@@ -5,7 +5,7 @@
       <h2 class="h2 lines"<%- ed(`items.${i}.title`, 'Title') %>><%= s.title %></h2>
       <p class="lines"<%- ed(`items.${i}.text`, 'What it includes') %>><%= s.text %></p>
     </div>
-    <% if (has) { %><div class="demo-stage demo-<%= s.demo %>"><% if (s.demo === 'resize') { %><% if (whole) { %><%- include('../partials/squeeze', { project: whole, edit, small: true }) %><% } %><% } else { %><%- include(`../partials/demos/${s.demo}`, { uid: `${id}-${i}` }) %><% } %></div><% } %>
+    <% if (has) { %><div class="demo-stage demo-<%= s.demo %><%= s.demo === 'resize' ? ' tone' : '' %>"<% if (s.demo === 'resize' && whole) { %> style="<%= field(whole.color) %>"<% } %>><% if (s.demo === 'resize') { %><% if (whole) { %><%- include('../partials/squeeze', { project: whole, edit, small: true }) %><% } %><% } else { %><%- include(`../partials/demos/${s.demo}`, { uid: `${id}-${i}` }) %><% } %></div><% } %>
   </article>
   <% }) %>
 </section>

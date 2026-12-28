@@ -3,7 +3,7 @@
 import { config } from './config.js';
 import { blocks } from './blocks.js';
 import { image, livePosts, liveProjects, now, siteInfo } from './store.js';
-import { themeCss } from './theme.js';
+import { inkOn, themeCss } from './theme.js';
 
 const escape = (s) => String(s ?? '').replace(/[&<>"']/g, (c) => `&#${c.charCodeAt(0)};`);
 const pictureTag = (name, alt, sizes) => {
@@ -44,12 +44,14 @@ export function showDate(date, style = 'long') {
 
 /** Everything a template needs that is not specific to one page. */
 export function pageLocals() {
-  const site = siteInfo();
+  const site = siteInfo(), { ink } = now().settings.appearance;
   return {
     site, image, toolsFor, videoAddress, showDate, withPictures,
     projects: liveProjects(), posts: livePosts(), fileOf: (name) => now().media.get(name),
     siteUrl: site.url || config.siteUrl,
     theme: themeCss(now().settings.appearance) ? `/theme.css?v=${now().stamp}` : '',
+    /** A project's own color as a background, and a text color that can be read on it. */
+    field: (color) => `--bg:${color || ink};--ink:${inkOn(color || ink, ink)}`,
     minutes: (e) => Math.max(1, Math.round(JSON.stringify(e.blocks).split(/\s+/).length / 220)),
     known: (type) => Object.hasOwn(blocks, type),
   };

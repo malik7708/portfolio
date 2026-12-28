@@ -1,7 +1,7 @@
-<section <%- at('panel dark') %>>
+<section <%- at('panel gold') %>>
   <h2 class="h2 lines"<%- ed('title', 'Title') %>><%= b.title %></h2>
   <div class="panel-side">
-    <% if (b.text || edit) { %><p class="big lines"<%- ed('text', 'Text') %>><%= b.text %></p><% } %>
+    <% if (b.text || edit) { %><p class="lines"<%- ed('text', 'Text') %>><%= b.text %></p><% } %>
     <% if (b.button || edit) { %><p><a class="btn" href="<%= b.href || '#' %>"><span<%- ed('button', 'Button text') %>><%= b.button %></span></a></p><% } %>
   </div>
 </section>

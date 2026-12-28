@@ -38,7 +38,7 @@ export async function install() {
   } finally { await conn.end(); }
 }
 
-const VERSION = 7;
+const VERSION = 8;
 const setVersion = () => query("INSERT INTO settings (name, value) VALUES ('version', ?) ON DUPLICATE KEY UPDATE value = VALUES(value)", [JSON.stringify({ number: VERSION })]);
 const starter = async () => ({ start: await import('../data/starter.js'), media: JSON.parse(await readFile(new URL('../data/media.json', import.meta.url), 'utf8')) });
 
@@ -65,8 +65,11 @@ const menu6 = 'Work /work, Services /services, Crash test /crash-test, About /ab
 
 const order6 = 'vt-telecom lr-fragrances digitaldine voipterminator-telecom mg-rawalpindi islamabad-pestcontrol speedup-net abbasia-welfare-trust eduit netscan-pro wifi-auditor passguard cyber-pro';
 
+// The project colors versions 6 and 7 started with.
+const colors7 = { 'vt-telecom': '#4a2533', 'lr-fragrances': '#e3b04b', digitaldine: '#6a4bd8', 'mg-rawalpindi': '#d3122b', 'voipterminator-telecom': '#16c2e8', 'abbasia-welfare-trust': '#bfe5cf', 'islamabad-pestcontrol': '#c5ee4f', 'speedup-net': '#1a7a4a', eduit: '#ff8a1e', 'netscan-pro': '#000000', 'wifi-auditor': '#2b2f77', passguard: '#ff9ec4', 'cyber-pro': '#1b7fe0' };
+
 /**
- * Brings a site made with an older version up to date, once. Version 7 is a new design, so the
+ * Brings a site made with an older version up to date, once. Version 8 is a new design, so the
  * starting pages are written again. What was on them stays under History, and a page someone
  * has edited in the panel is left as it is.
  */
@@ -92,6 +95,10 @@ async function upgrade() {
 
   const listed = entries.filter((e) => e.type === 'project' && e.status !== 'trash').sort((a, b) => a.sort_order - b.sort_order).map((e) => e.slug).join(' ');
   if (from >= 6 && listed === order6) for (const [i, p] of start.projects.entries()) await query("UPDATE entries SET sort_order = ? WHERE type = 'project' AND slug = ?", [i, p.slug]);
+  if (from >= 6) for (const p of start.projects) {
+    const e = entries.find((x) => x.type === 'project' && x.slug === p.slug);
+    if (e?.meta.color === colors7[p.slug]) await query('UPDATE entries SET meta = ? WHERE id = ?', [JSON.stringify({ ...e.meta, color: p.color }), e.id]);
+  }
 
   // Pages. Before version 6 there was only a homepage, so a page at one of the other addresses is someone's own.
   await load();
@@ -109,7 +116,7 @@ async function upgrade() {
   const old = (value, ...starts) => (starts.includes(value) ? undefined : value);
   await saveSettings('general', { ...general, name: old(general.name, 'Pakka', 'My site') ?? start.site.name, tagline: old(general.tagline, 'Websites and web apps that hold up', 'Websites, crash-tested', '') ?? start.site.tagline });
   await saveSettings('contact', { ...contact, location: old(contact.location, 'Rawalpindi, Pakistan') ?? '' });
-  await saveSettings('appearance', { ...appearance, paper: old(appearance.paper, '#e9eaeb'), ink: old(appearance.ink, '#000000'), accent: old(appearance.accent, '#b9371f') });
+  await saveSettings('appearance', { ...appearance, paper: old(appearance.paper, '#e9eaeb'), ink: old(appearance.ink, '#000000', '#12302a'), accent: old(appearance.accent, '#b9371f') });
   if (from < 6) await saveSettings('menus', { header: [...menus.header.filter((i) => !/^\/#(work|services|contact)$/.test(i.url)), ...menuOf(start)], footer: menus.footer.filter((i) => !/^\/#/.test(i.url)) });
   else if (menus.header.map((i) => `${i.label} ${i.url}`).join(', ') === menu6) await saveSettings('menus', { ...menus, header: menuOf(start) });
   await setVersion();

@@ -1,14 +1,16 @@
-<section class="project-head">
-  <div>
-    <h1<%- locals.edit ? ' data-entry="title" data-placeholder="Project name"' : '' %>><%= project.title %></h1>
-    <% if (project.summary || locals.edit) { %><p class="big lines"<%- locals.edit ? ' data-entry="excerpt" data-placeholder="What it is, in one or two sentences"' : '' %>><%= project.summary %></p><% } %>
+<section class="project-head tone" style="<%= field(project.color) %>">
+  <div class="stage flat">
+    <div class="stage-title">
+      <h1<%- locals.edit ? ' data-entry="title" data-placeholder="Project name"' : '' %>><%= project.title %></h1>
+      <% if (project.summary || locals.edit) { %><p class="lines"<%- locals.edit ? ' data-entry="excerpt" data-placeholder="What it is, in one or two sentences"' : '' %>><%= project.summary %></p><% } %>
+    </div>
+    <dl class="stage-say facts">
+      <% if (project.category) { %><div><dt>Type</dt><dd><%= project.category %></dd></div><% } %>
+      <% if (project.tech.length) { %><div><dt>Built with</dt><dd><%= project.tech.join(', ') %></dd></div><% } %>
+      <% if (project.live_url) { %><div><dt>Live site</dt><dd><a href="<%= project.live_url %>" target="_blank" rel="noopener"><%= project.live_url.replace(/^https?:\/\/(www\.)?|\/$/g, '') %></a></dd></div><% } %>
+      <% if (site.showCode && project.repo_url) { %><div><dt>Code</dt><dd><a href="<%= project.repo_url %>" target="_blank" rel="noopener">View the code</a></dd></div><% } %>
+    </dl>
+    <% if (image(project.images[0]) || image(project.phone)) { %><%- include('../partials/lineup', { project, alt: true, eager: true }) %><% } %>
   </div>
-  <dl class="facts">
-    <% if (project.category) { %><div><dt>Type</dt><dd><%= project.category %></dd></div><% } %>
-    <% if (project.tech.length) { %><div><dt>Built with</dt><dd><%= project.tech.join(', ') %></dd></div><% } %>
-    <% if (project.live_url) { %><div><dt>Live site</dt><dd><a href="<%= project.live_url %>" target="_blank" rel="noopener"><%= project.live_url.replace(/^https?:\/\/(www\.)?|\/$/g, '') %></a></dd></div><% } %>
-    <% if (site.showCode && project.repo_url) { %><div><dt>Code</dt><dd><a href="<%= project.repo_url %>" target="_blank" rel="noopener">View the code</a></dd></div><% } %>
-  </dl>
 </section>
-<% if (image(project.images[0]) || image(project.phone)) { %><div class="project-lead tint" style="--c:<%= project.color || '#12302a' %>"><%- include('../partials/tile', { project, alt: `${project.title}, main screen`, eager: true }) %></div><% } %>
-<% if (project.features.length) { %><section class="row features"><h2>What it does</h2><ul><% project.features.forEach((f) => { %><li><%= f %></li><% }) %></ul></section><% } %>
+<% if (project.features.length) { %><section class="row features"><h2 class="h2">What it does</h2><ul><% project.features.forEach((f) => { %><li><%= f %></li><% }) %></ul></section><% } %>

@@ -4,7 +4,7 @@
     <div class="squeeze-page">
       <% sizes.forEach(([size, name]) => { %><%- include('picture', { name, alt: `${project.title} on a ${{ pc: 'desktop', tab: 'tablet', cell: 'phone' }[size]}`, sizes: locals.small ? (size === 'pc' ? '(min-width: 900px) 54vw, 92vw' : '(min-width: 900px) 26vw, 46vw') : (size === 'pc' ? '94vw' : size === 'tab' ? '(min-width: 900px) 60vw, 94vw' : '(min-width: 900px) 40vw, 50vw'), kind: `is-${size}` }) %><% }) %>
     </div>
-    <span class="squeeze-grip" aria-hidden="true"></span>
+    <span class="handle" aria-hidden="true"></span>
     <% if (!locals.edit) { %><input type="range" min="28.9" max="100" step="any" value="100" aria-label="Width of the page"><% } %>
   </div>
   <div class="squeeze-sizes"><% sizes.forEach(([size, , label, width]) => { %><button type="button" data-size="<%= size %>" data-width="<%= width %>" aria-pressed="<%= size === start[0] %>"><%= label %></button><% }) %></div>

@@ -1,0 +1,6 @@
+<% /* One project on a computer, a tablet and a phone, standing on the same line. */
+   const size = locals.tile ? ['(min-width: 760px) 25vw, 48vw', '(min-width: 760px) 14vw, 27vw', '(min-width: 760px) 8vw, 15vw'] : ['(min-width: 760px) 50vw, 92vw', '(min-width: 760px) 27vw, 58vw', '(min-width: 760px) 15vw, 33vw'];
+   const screens = [['pc', project.images[0], 'desktop'], ['tab', project.tablet, 'tablet'], ['cell', project.phone, 'phone']].filter(([, name]) => image(name)); %>
+<div class="lineup<%= locals.tile ? '' : ' stands' %><%= screens.length === 3 ? '' : ' has-' + screens.map(([kind]) => kind).join('-') %>"><% screens.forEach(([kind, name, on], i) => { %>
+  <div class="pane <%= kind %>"><%- include('picture', { name, alt: locals.alt ? `${project.title} on a ${on}` : '', sizes: screens.length === 1 ? '94vw' : size[i], eager: Boolean(locals.eager) && !i, soon: locals.eager }) %></div><% }) %>
+</div>

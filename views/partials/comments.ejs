@@ -1,5 +1,5 @@
 <section class="row comments" id="comments">
-  <h2><%= comments.list.length ? `${comments.list.length} ${comments.list.length === 1 ? 'comment' : 'comments'}` : 'Comments' %></h2>
+  <h2 class="h2"><%= comments.list.length ? `${comments.list.length} ${comments.list.length === 1 ? 'comment' : 'comments'}` : 'Comments' %></h2>
   <div>
     <% const show = (parent) => comments.list.filter((c) => (c.parent_id || null) === parent); %>
     <% const draw = (parent) => { const list = show(parent); if (!list.length) return; %><ol><% list.forEach((c) => { %><li id="comment-<%= c.id %>"><p><strong><%= c.name %></strong> <time datetime="<%= c.created_at.toISOString() %>"><%= showDate(c.created_at, 'medium') %></time></p><p class="lines"><%= c.body %></p><% draw(c.id); %></li><% }) %></ol><% }; draw(null); %>
