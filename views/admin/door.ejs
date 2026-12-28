@@ -20,7 +20,8 @@
     <% if (needCode) { field('code', 'Setup code', 'text', 'off'); %><p class="help">It is shown in the terminal or log where the site was started.</p><% } %>
     <% field('name', 'Your name', 'text', 'name', 'maxlength="120"'); } %>
     <% if (screen !== 'reset') field('email', 'Email', 'email', 'username', 'maxlength="190"'); %>
-    <% if (screen !== 'forgot') field('password', screen === 'login' ? 'Password' : 'Password, at least 10 characters', 'password', screen === 'login' ? 'current-password' : 'new-password', screen === 'login' ? '' : 'minlength="10"'); %>
+    <% const [label, autofill, rule] = screen === 'login' ? ['Password', 'current-password', ''] : ['Password, at least 10 characters', 'new-password', 'minlength="10"'];
+       if (screen !== 'forgot') field('password', label, 'password', autofill, rule); %>
     <% if (screen === 'login') { %><input type="hidden" name="next" value="<%= next %>"><label class="tick"><input type="checkbox" name="remember"> Stay logged in for 30 days</label><% } %>
     <button class="btn main"><%= { setup: 'Create account', login: 'Log in', forgot: 'Email me a link', reset: 'Save password' }[screen] %></button>
   </form>

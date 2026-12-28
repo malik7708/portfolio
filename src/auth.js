@@ -30,12 +30,13 @@ export async function passwordMatches(password, stored) {
   return timingSafeEqual(await derive(String(password).slice(0, 200), salt, 64), hash) && Boolean(stored);
 }
 
+const tooShort = 'Use at least 10 characters.';
 export function checkUser({ name, email, password, role }, { needPassword = true } = {}) {
   const value = { name: plain(name, 120), email: plain(email, 190).toLowerCase(), role: Object.hasOwn(roles, role) ? role : 'editor' };
   const errors = {};
   if (!value.name) errors.name = 'Enter a name.';
   if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(value.email)) errors.email = 'Enter an email address like name@example.com.';
-  if ((needPassword || password) && (typeof password !== 'string' || password.length < 10)) errors.password = 'Use at least 10 characters.';
+  if ((needPassword || password) && (typeof password !== 'string' || password.length < 10)) errors.password = tooShort;
   if (Object.keys(errors).length) throw new Invalid(errors);
   return value;
 }
@@ -45,7 +46,7 @@ export async function createUser(input) {
   return (await query('INSERT INTO users SET ?', [{ ...value, password: await hashPassword(input.password), created_at: new Date() }])).insertId;
 }
 export async function setPassword(userId, password, keepSession = '') {
-  if (typeof password !== 'string' || password.length < 10) throw new Invalid({ password: 'Use at least 10 characters.' });
+  if (typeof password !== 'string' || password.length < 10) throw new Invalid({ password: tooShort });
   await query('UPDATE users SET password = ?, reset_hash = NULL, reset_expires = NULL WHERE id = ?', [await hashPassword(password), userId]);
   await query('DELETE FROM sessions WHERE user_id = ? AND id <> ?', [userId, keepSession]);
 }
