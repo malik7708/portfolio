@@ -5,7 +5,6 @@ import { TableKit } from '@tiptap/extension-table';
 import { TextAlign } from '@tiptap/extension-text-align';
 import { Placeholder } from '@tiptap/extensions';
 import StarterKit from '@tiptap/starter-kit';
-import { inkOn } from '../../src/theme.js';
 
 const host = window.parent.pakkaEditor;
 const $ = (selector, from = document) => from.querySelector(selector);
@@ -63,8 +62,8 @@ function makeText(el, change) {
   el.contentEditable = 'plaintext-only';
   if (el.contentEditable !== 'plaintext-only') el.contentEditable = 'true';
   el.spellcheck = true;
-  const long = el.classList.contains('lines') || el.closest('.intro');
-  el.addEventListener('keydown', (e) => { if (e.key === 'Enter' && (!long || el.closest('.intro'))) { e.preventDefault(); el.blur(); } });
+  const long = el.classList.contains('lines');
+  el.addEventListener('keydown', (e) => { if (e.key === 'Enter' && !long) { e.preventDefault(); el.blur(); } });
   // Space would press the button or open the question this text sits in.
   el.addEventListener('keyup', (e) => { if (e.key === ' ') e.preventDefault(); });
   el.addEventListener('focus', () => { if (active) { active = null; host.formatting(null); } });
@@ -190,8 +189,6 @@ window.canvas = {
     return Boolean(el);
   },
   patchEntry(name, value, force = false) { const el = $(`[data-entry="${name}"]`); if (el && (force || document.activeElement !== el) && el.innerText !== value) el.textContent = value; },
-  /** The page's own color, as on the site. */
-  color(value) { const { style } = document.documentElement; if (value) { style.setProperty('--bg', value); style.setProperty('--ink', inkOn(value)); } else { style.removeProperty('--bg'); style.removeProperty('--ink'); } },
   select,
   focus(id) { const editor = [...editors].find(([key]) => key.startsWith(`${id} `))?.[1]; if (editor) editor.commands.focus('start'); else $(`[data-block="${id}"] [data-edit]`)?.focus(); },
   editor: () => active,

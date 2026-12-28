@@ -1,10 +1,10 @@
 <% const screen = image(project.images[0]), tablet = image(project.tablet), phone = image(project.phone);
-   const small = [tablet, phone].filter(Boolean).length; const lead = locals.eager;
-   const wide = lead || locals.full ? '(min-width: 900px) 56vw, 80vw' : locals.narrow ? '(min-width: 900px) 34vw, 74vw' : '(min-width: 900px) 42vw, 74vw'; %>
+   const small = [tablet, phone].filter(Boolean).length; const lead = locals.eager; const now = lead || locals.first;
+   const wide = lead || locals.full ? '(min-width: 900px) 44vw, 74vw' : '(min-width: 760px) 30vw, 66vw'; %>
 <div class="tile">
   <div class="set<%= !screen ? ' set-small' : small ? '' : ' set-pc' %>">
-    <% if (screen) { %><div class="pc"><%- include('picture', { name: project.images[0], alt: locals.alt || '', sizes: wide, kind: 'desktop', eager: lead }) %></div><% } %>
-    <% if (tablet) { %><div class="tab"><%- include('picture', { name: project.tablet, alt: '', sizes: lead ? '(min-width: 900px) 19vw, 24vw' : '(min-width: 900px) 13vw, 24vw', kind: 'tablet', eager: false }) %></div><% } %>
-    <% if (phone) { %><div class="cell"><%- include('picture', { name: project.phone, alt: '', sizes: lead ? '(min-width: 900px) 11vw, 14vw' : '(min-width: 900px) 9vw, 14vw', kind: 'phone', eager: false }) %></div><% } %>
+    <% if (screen) { %><div class="pc"><%- include('picture', { name: project.images[0], alt: locals.alt || '', sizes: wide, kind: 'desktop', eager: now }) %></div><% } %>
+    <% if (tablet) { %><div class="tab"><%- include('picture', { name: project.tablet, alt: '', sizes: lead ? '(min-width: 900px) 14vw, 24vw' : '(min-width: 760px) 10vw, 22vw', kind: 'tablet', eager: false, soon: now }) %></div><% } %>
+    <% if (phone) { %><div class="cell"><%- include('picture', { name: project.phone, alt: '', sizes: lead ? '(min-width: 900px) 8vw, 13vw' : '(min-width: 760px) 6vw, 12vw', kind: 'phone', eager: false, soon: now }) %></div><% } %>
   </div>
 </div>

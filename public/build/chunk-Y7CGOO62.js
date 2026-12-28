@@ -1,0 +1,1 @@
+var s=t=>1-(1-t)**4;function u(t,a,o,r){let i=performance.now(),n=requestAnimationFrame(function m(c){let e=Math.min(1,Math.max(0,(c-i)/o));r(t+(a-t)*s(e)),e<1&&(n=requestAnimationFrame(m))});return()=>cancelAnimationFrame(n)}export{u as a};

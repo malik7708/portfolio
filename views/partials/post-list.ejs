@@ -2,7 +2,7 @@
   <% list.forEach((p) => { %>
   <li><a href="<%= p.path %>">
     <% if (image(p.image)) { %><div class="tile"><%- include('picture', { name: p.image, alt: '', sizes: '(min-width: 900px) 30vw, 92vw', kind: 'cover' }) %></div><% } %>
-    <h3><%= p.title %></h3>
+    <h3 class="h3"><span><%= p.title %></span></h3>
     <p><time datetime="<%= p.published_at.toISOString() %>"><%= showDate(p.published_at) %></time></p>
   </a></li>
   <% }) %>

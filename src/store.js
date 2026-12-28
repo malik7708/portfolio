@@ -107,7 +107,7 @@ export async function saveSettings(group, input) {
 }
 function cleanMenus(input) {
   const items = (list, depth = 0) => (Array.isArray(list) ? list : []).slice(0, 40).map((i) => ({
-    label: plain(i.label, 80), url: address(i.url), newTab: i.newTab === true, ...(depth === 0 && { children: items(i.children, 1) }),
+    label: plain(i.label, 80), url: address(i.url), newTab: i.newTab === true, ...(depth === 0 && { button: i.button === true, children: items(i.children, 1) }),
   })).filter((i) => i.label && (i.url || i.children?.length));
   return { header: items(input?.header), footer: items(input?.footer) };
 }

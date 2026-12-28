@@ -149,9 +149,9 @@ function looks(value) {
   const box = h('aside', { class: 'looks' });
   box.draw = () => {
     const ink = inkOn(value.paper, value.ink), low = contrast(ink, value.paper) < 7;
-    box.replaceChildren(h('div', { class: 'sample', style: `background:${value.paper};color:${ink}` }, h('strong', {}, 'Websites, crash-tested'), h('span', { class: 'sample-go', style: `background:${ink};color:${value.paper}` }, 'Start a project')),
+    box.replaceChildren(h('div', { class: 'sample', style: `background:${value.paper};color:${ink}` }, h('strong', {}, 'We design and build websites that hold up.'), h('span', { class: 'sample-go', style: `background:${ink};color:${value.paper}` }, 'Start a project')),
       h('p', { class: low ? 'wrong' : 'soft' }, low ? 'Text is hard to read on this background.' : 'Easy to read.'),
-      h('p', { class: 'soft' }, 'To color one page, open it and choose Page color.'));
+      h('div', { class: 'sample', style: `background:${ink};color:${value.paper}` }, h('strong', {}, 'Have a project in mind?'), h('span', { class: 'sample-go', style: `background:${value.accent};color:${inkOn(value.accent, value.ink)}` }, 'Start a project')));
   };
   return box;
 }
@@ -172,14 +172,14 @@ function menus(value, touch) {
     const read = () => { value[key] = $$(':scope > li', list).map((li) => ({ ...li.item, children: $$(':scope > ol > li', li).map((c) => ({ ...c.item, children: undefined })) })); touch(); };
     const row = (item, open = false) => {
       const li = h('li', {});
-      li.item = { label: item.label || '', url: item.url || '', newTab: Boolean(item.newTab) };
+      li.item = { label: item.label || '', url: item.url || '', newTab: Boolean(item.newTab), button: Boolean(item.button) };
       const name = h('strong', {}, li.item.label || 'New link'), where = h('span', { class: 'soft' }, li.item.url);
       const label = h('input', { type: 'text', value: li.item.label, oninput: (e) => { li.item.label = e.target.value; name.textContent = e.target.value || 'New link'; read(); } });
       const link = linkInput(li.item.url, (url, found) => { li.item.url = url; where.textContent = url; if (found && !li.item.label) { label.value = found.title; li.item.label = found.title; name.textContent = found.title; } read(); });
       const kids = h('ol', { class: 'menu-list' }, (item.children || []).map((c) => row(c)));
       sort(kids);
       li.append(h('details', { open }, h('summary', {}, h('span', { class: 'grip' }, icon('grip-vertical')), name, where, iconButton('trash-2', 'Remove', (e) => { e.preventDefault(); li.remove(); read(); })),
-        h('div', { class: 'form' }, h('div', { class: 'f' }, h('label', { class: 'label' }, 'Link to'), link), h('label', { class: 'f' }, h('span', { class: 'label' }, 'Text'), label), h('label', { class: 'tick' }, h('input', { type: 'checkbox', checked: li.item.newTab, onchange: (e) => { li.item.newTab = e.target.checked; read(); } }), ' Open in a new tab'))), kids);
+        h('div', { class: 'form' }, h('div', { class: 'f' }, h('label', { class: 'label' }, 'Link to'), link), h('label', { class: 'f' }, h('span', { class: 'label' }, 'Text'), label), h('label', { class: 'tick' }, h('input', { type: 'checkbox', checked: li.item.newTab, onchange: (e) => { li.item.newTab = e.target.checked; read(); } }), ' Open in a new tab'), key === 'header' && h('label', { class: 'tick' }, h('input', { type: 'checkbox', checked: li.item.button, onchange: (e) => { li.item.button = e.target.checked; read(); } }), ' Show as a button'))), kids);
       return li;
     };
     const sort = (el) => Sortable.create(el, { group: { name: key, put: (to, from, dragged) => to.el === list || key === 'header' && !$(':scope > ol > li', dragged) }, handle: '.grip', animation: 150, fallbackOnBody: true, swapThreshold: 0.6, onEnd: read });

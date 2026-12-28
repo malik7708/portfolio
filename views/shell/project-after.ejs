@@ -1,7 +1,6 @@
-<% if (image(project.images[0]) && image(project.tablet) && image(project.phone)) { %>
-<section class="squeeze-block"><h2 class="sr">On every screen</h2><%- include('../partials/squeeze', { project, behind: 'Still fits.', edit: false }) %></section>
-<% } %>
-<% if (project.images.length > 1) { %>
-<div class="shots"><% project.images.slice(1).forEach((name) => { %><%- include('../partials/picture', { name, sizes: '(min-width: 900px) 62vw, 94vw' }) %><% }) %></div>
-<% } %>
-<% if (following) { const next = projects.find((p) => p.id === following.id) || following; %><a class="next tone" style="<%= tone(next.color || site.paper) %>" href="<%= following.path %>"><span>Next project</span><%- headline(following.title, { tag: 'strong', wide: 6.4, tall: 3.8 }) %></a><% } %>
+<% const whole = image(project.images[0]) && image(project.tablet) && image(project.phone); const rest = project.images.slice(1); %>
+<% if (rest.length) { %><div class="shots"><% rest.forEach((name) => { %><%- include('../partials/picture', { name, sizes: rest.length === 1 ? '94vw' : '(min-width: 760px) 46vw, 94vw' }) %><% }) %></div><% } %>
+<% if (whole) { %><section class="row"><div><h2 class="h2">On every screen</h2><p class="quiet-text">Drag the edge to resize the page.</p></div><%- include('../partials/squeeze', { project, edit: false }) %></section><% } %>
+<% if (following) { const next = projects.find((p) => p.id === following.id); if (next) { %><section class="work next"><div class="head"><h2 class="h2">Next project</h2><a class="under" href="/work">All projects</a></div>
+  <div class="projects mixed"><a class="project tint" style="--c:<%= next.color || '#12302a' %>" href="<%= next.path %>"><%- include('../partials/tile', { project: next, full: true }) %><h3 class="h3"><span><%= next.title %></span></h3><p><%= next.category %></p></a></div>
+</section><% } } %>

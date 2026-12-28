@@ -1,11 +1,7 @@
-<% const project = projects.find((p) => p.slug === b.project); const color = b.color || project?.color || '#1b46f5'; const title = b.title || project?.title || '', text = b.text || project?.summary || '', href = b.href || project?.path || ''; const shown = project && (image(project.images[0]) || image(project.phone)); %>
-<section <%- at(`panel tone${shown ? ' panel-project' : ''}`) %> style="<%= tone(color) %>">
-  <div class="panel-in">
-    <%- big('title', edit ? b.title : title, { wide: shown ? 7.6 : 6.6, tall: shown ? 4.2 : 3.6, placeholder: project?.title || 'Title' }) %>
-    <div class="panel-foot">
-      <% if (text || edit) { %><p class="lines"<%- ed('text', project?.summary || 'Text') %>><%= edit ? b.text : text %></p><% } %>
-      <% if ((b.button || edit) && (href || edit)) { %><p class="acts"><a class="btn" href="<%= href || '#' %>"<% if (project && !edit) { %> aria-label="<%= b.button %>: <%= title %>"<% } %>><span<%- ed('button', 'Button text') %>><%= b.button %></span></a></p><% } %>
-    </div>
-    <% if (shown) { %><%- include('../partials/tile', { project, alt: `${project.title} on a desktop, a tablet and a phone` }) %><% } %>
+<section <%- at('panel dark') %>>
+  <h2 class="h2 lines"<%- ed('title', 'Title') %>><%= b.title %></h2>
+  <div class="panel-side">
+    <% if (b.text || edit) { %><p class="big lines"<%- ed('text', 'Text') %>><%= b.text %></p><% } %>
+    <% if (b.button || edit) { %><p><a class="btn" href="<%= b.href || '#' %>"><span<%- ed('button', 'Button text') %>><%= b.button %></span></a></p><% } %>
   </div>
 </section>

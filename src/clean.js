@@ -98,6 +98,6 @@ export function cleanMeta(type, meta = {}) {
       tablet: mediaName(meta.tablet), phone: mediaName(meta.phone), featured: meta.featured === true, source: meta.source === 'github' ? 'github' : '',
     };
   }
-  if (type === 'post') return { comments: meta.comments !== false, showImage: meta.showImage !== false, color: color(meta.color, '') };
-  return { bare: meta.bare === true, color: color(meta.color, '') };
+  if (type === 'post') return { comments: meta.comments !== false, showImage: meta.showImage !== false };
+  return { bare: meta.bare === true };
 }

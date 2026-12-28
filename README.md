@@ -1,6 +1,6 @@
 # Crashworthy
 
-Agency ki website aur us ka apna admin panel. Node.js (Express), MySQL, GSAP aur WebGL.
+Agency ki website aur us ka apna admin panel. Node.js (Express) aur MySQL.
 
 ## Chalane ka tareeqa (VS Code)
 
@@ -26,7 +26,7 @@ Database aur tables khud ban jate hain. MySQL ka password hai to `.env` mein `DB
 2. Panel se apni tasveerein upload ki thin to purane folder se `uploads`, `public/img` aur `public/files` naye folder mein copy karein. Jo file pehle se mojood ho use Skip karein, Replace nahi.
 3. `npm install`, phir `npm run dev`.
 
-Aap ka likha hua, messages aur accounts waise hi rehte hain. Naye pages (Work, Services, Crash test, About, Contact), un ka menu, projects ke rang aur naya homepage khud aa jate hain. Homepage ka purana version us ke History mein hota hai.
+Aap ka likha hua, messages aur accounts waise hi rehte hain. Naya design aur us ke pages (Home, Work, Services, How we test, About, Contact) khud aa jate hain. Jo page aap ne panel se badla ho wo waise hi rehta hai, aur baqi pages ka purana version un ke History mein hota hai.
 
 ## Panel mein kya kahan hai
 
@@ -52,8 +52,8 @@ Aap ka likha hua, messages aur accounts waise hi rehte hain. Naye pages (Work, S
 - Dayein taraf teen tab hain: Section (us hisse ki settings), Page (address, tasveer, tareekh) aur SEO.
 - `Ctrl+S` save, `Ctrl+Z` wapas.
 - Draft khud save hota hai. Jo page live hai wo sirf Update dabane par badalta hai.
-- Har page ka apna rang hai: Page tab mein Page color.
-- Bari headline mein nayi line ke liye Enter dabayein. Lafzon ki chaurai khud theek hoti hai.
+- Headline mein nayi line ke liye Enter dabayein.
+- Menu ka koi link button ki shakal mein chahiye to Menus mein us par Show as a button lagayein.
 - Purana version chahiye to Page tab mein History kholein.
 
 ## Project ki teen tasveerein
@@ -66,7 +66,7 @@ Har project mein PC, tablet aur mobile aik saath nazar aate hain. Projects mein 
 | Tablet screen | 820 x 1180 |
 | Phone screen | 390 x 844 |
 
-Screenshot lene ke liye Chrome mein site kholein, `F12` phir `Ctrl+Shift+M` dabayein, upar size likhein, phir teen nuqton wale menu se Capture screenshot. Project ka rang bhi isi tab mein hai; Work page par wahi patti banti hai.
+Screenshot lene ke liye Chrome mein site kholein, `F12` phir `Ctrl+Shift+M` dabayein, upar size likhein, phir teen nuqton wale menu se Capture screenshot. Project ka rang bhi isi tab mein hai. Wo tasveeron ke peeche halka sa nazar aata hai.
 
 ## Users
 
@@ -121,9 +121,8 @@ Panel mein login ke baad har kaam par "another site" wala error aaye to `PROXIES
 | Kya | Kahan |
 | --- | --- |
 | Design | `assets/css/site.css` |
-| Animations | `assets/js/main.js`, `assets/js/crumple.js` |
-| 3D dummy | `assets/js/dummy.js`, `assets/js/hero.js` |
-| Services aur Crash test ke demo | `assets/js/demos.js` |
+| Animations | `assets/js/main.js`, `assets/js/tween.js` |
+| Services aur How we test ke demo | `assets/js/demos.js` |
 | Shuru ka likha hua | `data/starter.js` |
 | Hisson ki list | `src/blocks.js`, `views/blocks/` |
 | Panel | `assets/admin/`, `views/admin/` |

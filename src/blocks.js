@@ -19,7 +19,7 @@ export const blocks = {
     start: { html: '', label: '', place: 'right', large: false },
   },
   banner: {
-    label: 'Page heading', icon: 'heading-1', group: 'Basics', about: 'The big title at the top of a page',
+    label: 'Page heading', icon: 'heading-1', group: 'Basics', about: 'The title at the top of a page',
     fields: [t('title', 'Title', { placeholder: 'Page title' }), t('text', 'Introduction', { long: true, placeholder: 'One or two sentences' }), t('button', 'Button', { placeholder: 'Button text' }), link('href', 'Button link'), { name: 'image', label: 'Picture', type: 'image' }],
     start: { title: 'Page title', text: '', button: '', href: '', image: '' },
   },
@@ -45,7 +45,7 @@ export const blocks = {
   },
   buttons: {
     label: 'Buttons', icon: 'square-mouse-pointer', group: 'Basics', about: 'One or more links that stand out',
-    fields: [{ name: 'items', label: 'Buttons', type: 'list', item: 'button', max: 6, fields: [t('label', 'Text', { placeholder: 'Button' }), link('href', 'Link'), pick('style', 'Style', [['solid', 'Solid'], ['brick', 'Underlined']])] }, pick('place', 'Position', [['left', 'Left'], ['right', 'Right column'], ['center', 'Center']])],
+    fields: [{ name: 'items', label: 'Buttons', type: 'list', item: 'button', max: 6, fields: [t('label', 'Text', { placeholder: 'Button' }), link('href', 'Link'), pick('style', 'Style', [['solid', 'Dark'], ['brick', 'Light']])] }, pick('place', 'Position', [['left', 'Left'], ['right', 'Right column'], ['center', 'Center']])],
     start: { items: [{ label: 'Contact us', href: '/contact', style: 'solid' }], place: 'left' },
   },
   quote: {
@@ -84,49 +84,49 @@ export const blocks = {
     start: { code: '' },
   },
   hero: {
-    label: 'Crash headline', icon: 'person-standing', group: 'Crashworthy', about: 'A huge headline with the 3D crash test dummy',
-    fields: [t('title', 'Headline', { long: true, placeholder: 'Headline' }), t('text', 'Text', { long: true, placeholder: 'One or two sentences' }), t('button', 'Button', { placeholder: 'Button text' }), link('href', 'Button link'), t('more', 'Second link', { placeholder: 'Second link' }), link('moreHref', 'Second link goes to'), pick('pose', 'The dummy', [['throw', 'Flies into the headline'], ['hang', 'Hangs from a cable'], ['sit', 'Sits on the headline'], ['none', 'Not here']])],
-    start: { title: 'Your headline', text: '', button: 'Start a project', href: '/contact', more: '', moreHref: '', pose: 'throw' },
+    label: 'Opening', icon: 'panels-top-left', group: 'Crashworthy', about: 'A headline, two buttons and your projects, one after the other',
+    fields: [t('title', 'Headline', { long: true, placeholder: 'Headline' }), t('text', 'Text', { long: true, placeholder: 'One or two sentences' }), t('button', 'Button', { placeholder: 'Button text' }), link('href', 'Button link'), t('more', 'Second button', { placeholder: 'Second button' }), link('moreHref', 'Second button link'), pick('show', 'Below the headline', [['projects', 'Featured projects'], ['none', 'Nothing']]), { name: 'limit', label: 'How many projects', type: 'number', min: 1, max: 7 }],
+    start: { title: 'Your headline', text: '', button: 'Start a project', href: '/contact', more: '', moreHref: '', show: 'projects', limit: 5 },
   },
   panel: {
-    label: 'Color panel', icon: 'panel-top', group: 'Crashworthy', about: 'A full screen of color. The next one crushes it as people scroll',
-    fields: [{ name: 'color', label: 'Color', type: 'color' }, pick('project', 'Show a project', 'projects', { none: 'None', help: 'Uses its pictures, and its name and summary where you leave the text empty.' }), t('title', 'Title', { long: true, placeholder: 'Title' }), t('text', 'Text', { long: true, placeholder: 'Text' }), t('button', 'Button', { placeholder: 'Button text' }), link('href', 'Button link')],
-    start: { color: '#1b46f5', project: '', title: '', text: '', button: '', href: '' },
+    label: 'Call to action', icon: 'panel-bottom', group: 'Crashworthy', about: 'A dark band with a few words and a button',
+    fields: [t('title', 'Title', { long: true, placeholder: 'Title' }), t('text', 'Text', { long: true, placeholder: 'Text' }), t('button', 'Button', { placeholder: 'Button text' }), link('href', 'Button link')],
+    start: { title: 'Have a project in mind?', text: '', button: 'Start a project', href: '/contact' },
   },
   intro: {
-    label: 'Statement', icon: 'whole-word', group: 'Crashworthy', about: 'Large words that darken as people read',
+    label: 'Statement', icon: 'whole-word', group: 'Crashworthy', about: 'One or two paragraphs in larger text',
     fields: [t('main', 'First part', { long: true, placeholder: 'First part' }), t('more', 'Second part', { long: true, placeholder: 'Second part' })],
     start: { main: 'Say the one thing people should remember.', more: '' },
   },
   work: {
-    label: 'Projects', icon: 'layout-grid', group: 'Crashworthy', about: 'Your projects as color bands, large pictures or a list',
-    fields: [t('heading', 'Heading', { placeholder: 'Heading (hidden when empty)' }), pick('source', 'Which projects', [['featured', 'Featured'], ['other', 'Not featured'], ['all', 'All']]), pick('look', 'Look', [['bands', 'Color bands that open'], ['grid', 'Large pictures'], ['list', 'List']]), { name: 'limit', label: 'How many', type: 'number', min: 0, max: 60, help: '0 shows all of them.' }],
-    start: { heading: '', source: 'all', look: 'bands', limit: 0 },
+    label: 'Projects', icon: 'layout-grid', group: 'Crashworthy', about: 'Your projects as pictures, phones or a list',
+    fields: [t('heading', 'Heading', { placeholder: 'Heading (hidden when empty)' }), pick('source', 'Which projects', [['featured', 'Featured'], ['other', 'Not featured'], ['all', 'All']]), pick('look', 'Look', [['grid', 'Two in a row'], ['mixed', 'One large, two small'], ['phones', 'A row of phones'], ['list', 'List']]), { name: 'skip', label: 'Leave out the first', type: 'number', min: 0, max: 60, help: 'For example the ones already shown at the top of the page.' }, { name: 'limit', label: 'How many', type: 'number', min: 0, max: 60, help: '0 shows all of them.' }, t('more', 'Link next to the heading', { placeholder: 'Link' }), link('href', 'Link goes to')],
+    start: { heading: '', source: 'all', look: 'grid', skip: 0, limit: 0, more: '', href: '' },
   },
   demos: {
     label: 'Services with demos', icon: 'hand', group: 'Crashworthy', about: 'Each service next to something people can try',
-    fields: [{ name: 'items', label: 'Services', type: 'list', item: 'service', max: 8, fields: [t('title', 'Title', { placeholder: 'Title' }), t('text', 'Text', { long: true, placeholder: 'What it includes' }), pick('demo', 'What people can try', [['none', 'Nothing'], ['resize', 'Resize a real site'], ['orders', 'Run a restaurant’s orders'], ['password', 'Crash a password'], ['cleanup', 'Clean up a messy list']])] }],
+    fields: [{ name: 'items', label: 'Services', type: 'list', item: 'service', max: 8, fields: [t('title', 'Title', { placeholder: 'Title' }), t('text', 'Text', { long: true, placeholder: 'What it includes' }), pick('demo', 'What people can try', [['none', 'Nothing'], ['resize', 'Resize a real site'], ['orders', 'Run a restaurant’s orders'], ['password', 'Check a password'], ['cleanup', 'Clean up a messy list']])] }],
     start: { items: [{ title: 'First service', text: 'What it includes.', demo: 'resize' }, { title: 'Second service', text: 'What it includes.', demo: 'orders' }] },
   },
   breaker: {
-    label: 'Break this form', icon: 'hammer', group: 'Crashworthy', about: 'Two forms take the same six hits. One of them holds',
-    fields: [t('title', 'Title', { long: true, placeholder: 'Title' }), t('text', 'Text', { long: true, placeholder: 'Text' }), t('weak', 'Name of the weak form', { placeholder: 'A typical form' }), t('strong', 'Name of the strong form', { placeholder: 'Ours' })],
-    start: { title: 'Pick a way to break it.', text: 'Both forms run right here in your browser. Nothing you do is sent anywhere.', weak: 'A typical form', strong: 'Ours' },
+    label: 'Two forms, one test', icon: 'hammer', group: 'Crashworthy', about: 'A weak and a strong form take the same six tests',
+    fields: [t('title', 'Title', { long: true, placeholder: 'Title' }), t('text', 'Text', { long: true, placeholder: 'Text' }), t('weak', 'Name of the weak form', { placeholder: 'A typical form' }), t('strong', 'Name of the strong form', { placeholder: 'Our form' })],
+    start: { title: 'Try to break this form', text: 'Pick a test and compare. Everything runs in your browser, and nothing is sent anywhere.', weak: 'A typical form', strong: 'Our form' },
   },
   stages: {
-    label: 'Stages', icon: 'list-ordered', group: 'Crashworthy', about: 'Numbered steps whose titles stretch as people scroll',
-    fields: [t('heading', 'Heading', { placeholder: 'Heading (hidden when empty)' }), { name: 'items', label: 'Stages', type: 'list', item: 'stage', max: 12, fields: [t('title', 'Title', { placeholder: 'Title' }), t('text', 'Text', { long: true, placeholder: 'What happens' })] }],
+    label: 'Steps', icon: 'list-ordered', group: 'Crashworthy', about: 'Numbered steps next to each other',
+    fields: [t('heading', 'Heading', { placeholder: 'Heading (hidden when empty)' }), { name: 'items', label: 'Steps', type: 'list', item: 'step', max: 12, fields: [t('title', 'Title', { placeholder: 'Title' }), t('text', 'Text', { long: true, placeholder: 'What happens' })] }],
     start: { heading: '', items: [{ title: 'First step', text: 'What happens.' }, { title: 'Second step', text: 'What happens.' }] },
   },
   compare: {
     label: 'Guest and attacker', icon: 'square-split-horizontal', group: 'Crashworthy', about: 'Drag to see what hides behind a page',
     fields: [t('title', 'Title', { long: true, placeholder: 'Title' }), { name: 'image', label: 'Picture', type: 'image' }, { name: 'checks', label: 'Points', type: 'list', item: 'point', max: 4, fields: [t('title', 'Question', { placeholder: 'Question' }), t('text', 'Answer', { long: true, placeholder: 'Answer' })] }, t('note', 'Note on the left', { long: true, placeholder: 'Note' }), t('more', 'Note on the right', { long: true, placeholder: 'Second note' })],
-    start: { title: 'What visitors see, and what we check.', image: '', checks: [{ title: 'Question', text: 'Answer' }], note: 'Drag to compare.', more: '' },
+    start: { title: 'What visitors see, and what we check', image: '', checks: [{ title: 'Question', text: 'Answer' }], note: 'Drag to compare.', more: '' },
   },
   squeeze: {
     label: 'Resize a site', icon: 'monitor-smartphone', group: 'Crashworthy', about: 'Drag a handle to shrink a project from desktop to phone',
-    fields: [t('title', 'Title', { long: true, placeholder: 'Title' }), t('note', 'Note', { long: true, placeholder: 'Note' }), pick('project', 'Project', 'projects', { none: 'The first one', help: 'Needs a computer, a tablet and a phone picture.' }), { name: 'behind', label: 'Words behind the page', type: 'text' }],
-    start: { title: 'Squeeze it.', note: 'The page has to fit every screen your customers own.', project: '', behind: 'Still fits.' },
+    fields: [t('title', 'Title', { long: true, placeholder: 'Title' }), t('note', 'Note', { long: true, placeholder: 'Note' }), pick('project', 'Project', 'projects', { none: 'The first one', help: 'Needs a computer, a tablet and a phone picture.' })],
+    start: { title: 'One site, every screen', note: 'Drag the edge to see the same page on a tablet and a phone.', project: '' },
   },
   posts: {
     label: 'Latest posts', icon: 'newspaper', group: 'Crashworthy', about: 'The newest posts from your blog',
@@ -134,9 +134,9 @@ export const blocks = {
     start: { heading: 'From the blog', limit: 3, category: '' },
   },
   contact: {
-    label: 'Contact form', icon: 'mail', group: 'Crashworthy', about: 'A form with huge fields. Messages arrive in this panel',
-    fields: [t('title', 'Title', { long: true, placeholder: 'Title' }), t('text', 'Text', { long: true, placeholder: 'Text' }), { name: 'askPhone', label: 'Ask for a phone number', type: 'toggle' }, t('button', 'Button', { placeholder: 'Send message' }), { name: 'thanks', label: 'After sending, say', type: 'text' }],
-    start: { title: 'What are we building?', text: '', askPhone: false, button: 'Send message', thanks: 'Got it. We’ll reply by email.' },
+    label: 'Contact form', icon: 'mail', group: 'Crashworthy', about: 'A form and what happens next. Messages arrive in this panel',
+    fields: [t('title', 'Title', { long: true, placeholder: 'Title' }), t('text', 'Text', { long: true, placeholder: 'Text' }), { name: 'askPhone', label: 'Ask for a phone number', type: 'toggle' }, t('button', 'Button', { placeholder: 'Send message' }), { name: 'thanks', label: 'After sending, say', type: 'text' }, t('next', 'Heading beside the form', { placeholder: 'What happens next' }), { name: 'steps', label: 'Steps beside the form', type: 'list', item: 'step', max: 6, fields: [t('text', 'Step', { long: true, placeholder: 'Step' })] }],
+    start: { title: 'Tell us about your project', text: '', askPhone: false, button: 'Send message', thanks: 'Thank you. We’ll reply by email.', next: 'What happens next', steps: [] },
   },
 };
 
@@ -150,8 +150,8 @@ export const layouts = {
   blank: { label: 'Blank', about: 'A title and an empty text section', make: (title) => [makeBlock('banner', { title }), makeBlock('text')] },
   about: { label: 'About', about: 'Your story, a picture and a quote', make: (title) => [makeBlock('banner', { title, text: 'Say who you are in one sentence.' }), makeBlock('image'), makeBlock('text', { label: 'Our story', html: '<p>How it started, and why you do this work.</p>' }), makeBlock('list', { heading: 'How we work', items: [{ title: 'First thing we care about', text: 'Why it matters to customers.', href: '' }, { title: 'Second thing', text: 'Why it matters to customers.', href: '' }] }), makeBlock('contact')] },
   service: { label: 'Service', about: 'What you offer, questions and a contact form', make: (title) => [makeBlock('banner', { title, text: 'What the customer gets, in one sentence.', button: 'Ask for a price', href: '#contact' }), makeBlock('list', { heading: 'What you get' }), makeBlock('work', { heading: 'Recent work', source: 'featured', look: 'grid', limit: 2 }), makeBlock('faq'), { ...makeBlock('contact'), anchor: 'contact' }] },
-  landing: { label: 'Landing page', about: 'The dummy, two color panels and a form', make: (title) => [makeBlock('hero', { title }), makeBlock('panel', { title: 'What you offer.', text: 'Why it matters to customers.' }), makeBlock('panel', { color: '#ff4a22', title: 'Why it works.', text: 'Your best proof.' }), { ...makeBlock('contact'), anchor: 'contact' }] },
-  contact: { label: 'Contact', about: 'Form, details and a map', make: (title) => [makeBlock('banner', { title }), makeBlock('contact', { title: 'Send a message.' }), makeBlock('map')] },
+  landing: { label: 'Landing page', about: 'A headline with your work, services, steps and a form', make: (title) => [makeBlock('hero', { title }), makeBlock('list'), makeBlock('stages', { heading: 'How it works' }), { ...makeBlock('contact'), anchor: 'contact' }] },
+  contact: { label: 'Contact', about: 'Form, details and a map', make: (title) => [makeBlock('banner', { title }), makeBlock('contact', { title: 'Send a message' }), makeBlock('map')] },
 };
 
 /** Walks every field of a block, including rows inside lists. */

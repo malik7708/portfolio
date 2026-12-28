@@ -1,6 +1,5 @@
-<% const paper = locals.paper || locals.entry?.meta?.color || ''; %>
 <!doctype html>
-<html lang="en-US"<%- paper ? ` style="${tone(paper)}"` : '' %>>
+<html lang="en-US">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -10,10 +9,9 @@
   <link rel="canonical" href="<%= head.canonical %>">
   <% Object.entries(head.og).forEach(([key, value]) => { if (value) { %><meta property="<%= key %>" content="<%= value %>">
   <% } }); Object.entries(head.names).forEach(([key, value]) => { %><meta name="<%= key %>" content="<%= value %>">
-  <% }) %><meta name="theme-color" content="<%= paper || site.paper %>">
+  <% }) %><meta name="theme-color" content="<%= site.paper %>">
   <% if (site.favicon && image(site.favicon)) { %><link rel="icon" href="/img/<%= encodeURIComponent(site.favicon) %>-icon.png" type="image/png"><% } else { %><link rel="icon" href="/favicon.svg" type="image/svg+xml"><% } %>
   <link rel="alternate" href="/feed.xml" type="application/rss+xml" title="<%= site.name %>">
-  <link rel="preload" href="/build/anybody.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="/build/schibsted.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="<%= asset('style.css') %>">
   <% if (theme) { %><link rel="stylesheet" href="<%= theme %>"><% } %>
@@ -24,7 +22,7 @@
 <body>
 <a class="skip" href="#main">Skip to content</a>
 <header class="top">
-  <a class="brand" href="/"><% const logo = image(site.logo); if (logo) { %><img src="/img/<%= encodeURIComponent(site.logo) %>-<%= logo.sizes.find((w) => w >= 320) || logo.sizes.at(-1) %>.webp" alt="<%= site.name %>" width="<%= logo.width %>" height="<%= logo.height %>"><% } else { %><svg class="mark" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10.75" fill="none" stroke="currentColor" stroke-width="2.5"/><path fill="currentColor" d="M12 12V3a9 9 0 0 1 9 9zM12 12v9a9 9 0 0 1-9-9z"/></svg><%= site.name %><% } %></a>
+  <a class="brand" href="/"><% const logo = image(site.logo); if (logo) { %><img src="/img/<%= encodeURIComponent(site.logo) %>-<%= logo.sizes.find((w) => w >= 320) || logo.sizes.at(-1) %>.webp" alt="<%= site.name %>" width="<%= logo.width %>" height="<%= logo.height %>"><% } else { %><%- include('mark') %><%= site.name %><% } %></a>
   <button class="menu-button" type="button" aria-expanded="false" aria-controls="nav">Menu</button>
   <nav id="nav" aria-label="Main"><%- include('menu', { items: site.menus.header, here: locals.entry?.path || '' }) %></nav>
 </header>

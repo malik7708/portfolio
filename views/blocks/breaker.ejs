@@ -1,15 +1,15 @@
-<% const tests = [['empty', 'Send it empty'], ['long', 'Paste a very long name'], ['double', 'Mash the Send button'], ['script', 'Inject a script'], ['offline', 'Cut the connection'], ['zoom', 'Zoom the text to 200%']]; %>
+<% const tests = [['empty', 'Send it empty'], ['long', 'Paste a very long name'], ['double', 'Click Send seven times'], ['script', 'Inject a script'], ['offline', 'Cut the connection'], ['zoom', 'Double the text size']]; %>
 <section <%- at('breaker') %>>
   <div class="breaker-head">
-    <%- big('title', b.title, { wide: 9.5, tall: 4.6, most: 130 }) %>
-    <p class="lines"<%- ed('text', 'Text') %>><%= b.text %></p>
+    <h2 class="h2 lines"<%- ed('title', 'Title') %>><%= b.title %></h2>
+    <% if (b.text || edit) { %><p class="lines"<%- ed('text', 'Text') %>><%= b.text %></p><% } %>
   </div>
   <div class="breaker-tests" role="group" aria-label="Tests"><% tests.forEach(([key, label]) => { %><button type="button" data-test="<%= key %>"><%= label %></button><% }) %></div>
   <div class="breaker-pair">
-    <% [['weak', b.weak || 'A typical form'], ['strong', b.strong || 'Ours']].forEach(([kind, name]) => { %>
+    <% [['weak', b.weak || 'A typical form'], ['strong', b.strong || 'Our form']].forEach(([kind, name]) => { %>
     <div class="rig rig-<%= kind %>" data-rig="<%= kind %>">
-      <div class="rig-card">
-        <h3<%- ed(kind, 'Name') %>><%= name %></h3>
+      <div class="rig-card sheet">
+        <h3 class="h3"<%- ed(kind, 'Name') %>><%= name %></h3>
         <div class="rig-row"><span>Name</span><b data-part="name">Dana Reyes</b></div>
         <div class="rig-row"><span>Message</span><b data-part="message">Can you fix our checkout?</b></div>
         <span class="rig-send" data-part="send">Send</span>
@@ -19,5 +19,5 @@
     </div>
     <% }) %>
   </div>
-  <button type="button" class="under breaker-reset" hidden>Put it back together</button>
+  <button type="button" class="under breaker-reset" hidden>Start over</button>
 </section>

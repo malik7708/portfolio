@@ -1,8 +1,8 @@
 <section <%- at('stages') %>>
-  <% if (b.heading || edit) { %><h2 class="mid"<%- ed('heading', 'Heading (hidden when empty)') %>><%= b.heading %></h2><% } %>
+  <% if (b.heading || edit) { %><h2 class="h2"<%- ed('heading', 'Heading (hidden when empty)') %>><%= b.heading %></h2><% } %>
   <ol>
     <% b.items.forEach((s, i) => { %>
-    <li><%- big(`items.${i}.title`, s.title, { tag: 'h3', wide: 6.4, tall: 4, classes: 'stage-title' }) %><p class="lines"<%- ed(`items.${i}.text`, 'What happens') %>><%= s.text %></p></li>
+    <li style="--i:<%= i %>"><h3 class="h3"><span<%- ed(`items.${i}.title`, 'Title') %>><%= s.title %></span></h3><p class="lines"<%- ed(`items.${i}.text`, 'What happens') %>><%= s.text %></p></li>
     <% }) %>
   </ol>
 </section>

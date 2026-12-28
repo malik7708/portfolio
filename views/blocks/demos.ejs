@@ -1,11 +1,11 @@
 <section <%- at('demos') %>>
-  <% b.items.forEach((s, i) => { const has = s.demo && s.demo !== 'none'; const whole = projects.find((p) => image(p.images[0]) && image(p.tablet) && image(p.phone)); %>
+  <% const whole = projects.find((p) => image(p.images[0]) && image(p.tablet) && image(p.phone)); b.items.forEach((s, i) => { const has = s.demo && s.demo !== 'none'; %>
   <article class="demo<%= has ? '' : ' demo-plain' %>">
     <div class="demo-words">
-      <%- big(`items.${i}.title`, s.title, { wide: 5.2, tall: 4.6, most: 125 }) %>
+      <h2 class="h2 lines"<%- ed(`items.${i}.title`, 'Title') %>><%= s.title %></h2>
       <p class="lines"<%- ed(`items.${i}.text`, 'What it includes') %>><%= s.text %></p>
     </div>
-    <% if (has) { %><div class="demo-stage demo-<%= s.demo %>"><% if (s.demo === 'resize') { %><% if (whole) { %><%- include('../partials/squeeze', { project: whole, behind: 'Still fits.', edit, small: true }) %><% } %><% } else { %><%- include(`../partials/demos/${s.demo}`, { uid: `${id}-${i}` }) %><% } %></div><% } %>
+    <% if (has) { %><div class="demo-stage demo-<%= s.demo %>"><% if (s.demo === 'resize') { %><% if (whole) { %><%- include('../partials/squeeze', { project: whole, edit, small: true }) %><% } %><% } else { %><%- include(`../partials/demos/${s.demo}`, { uid: `${id}-${i}` }) %><% } %></div><% } %>
   </article>
   <% }) %>
 </section>

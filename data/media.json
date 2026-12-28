@@ -303,18 +303,17 @@
   ]
  },
  "netscan-pro-1": {
-  "width": 1134,
-  "height": 744,
+  "width": 758,
+  "height": 474,
   "sizes": [
    320,
    640,
-   1080,
-   1134
+   758
   ]
  },
  "netscan-pro-2": {
   "width": 1225,
-  "height": 792,
+  "height": 764,
   "sizes": [
    320,
    640,
@@ -323,13 +322,12 @@
   ]
  },
  "passguard-1": {
-  "width": 1166,
-  "height": 707,
+  "width": 699,
+  "height": 437,
   "sizes": [
    320,
    640,
-   1080,
-   1166
+   699
   ]
  },
  "passguard-2": {
@@ -471,13 +469,12 @@
   ]
  },
  "wifi-auditor-1": {
-  "width": 1215,
-  "height": 763,
+  "width": 712,
+  "height": 445,
   "sizes": [
    320,
    640,
-   1080,
-   1215
+   712
   ]
  }
 }

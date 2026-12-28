@@ -1,7 +1,6 @@
-<% const sizes = [['pc', project.images[0], 'Desktop', 100], ['tab', project.tablet, 'Tablet', 43.4], ['cell', project.phone, 'Phone', 28.9]].filter(([, name]) => image(name)); const start = locals.edit ? sizes.at(-1) : sizes[0]; %>
+<% const sizes = [['pc', project.images[0], 'Desktop', 100], ['tab', project.tablet, 'Tablet', 43.4], ['cell', project.phone, 'Phone', 28.9]].filter(([, name]) => image(name)); const start = sizes[0]; %>
 <div class="squeeze" data-size="<%= start[0] %>" style="--w: <%= start[3] %>%">
   <div class="squeeze-stage">
-    <p class="squeeze-behind" aria-hidden="true"><%= behind %></p>
     <div class="squeeze-page">
       <% sizes.forEach(([size, name]) => { %><%- include('picture', { name, alt: `${project.title} on a ${{ pc: 'desktop', tab: 'tablet', cell: 'phone' }[size]}`, sizes: locals.small ? (size === 'pc' ? '(min-width: 900px) 54vw, 92vw' : '(min-width: 900px) 26vw, 46vw') : (size === 'pc' ? '94vw' : size === 'tab' ? '(min-width: 900px) 60vw, 94vw' : '(min-width: 900px) 40vw, 50vw'), kind: `is-${size}` }) %><% }) %>
     </div>

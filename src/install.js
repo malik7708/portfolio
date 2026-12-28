@@ -38,7 +38,7 @@ export async function install() {
   } finally { await conn.end(); }
 }
 
-const VERSION = 6;
+const VERSION = 7;
 const setVersion = () => query("INSERT INTO settings (name, value) VALUES ('version', ?) ON DUPLICATE KEY UPDATE value = VALUES(value)", [JSON.stringify({ number: VERSION })]);
 const starter = async () => ({ start: await import('../data/starter.js'), media: JSON.parse(await readFile(new URL('../data/media.json', import.meta.url), 'utf8')) });
 
@@ -57,23 +57,30 @@ const projectRow = (p, media, order) => {
 };
 const insertEntry = async (e, date) => (await query('INSERT INTO entries SET ?', [{ status: 'published', published_at: date, created_at: date, updated_at: date, ...e, blocks: JSON.stringify(e.blocks || []), seo: JSON.stringify(e.seo || {}), meta: JSON.stringify(e.meta || {}) }])).insertId;
 
-const pageRow = (p) => ({ type: 'page', title: p.title, slug: p.slug, seo: p.seo, meta: { bare: true, color: p.color }, blocks: p.blocks.map(([type, data]) => makeBlock(type, data)) });
-const menuOf = (start) => start.menu.map(([label, url]) => ({ label, url }));
+const pageRow = (p) => ({ type: 'page', title: p.title, slug: p.slug, seo: p.seo, meta: { bare: true }, blocks: p.blocks.map(([type, data]) => makeBlock(type, data)) });
+const menuOf = (start) => start.menu.map(([label, url, button = false]) => ({ label, url, button }));
+
+// What version 6 started with. Still exactly this means nobody changed it.
+const menu6 = 'Work /work, Services /services, Crash test /crash-test, About /about, Start a project /contact';
+
+const order6 = 'vt-telecom lr-fragrances digitaldine voipterminator-telecom mg-rawalpindi islamabad-pestcontrol speedup-net abbasia-welfare-trust eduit netscan-pro wifi-auditor passguard cyber-pro';
 
 /**
- * Brings a site made with an older version up to date, once. Version 6 is a new design with
- * its own pages, so the homepage is replaced; what was there stays under History.
+ * Brings a site made with an older version up to date, once. Version 7 is a new design, so the
+ * starting pages are written again. What was on them stays under History, and a page someone
+ * has edited in the panel is left as it is.
  */
 async function upgrade() {
   const saved = await one("SELECT value FROM settings WHERE name = 'version'");
-  if (saved && JSON.parse(saved.value).number >= VERSION) return;
+  const from = saved ? JSON.parse(saved.value).number : 0;
+  if (from >= VERSION) return;
   const { start, media } = await starter();
   const date = new Date();
   await query('INSERT INTO media (name, kind, file, title, alt, mime, width, height, sizes, created_at) VALUES ? ON DUPLICATE KEY UPDATE width = VALUES(width), height = VALUES(height), sizes = VALUES(sizes)', [mediaRows(start, media, date)]);
   const { entries, homepage, settings } = now();
 
   // Projects: pictures and colors for all of them, new words only where nobody changed the old ones.
-  for (const [i, p] of start.projects.entries()) {
+  if (from < 6) for (const [i, p] of start.projects.entries()) {
     const e = entries.find((x) => x.type === 'project' && x.slug === p.slug);
     const row = projectRow(p, media, i);
     if (!e) { await insertEntry(row, date); continue; }
@@ -83,23 +90,28 @@ async function upgrade() {
     await query('UPDATE entries SET ? WHERE id = ?', [{ sort_order: i, image: e.image || images[0] || null, meta: JSON.stringify(untouched ? { ...kept, category: row.meta.category, features: row.meta.features } : kept), ...(untouched && { excerpt: row.excerpt, seo: JSON.stringify(row.seo) }) }, e.id]);
   }
 
-  // Pages. A page someone already made at the same address is left alone.
-  for (const p of start.pages) {
-    const { blocks, seo, meta, ...row } = pageRow(p);
-    if (p.slug === 'home') continue;
-    if (!entries.some((e) => e.type === 'page' && e.status !== 'trash' && !e.parent_id && e.slug === p.slug)) await insertEntry({ ...row, blocks, seo, meta }, date);
-  }
+  const listed = entries.filter((e) => e.type === 'project' && e.status !== 'trash').sort((a, b) => a.sort_order - b.sort_order).map((e) => e.slug).join(' ');
+  if (from >= 6 && listed === order6) for (const [i, p] of start.projects.entries()) await query("UPDATE entries SET sort_order = ? WHERE type = 'project' AND slug = ?", [i, p.slug]);
+
+  // Pages. Before version 6 there was only a homepage, so a page at one of the other addresses is someone's own.
   await load();
-  const home = now().byId.get(homepage), first = start.pages.find((p) => p.slug === 'home');
-  if (home) { const { blocks, seo, meta } = pageRow(first); await saveEntry(home.id, { ...home, blocks, seo: { ...home.seo, ...seo }, meta: { ...home.meta, ...meta } }, null); }
+  for (const p of start.pages) {
+    const row = pageRow(p);
+    const e = p.slug === 'home' ? now().byId.get(homepage) : now().entries.find((x) => x.type === 'page' && x.status !== 'trash' && !x.parent_id && x.slug === p.slug);
+    if (!e) { if (from < 6 && p.slug !== 'home') await insertEntry(row, date); continue; }
+    if (from < 6 && p.slug !== 'home') continue;
+    if (await one('SELECT id FROM revisions WHERE entry_id = ? AND user_id IS NOT NULL LIMIT 1', [e.id]) && from >= 6) continue;
+    await saveEntry(e.id, { ...e, title: row.title, blocks: row.blocks, seo: { ...e.seo, ...row.seo }, meta: { ...e.meta, ...row.meta } }, null);
+  }
 
   // Settings: only what still has its old starting value.
   const { general, contact, appearance, menus } = settings;
-  const old = (value, ...starts) => starts.includes(value);
-  await saveSettings('general', { ...general, name: old(general.name, 'Pakka', 'My site') ? start.site.name : general.name, tagline: old(general.tagline, 'Websites and web apps that hold up', '') ? start.site.tagline : general.tagline });
-  await saveSettings('contact', { ...contact, location: old(contact.location, 'Rawalpindi, Pakistan') ? '' : contact.location });
-  await saveSettings('appearance', { ...appearance, paper: old(appearance.paper, '#e9eaeb') ? undefined : appearance.paper });
-  await saveSettings('menus', { header: [...menuOf(start), ...menus.header.filter((i) => !/^\/#(work|services|contact)$/.test(i.url))], footer: menus.footer.filter((i) => !/^\/#/.test(i.url)) });
+  const old = (value, ...starts) => (starts.includes(value) ? undefined : value);
+  await saveSettings('general', { ...general, name: old(general.name, 'Pakka', 'My site') ?? start.site.name, tagline: old(general.tagline, 'Websites and web apps that hold up', 'Websites, crash-tested', '') ?? start.site.tagline });
+  await saveSettings('contact', { ...contact, location: old(contact.location, 'Rawalpindi, Pakistan') ?? '' });
+  await saveSettings('appearance', { ...appearance, paper: old(appearance.paper, '#e9eaeb'), ink: old(appearance.ink, '#000000'), accent: old(appearance.accent, '#b9371f') });
+  if (from < 6) await saveSettings('menus', { header: [...menus.header.filter((i) => !/^\/#(work|services|contact)$/.test(i.url)), ...menuOf(start)], footer: menus.footer.filter((i) => !/^\/#/.test(i.url)) });
+  else if (menus.header.map((i) => `${i.label} ${i.url}`).join(', ') === menu6) await saveSettings('menus', { ...menus, header: menuOf(start) });
   await setVersion();
 }
 

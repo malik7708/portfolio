@@ -2,7 +2,7 @@
   <h2<%- ed('heading', 'Heading') %>><%= b.heading %></h2>
   <div>
     <% b.items.forEach((f, i) => { %>
-    <details<%- edit ? ' open' : '' %>><summary><span<%- ed(`items.${i}.q`, 'Question') %>><%= f.q %></span></summary><p class="lines"<%- ed(`items.${i}.a`, 'Answer') %>><%= f.a %></p></details>
+    <details<%- edit ? ' open' : '' %>><summary><span class="h3"<%- ed(`items.${i}.q`, 'Question') %>><%= f.q %></span></summary><p class="lines"<%- ed(`items.${i}.a`, 'Answer') %>><%= f.a %></p></details>
     <% }) %>
   </div>
 </section>

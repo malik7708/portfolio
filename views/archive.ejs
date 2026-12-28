@@ -1,13 +1,13 @@
 <%- include('partials/head') %>
 <main id="main" class="entry">
   <section class="page-head">
-    <%- headline(title, { tag: 'h1', wide: 8, tall: 4.4, most: 130 }) %>
-    <% if (about) { %><p class="lines"><%= about %></p><% } %>
-    <% if (locals.query !== undefined || total > 6) { %><form class="find" action="/search" role="search"><label class="sr" for="q">Search</label><input id="q" name="q" type="search" value="<%= locals.query || '' %>" placeholder="Search" maxlength="100"><button type="submit">Search</button></form><% } %>
+    <h1><%= title %></h1>
+    <% if (about) { %><p class="big lines"><%= about %></p><% } %>
+    <% if (locals.query !== undefined || total > 6) { %><form class="find" action="/search" role="search"><label class="sr" for="q">Search</label><input id="q" name="q" type="search" value="<%= locals.query || '' %>" placeholder="Search" maxlength="100"><button class="btn" type="submit">Search</button></form><% } %>
   </section>
   <section class="archive">
     <% if (locals.results) { %>
-    <ul class="results"><% list.forEach((e) => { %><li><a href="<%= e.path %>"><h2><%= e.title %></h2><p><%= e.about %></p></a></li><% }) %></ul>
+    <ul class="results"><% list.forEach((e) => { %><li><a href="<%= e.path %>"><h2 class="h3"><span><%= e.title %></span></h2><p><%= e.about %></p></a></li><% }) %></ul>
     <% } else if (list.length) { %><%- include('partials/post-list', { list }) %><% } %>
     <% if (!list.length) { %><p><%= empty %></p><% } %>
     <% if (pages > 1) { const link = (n) => `${path}${locals.query !== undefined ? `?q=${encodeURIComponent(query)}&` : '?'}page=${n}`; %>

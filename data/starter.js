@@ -6,7 +6,7 @@ const gh = (repo) => `https://github.com/malik7708/${repo}`;
 
 export const site = {
   name: 'Crashworthy',
-  tagline: 'Websites, crash-tested',
+  tagline: 'Websites that hold up',
   // Leave empty to hide it from the site.
   email: '',
   phone: '+92 315 1753668',
@@ -18,94 +18,109 @@ export const site = {
 // Repositories `npm run github:sync` should leave out.
 export const ignoredRepos = ['portfolio'];
 
-/** The pages of the site. Each has its own color and its own layout. `home` is the homepage. */
+/** The pages of the site, each with its own layout. `home` is the homepage. */
 export const pages = [
   {
-    slug: 'home', title: 'Home', color: '#ffc21a',
-    seo: { title: 'Crashworthy | Web design and development, crash-tested', description: 'Crashworthy designs and builds websites, online stores and web apps, then hits them with slow phones, bad input and real attack tools before your customers do.' },
+    slug: 'home', title: 'Home',
+    seo: { title: 'Crashworthy | Web design and development', description: 'Crashworthy designs and builds websites, online stores and web apps, and tests each one for speed, security and every screen size before it goes live.' },
     blocks: [
-      ['hero', { title: 'We build\nwebsites, then\ncrash them.', text: 'Slow phones, bad input, real attack tools. Every site we make takes the hit before your customers ever see it.', button: 'Start a project', href: '/contact', more: 'See the work', moreHref: '/work', pose: 'throw' }],
-      ['panel', { project: 'vt-telecom', color: '#4a2533', text: 'Voice, numbers and SMS for call centers. Buyers send their traffic and get a rate back.', button: 'Open the project' }],
-      ['panel', { project: 'lr-fragrances', color: '#e3b04b', text: 'A perfume store with a cart, checkout, order tracking and an admin area.', button: 'Open the project' }],
-      ['panel', { project: 'digitaldine', color: '#6a4bd8', text: 'Guests scan a code at the table, order and call a waiter. Staff see every table on one screen.', button: 'Open the project' }],
-      ['panel', { color: '#1b46f5', title: 'Sites, stores,\napps, security.', text: 'Four services. Each one comes with something you can try right on the page.', button: 'Try our services', href: '/services' }],
-      ['panel', { color: '#ff4a22', title: 'Now you\nbreak one.', text: 'We put two forms side by side. Six ways to wreck them, one click each.', button: 'Go to the crash test', href: '/crash-test' }],
-      ['panel', { color: '#1fc16b', title: 'What are\nwe building?', text: 'Tell us what you need. A few plain sentences are plenty.', button: 'Start a project', href: '/contact' }],
+      ['hero', { title: 'We design and build websites that hold up.', text: 'Company sites, stores and web apps, tested for speed, security and every screen before they go live.', button: 'Start a project', href: '/contact', more: 'See our work', moreHref: '/work', show: 'projects', limit: 5 }],
+      ['list', { heading: 'What we do', items: [
+        { title: 'Websites and stores', text: 'Company sites, service pages and shops with a cart, checkout and order tracking.', href: '/services' },
+        { title: 'Web apps', text: 'Dashboards for orders, bookings, invoices and payments, with a login for each role.', href: '/services' },
+        { title: 'Security testing', text: 'We look for the ways into a network or web app you own, and tell you what to fix first.', href: '/services' },
+        { title: 'Automation', text: 'Scripts that clean lists, move data and pull reports, so nobody has to do it by hand.', href: '/services' },
+      ] }],
+      ['work', { heading: 'More of our work', source: 'featured', look: 'grid', skip: 5, limit: 4, more: 'All projects', href: '/work' }],
+      ['stages', { heading: 'How a project runs', items: [
+        { title: 'Talk', text: 'You tell us what you need. We reply with questions, a price and a timeline.' },
+        { title: 'Design', text: 'You see the main pages early, on a working link, and tell us what to change.' },
+        { title: 'Build', text: 'We write the code, add your content and set up a panel where you can edit it yourself.' },
+        { title: 'Test and launch', text: 'We check speed, security and every screen size, fix what we find and put the site live.' },
+      ] }],
+      ['panel', { title: 'Have a project in mind?', text: 'Tell us about it in a few sentences. We’ll reply by email with questions, a price and a timeline.', button: 'Start a project', href: '/contact' }],
     ],
   },
   {
-    slug: 'work', title: 'Work', color: '#ffffff',
-    seo: { title: 'Work', description: 'Websites, online stores, restaurant and billing systems and security tools built by Crashworthy, each shown on desktop, tablet and phone.' },
-    blocks: [['work', { heading: 'Still standing.', source: 'all', look: 'bands' }]],
+    slug: 'work', title: 'Work',
+    seo: { title: 'Our work', description: 'Websites, online stores, restaurant and billing systems and security tools built by Crashworthy, each shown on desktop, tablet and phone.' },
+    blocks: [
+      ['banner', { title: 'Our work', text: 'Company sites, stores and systems we’ve designed and built. Open one to see it on a desktop, a tablet and a phone.' }],
+      ['work', { source: 'featured', look: 'mixed' }],
+      ['work', { heading: 'Security tools and training', source: 'other', look: 'list' }],
+      ['panel', { title: 'Want something like this?', text: 'Tell us which project is closest to what you need, and we’ll start from there.', button: 'Start a project', href: '/contact' }],
+    ],
   },
   {
-    slug: 'services', title: 'Services', color: '#1b46f5',
-    seo: { title: 'Services', description: 'Websites and online stores, web apps, security testing and automation. Try a working demo of each one on the page.', schema: 'Service' },
+    slug: 'services', title: 'Services',
+    seo: { title: 'Services', description: 'Websites and online stores, web apps, security testing and automation. Try a small working demo of each one on the page.', schema: 'Service' },
     blocks: [
-      ['banner', { title: 'Try it before\nyou buy it.', text: 'Every service below comes with something you can push, type into or drag. Go ahead.' }],
+      ['banner', { title: 'What we can do for you', text: 'Four services, each with a small demo you can try right here.' }],
       ['demos', { items: [
-        { title: 'Websites and stores', text: 'Marketing sites, service pages and shops with a cart, checkout and order tracking. This is a real one we built. Drag the edge and see if it breaks.', demo: 'resize' },
-        { title: 'Web apps', text: 'Dashboards for orders, bookings, invoices and payments, with a login for each role. We built the real version of this for restaurants.', demo: 'orders' },
-        { title: 'Security testing', text: 'We attack networks and web apps you own, using the same tools criminals use: Nmap, Burp Suite, Wireshark. Then we tell you what to fix first.', demo: 'password' },
-        { title: 'Automation', text: 'Scripts and backend jobs that take over the work nobody wants: cleaning lists, moving data, pulling reports.', demo: 'cleanup' },
+        { title: 'Websites and stores', text: 'Company sites, service pages and shops with a cart, checkout and order tracking. They load fast, fit every screen and come with a panel to edit them.\n\nDrag the edge of this one to see it on a tablet and a phone.', demo: 'resize' },
+        { title: 'Web apps', text: 'Dashboards for orders, bookings, invoices and payments, with a login for each role.\n\nThis is a small version of the ordering system we built for restaurants.', demo: 'orders' },
+        { title: 'Security testing', text: 'We test networks and web apps you own with the tools attackers use, such as Nmap, Burp Suite and Wireshark. You get a list of what we found and what to fix first.\n\nPasswords are often the first way in. See how long one would last.', demo: 'password' },
+        { title: 'Automation', text: 'Scripts and backend jobs that take over repetitive work: cleaning lists, moving data between systems, pulling reports.\n\nRun this one on a messy customer list.', demo: 'cleanup' },
       ] }],
-      ['faq', { heading: 'Good questions', items: [
+      ['faq', { heading: 'Questions', items: [
         { q: 'What does it cost?', a: 'It depends on the size of the job. Tell us what you need and we’ll send a price and a timeline before any work starts.' },
         { q: 'Can I edit the site myself?', a: 'Yes. You get a panel where you can change text, pictures, pages and search settings without touching code.' },
         { q: 'Do you work remotely?', a: 'Yes. We work online with clients anywhere, and we’ll find a call time that fits your day.' },
         { q: 'Will you test a site you didn’t build?', a: 'Yes, as long as you own it or can show us written permission from whoever does.' },
       ] }],
-      ['buttons', { items: [{ label: 'Start a project', href: '/contact', style: 'solid' }, { label: 'Watch us break things', href: '/crash-test', style: 'brick' }], place: 'right' }],
+      ['panel', { title: 'Not sure which one you need?', text: 'Describe the problem and we’ll suggest the simplest way to solve it.', button: 'Start a project', href: '/contact' }],
     ],
   },
   {
-    slug: 'crash-test', title: 'Crash test', color: '#ff4a22',
-    seo: { title: 'The crash test', description: 'Two contact forms, six ways to break them. See what Crashworthy does to every website before it goes live.' },
+    slug: 'crash-test', title: 'How we test',
+    seo: { title: 'How we test', description: 'See how Crashworthy tests every website for speed, screen sizes, bad input and security before it goes live, and try one of the tests yourself.' },
     blocks: [
-      ['hero', { title: 'Go ahead,\nbreak it.', text: 'Car makers crash the car in a lab so nobody finds out on the road. We do that with websites.', button: '', href: '', more: '', moreHref: '', pose: 'hang' }],
-      ['breaker', { title: 'Two forms. Six hits.', text: 'Pick a way to wreck them. Both run right here in your browser, and nothing you do is sent anywhere.', weak: 'A typical form', strong: 'Ours' }],
+      ['banner', { title: 'We test every site before your customers do', text: 'Speed, screen sizes, bad input and security. You can try one of the tests yourself.' }],
+      ['breaker', { title: 'Try to break this form', text: 'Pick a test and compare. Everything runs in your browser, and nothing is sent anywhere.', weak: 'A typical form', strong: 'Our form' }],
       ['stages', { heading: 'What every site goes through', items: [
-        { title: 'Slow it down.', text: 'We load it like a cheap phone on a weak signal would. Whatever takes too long gets cut.' },
-        { title: 'Squeeze it.', text: 'Every page is checked at desktop, tablet and phone width, with large text switched on.' },
-        { title: 'Feed it garbage.', text: 'Empty fields, emoji names, endless messages, ten clicks where one was enough.' },
-        { title: 'Attack it.', text: 'We go after it with Nmap, Burp Suite and Wireshark, looking for the way in.' },
-        { title: 'Fix it. Go again.', text: 'Whatever broke gets repaired, and the test starts over from the top.' },
+        { title: 'Speed', text: 'We load it the way a cheap phone on a weak signal would, and cut whatever takes too long.' },
+        { title: 'Screens', text: 'We check every page at desktop, tablet and phone width, and with large text switched on.' },
+        { title: 'Bad input', text: 'We send empty fields, very long messages and ten clicks where one was enough.' },
+        { title: 'Security', text: 'We look for a way in with Nmap, Burp Suite and Wireshark.' },
+        { title: 'Repeat', text: 'We fix whatever failed, then run the tests again from the start.' },
       ] }],
-      ['compare', { title: 'Your guest sees a menu.\nWe see ways in.', image: 'digitaldine-2', checks: [
+      ['compare', { title: 'What a guest sees, and what we check', image: 'digitaldine-2', checks: [
         { title: 'Can someone fake a table?', text: 'No. A scanned QR code has to match a table in the database before the menu trusts it.' },
         { title: 'Can an order carry an attack?', text: 'No. What a guest types at checkout is saved with prepared statements, so it never runs as SQL.' },
         { title: 'Can one table spam the waiter?', text: 'No. The system looks for a call that’s still pending before it adds another.' },
       ], note: 'Drag to compare. This is DigitalDine, an ordering system we built for restaurants.', more: 'Our security work is certified: Certified Ethical Hacker (CEH), Cisco Certified Network Associate (CCNA) and an Advanced Diploma in Cybersecurity.' }],
-      ['buttons', { items: [{ label: 'Test my site', href: '/contact', style: 'solid' }], place: 'left' }],
+      ['panel', { title: 'Want us to test your site?', text: 'We can test any site you own, even if someone else built it.', button: 'Ask for a test', href: '/contact' }],
     ],
   },
   {
-    slug: 'about', title: 'About', color: '#ffb1cf',
-    seo: { title: 'About', description: 'Crashworthy is a small web studio that designs, builds and attacks its own work, so problems show up in the lab and not in front of your customers.', schema: 'AboutPage' },
+    slug: 'about', title: 'About',
+    seo: { title: 'About', description: 'Crashworthy is a small web studio. The same people design, build and test your site, and you talk to them directly.', schema: 'AboutPage' },
     blocks: [
-      ['hero', { title: 'Better it\nbreaks here.', text: 'We’re a small web studio. The one sitting down has the hardest job.', button: '', href: '', more: '', moreHref: '', pose: 'sit' }],
-      ['intro', { main: 'The people who design your site also write the code, and then do their best to ruin it.', more: 'It’s a strange way to treat your own work. It’s also why we sleep fine after launch.' }],
+      ['banner', { title: 'A small studio that does the whole job', text: 'The people who design your site also write the code and test it. You talk to them directly, from the first message to launch.' }],
+      ['work', { source: 'featured', look: 'phones', limit: 8 }],
+      ['intro', { main: 'Our name is an engineering word. A crashworthy car or aircraft is one that protects the people inside when something goes wrong.', more: 'Websites run into trouble too: a slow phone, a form filled in wrong, someone looking for a way in. We plan for it from the first day, so your customers never have to notice.' }],
       ['list', { heading: 'What it’s like to work with us', items: [
         { title: 'You hear it straight', text: 'What’s broken, what it takes to fix, and what can wait. In plain English.', href: '' },
         { title: 'You see it early', text: 'You get a working link while we build, so nothing on launch day is a surprise.', href: '' },
-        { title: 'You run it yourself', text: 'Change words, pictures and pages from a simple panel. No code, no waiting on us.', href: '' },
+        { title: 'You run it yourself', text: 'Change words, pictures and pages from a simple panel, without code and without waiting for us.', href: '' },
       ] }],
-      ['list', { heading: 'Certified', items: [
+      ['list', { heading: 'Certifications', items: [
         { title: 'Certified Ethical Hacker', text: 'CEH, 2025', href: '' },
         { title: 'Cisco Certified Network Associate', text: 'CCNA, 2025', href: '' },
         { title: 'Advanced Diploma in Cybersecurity', text: '2025', href: '' },
       ] }],
-      ['buttons', { items: [{ label: 'Start a project', href: '/contact', style: 'solid' }, { label: 'See the work', href: '/work', style: 'brick' }], place: 'right' }],
+      ['panel', { title: 'Let’s talk about your site', text: 'A new one, or one that needs help. A few sentences are enough to start.', button: 'Start a project', href: '/contact' }],
     ],
   },
   {
-    slug: 'contact', title: 'Start a project', color: '#1fc16b',
+    slug: 'contact', title: 'Start a project',
     seo: { title: 'Start a project', description: 'Tell Crashworthy what you need built, fixed or tested. We reply by email with questions, a price and a timeline.', schema: 'ContactPage' },
-    blocks: [['contact', { title: 'What are we building?', text: 'A new site, a store, an app, or something you want us to attack. We’ll reply by email.', askPhone: false, button: 'Send it', thanks: 'Got it. We’ll reply by email.' }]],
+    blocks: [['contact', { title: 'Tell us about your project', text: 'A new site, a store, an app, or something you want tested. A few sentences are plenty.', askPhone: false, button: 'Send message', thanks: 'Thank you, your message is in. We’ll reply by email.', next: 'What happens next', steps: [{ text: 'We read your message and reply by email with a few questions.' }, { text: 'You get a price and a timeline before any work starts.' }, { text: 'You follow the work on a private link until launch.' }] }]],
   },
 ];
 
-export const menu = [['Work', '/work'], ['Services', '/services'], ['Crash test', '/crash-test'], ['About', '/about'], ['Start a project', '/contact']];
+/** Text, address, and true for the one that looks like a button. */
+export const menu = [['Work', '/work'], ['Services', '/services'], ['How we test', '/crash-test'], ['About', '/about'], ['Start a project', '/contact', true]];
 
 export const projects = [
   {
@@ -127,16 +142,22 @@ export const projects = [
     tech: ['PHP', 'MySQL', 'JavaScript', 'CSS'], repo_url: gh('restaurant_projects'), images: shots('digitaldine', 2),
   },
   {
+    slug: 'mg-rawalpindi', title: 'MG Rawalpindi', category: 'Car dealership', featured: true, color: '#d3122b',
+    summary: 'A dealership site for MG cars. Buyers compare models, work out monthly payments and book a test drive.',
+    features: ['A page for every model, sorted by hybrid, gas, diesel and electric', 'Finance calculator', 'Test drive and call back requests', 'Service, parts and accessories'],
+    tech: ['WordPress', 'Avada'], live_url: 'https://mgrawalpindi.com', images: shots('mg-rawalpindi', 3),
+  },
+  {
     slug: 'voipterminator-telecom', title: 'VoIPTerminator Telecom', category: 'Business telecom', featured: true, color: '#16c2e8',
     summary: 'A site for a business phone company. It explains hosted PBX, SIP trunking and messaging in plain pages, and collects requests for a rate review.',
     features: ['Six services, each with its own page', 'Rate review form with country codes', 'Animated voice network on the homepage', 'Search metadata and sitemap'],
     tech: ['Node.js', 'HTML', 'CSS', 'JavaScript'], live_url: 'https://www.voipterminatortelecom.com', images: shots('voipterminator-telecom', 3),
   },
   {
-    slug: 'mg-rawalpindi', title: 'MG Rawalpindi', category: 'Car dealership', featured: true, color: '#d3122b',
-    summary: 'A dealership site for MG cars. Buyers compare models, work out monthly payments and book a test drive.',
-    features: ['A page for every model, sorted by hybrid, gas, diesel and electric', 'Finance calculator', 'Test drive and call back requests', 'Service, parts and accessories'],
-    tech: ['WordPress', 'Avada'], live_url: 'https://mgrawalpindi.com', images: shots('mg-rawalpindi', 3),
+    slug: 'abbasia-welfare-trust', title: 'Al Abbasia Welfare Trust', category: 'Nonprofit', featured: true, color: '#bfe5cf',
+    summary: 'A site for a charity that raises money and signs up volunteers. It runs in two languages, one of them written right to left.',
+    features: ['Two full language versions of every page', 'Pages for projects, news, donations and volunteers', 'Photo gallery with filters', 'Remembers each visitor’s language'],
+    tech: ['Python', 'Flask', 'Jinja2', 'JavaScript', 'CSS'], repo_url: gh('Abbasia-trust'), live_url: 'https://abbasia-trust.vercel.app', images: shots('abbasia-welfare-trust', 3),
   },
   {
     slug: 'islamabad-pestcontrol', title: 'Islamabad PestControl', category: 'Service business', featured: true, color: '#c5ee4f',
@@ -149,12 +170,6 @@ export const projects = [
     summary: 'A web app that handles invoices, payment tracking and financial reports for an internet provider.',
     features: ['Invoicing', 'Payment tracking', 'Financial reports', 'Secure sign-in'],
     tech: ['PHP', 'MySQL', 'Bootstrap', 'HTML'], images: shots('speedup-net', 3),
-  },
-  {
-    slug: 'abbasia-welfare-trust', title: 'Al Abbasia Welfare Trust', category: 'Nonprofit', featured: true, color: '#bfe5cf',
-    summary: 'A site for a charity that raises money and signs up volunteers. It runs in two languages, one of them written right to left.',
-    features: ['Two full language versions of every page', 'Pages for projects, news, donations and volunteers', 'Photo gallery with filters', 'Remembers each visitor’s language'],
-    tech: ['Python', 'Flask', 'Jinja2', 'JavaScript', 'CSS'], repo_url: gh('Abbasia-trust'), live_url: 'https://abbasia-trust.vercel.app', images: shots('abbasia-welfare-trust', 3),
   },
   {
     slug: 'eduit', title: 'EduIT', category: 'Training school', featured: true, color: '#ff8a1e',

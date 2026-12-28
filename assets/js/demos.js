@@ -1,6 +1,6 @@
-// The things people can try on the Services and Crash test pages. All of it runs in the
+// The things people can try on the Services and testing pages. All of it runs in the
 // browser; nothing typed here is sent anywhere.
-import gsap from 'gsap';
+import { tween } from './tween.js';
 
 const $ = (selector, el = document) => el.querySelector(selector);
 const $$ = (selector, el = document) => [...el.querySelectorAll(selector)];
@@ -8,7 +8,8 @@ const wait = (ms) => new Promise((done) => setTimeout(done, ms));
 
 /* A restaurant's orders: each click moves one along, and paid ones are added up */
 function orders(box, calm) {
-  const steps = ['New', 'Cooking', 'Served', 'Paid'], out = $('output', box), sum = { now: 0 };
+  const steps = ['New', 'Cooking', 'Served', 'Paid'], out = $('output', box);
+  let shown = 0, stop = () => {};
   box.addEventListener('click', (e) => {
     const order = e.target.closest('button');
     if (!order) return;
@@ -17,8 +18,9 @@ function orders(box, calm) {
     order.style.setProperty('--step', step);
     $('em', order).textContent = steps[step];
     const total = $$('button', box).filter((b) => b.dataset.step === '3').reduce((n, b) => n + Number(b.dataset.price), 0);
-    if (calm) out.textContent = `$${total}`;
-    else gsap.to(sum, { now: total, duration: 0.5, ease: 'power2.out', overwrite: true, onUpdate: () => { out.textContent = `$${Math.round(sum.now)}`; } });
+    const draw = (n) => { shown = n; out.textContent = `$${Math.round(n)}`; };
+    stop();
+    if (calm) draw(total); else stop = tween(shown, total, 600, draw);
   });
 }
 
@@ -42,7 +44,6 @@ function password(box) {
     const plain = v.replace(new RegExp(common.source, 'gi'), '#').replace(/(.)\1+/g, '$1');
     const seconds = v ? (pool || 1) ** plain.length / 2 / 1e10 : 0;
     out.textContent = say(seconds);
-    out.style.setProperty('--tough', `${Math.min(125, Math.max(55, 55 + Math.log10(Math.max(seconds, 1)) * 4.6)).toFixed(0)}%`);
   };
   input.addEventListener('input', rate);
 }
@@ -76,67 +77,61 @@ function cleanup(box, calm) {
   });
 }
 
-/* Two forms take the same hits. What happens to the weak one happens on real sites every day. */
+/* Two forms take the same tests. What happens to the weak one happens on real sites every day. */
 const usual = { name: 'Dana Reyes', message: 'Can you fix our checkout?', note: 'Ready for a test.', send: 'Send' };
-const longName = 'Wolfeschlegelsteinhausenbergerdorff'.repeat(4);
+const longName = 'Wolfeschlegelsteinhausenbergerdorff'.repeat(3);
 const attack = '<script>steal(cards)</script>';
 const tests = {
   empty: {
-    weak: { name: '', message: '', note: 'Thanks! Your message was sent.', verdict: 'It mailed you a blank message. So will every bot that finds it.' },
+    weak: { name: '', message: '', note: 'Thanks! Your message was sent.', verdict: 'A blank message arrives. So will one from every bot that finds the form.' },
     strong: { name: '', message: '', errors: { name: 'Enter your name.', message: 'Tell us what you need.' }, note: '', verdict: 'Nothing goes out until it’s filled in.' },
   },
   long: {
-    weak: { name: longName, spill: true, note: '', verdict: 'The name ran off the page and took the layout with it.' },
+    weak: { name: longName, spill: true, note: '', verdict: 'The name runs off the page and breaks the layout.' },
     strong: { name: `${longName.slice(0, 60)}`, wrap: true, note: '60 of 60 characters', verdict: 'It wraps, and stops at a sensible length.' },
   },
   double: {
-    weak: { note: 'Sent. Sent. Sent. Sent. Sent. Sent. Sent.', verdict: 'Seven clicks, seven orders. Good luck with the refunds.' },
-    strong: { send: 'Sending', off: true, note: 'Sending once.', verdict: 'The first click counts. The button sits out the rest.' },
+    weak: { note: 'Sent. Sent. Sent. Sent. Sent. Sent. Sent.', verdict: 'Seven clicks, seven messages. In a store, that’s seven orders.' },
+    strong: { send: 'Sending', off: true, note: 'Sending once.', verdict: 'Only the first click counts.' },
   },
   script: {
     weak: { message: '', pop: 'Hi from the attacker. I’m running on your page now.', note: '', verdict: 'Your visitor’s browser just ran a stranger’s code.' },
-    strong: { message: attack, note: 'Saved as plain text.', verdict: 'It’s only text here. It never gets to run.' },
+    strong: { message: attack, note: 'Saved as plain text.', verdict: 'It’s treated as plain text and never runs.' },
   },
   offline: {
-    weak: { name: '', message: '', note: 'Something went wrong.', verdict: 'Everything your customer typed is gone.' },
-    strong: { send: 'Send again', note: 'You’re offline. We kept what you wrote.', verdict: 'They tap once when the signal is back.' },
+    weak: { name: '', message: '', note: 'Something went wrong.', verdict: 'Everything the customer typed is gone.' },
+    strong: { send: 'Send again', note: 'You’re offline. We kept what you wrote.', verdict: 'One tap sends it when the signal is back.' },
   },
   zoom: {
-    weak: { zoom: 'fixed', note: 'Ready for a test.', verdict: 'Lines land on top of each other. Nobody can read it.' },
+    weak: { zoom: 'fixed', note: 'Ready for a test.', verdict: 'Lines land on top of each other and can’t be read.' },
     strong: { zoom: 'fluid', note: 'Ready for a test.', verdict: 'Everything grows, nothing overlaps.' },
   },
 };
 function breaker(box) {
   const rigs = Object.fromEntries($$('.rig', box).map((r) => [r.dataset.rig, r])), buttons = $$('[data-test]', box), reset = $('.breaker-reset', box);
-  const hits = new Set();
   const part = (rig, name) => $(`[data-part="${name}"]`, rig);
   const show = (rig, state = {}) => {
     const now = { ...usual, ...state };
     for (const name of ['name', 'message', 'note', 'send']) part(rig, name).textContent = now[name] || (['name', 'message'].includes(name) ? '\u00a0' : '');
-    for (const [name, text] of Object.entries(state.errors || {})) part(rig, name).append(Object.assign(document.createElement('span'), { className: 'rig-error', textContent: text }));
-    part(rig, 'name').style.cssText = state.spill ? 'white-space:nowrap;position:relative;z-index:2;color:#d3240c' : state.wrap ? 'overflow-wrap:anywhere' : '';
-    rig.classList.toggle('is-spilling', Boolean(state.spill));
+    for (const el of $$('.rig-error', rig)) el.remove();
+    for (const [name, text] of Object.entries(state.errors || {})) part(rig, name).after(Object.assign(document.createElement('p'), { className: 'rig-error', textContent: text }));
+    part(rig, 'name').style.cssText = state.spill ? 'white-space:nowrap;color:#b0301a' : state.wrap ? 'overflow-wrap:anywhere' : '';
     part(rig, 'send').classList.toggle('is-off', Boolean(state.off));
     $('.rig-pop', rig)?.remove();
     if (state.pop) $('.rig-card', rig).append(Object.assign(document.createElement('div'), { className: 'rig-pop', textContent: state.pop }));
-    for (const el of $$('.rig-row b, .rig-row > span, .rig-note', rig)) [el.style.fontSize, el.style.lineHeight] = state.zoom === 'fixed' ? ['2.3rem', '1.15rem'] : state.zoom === 'fluid' ? ['2rem', '1.2'] : ['', ''];
+    for (const el of $$('.rig-row b, .rig-row > span, .rig-note', rig)) [el.style.fontSize, el.style.lineHeight] = state.zoom === 'fixed' ? ['2.1rem', '1.15rem'] : state.zoom === 'fluid' ? ['2.1rem', '1.25'] : ['', ''];
     part(rig, 'verdict').textContent = state.verdict || '';
   };
   box.addEventListener('click', (e) => {
     const button = e.target.closest('[data-test]');
     if (!button) return;
     const { test } = button.dataset;
-    hits.add(test);
     for (const b of buttons) b.setAttribute('aria-pressed', String(b === button));
-    rigs.weak.dataset.hits = hits.size;
-    rigs.weak.style.setProperty('--hits', hits.size);
     show(rigs.weak, tests[test].weak);
     show(rigs.strong, tests[test].strong);
     reset.hidden = false;
   });
   reset.addEventListener('click', () => {
-    hits.clear();
-    delete rigs.weak.dataset.hits;
     for (const b of buttons) b.removeAttribute('aria-pressed');
     for (const rig of Object.values(rigs)) show(rig);
     reset.hidden = true;

@@ -1,8 +1,8 @@
 <section <%- at('row services') %>>
   <h2<%- ed('heading', 'Heading') %>><%= b.heading %></h2>
-  <ul>
-    <% b.items.forEach((s, i) => { %>
-    <li><h3><% if (s.href && !edit) { %><a href="<%= s.href %>"><%= s.title %></a><% } else { %><span<%- ed(`items.${i}.title`, 'Title') %>><%= s.title %></span><% } %></h3><p class="lines"<%- ed(`items.${i}.text`, 'Details') %>><%= s.text %></p></li>
+  <ul class="rows">
+    <% b.items.forEach((s, i) => { const link = s.href && !edit; %>
+    <li><% if (link) { %><a href="<%= s.href %>"><% } else { %><div><% } %><h3 class="h3"><span<%- ed(`items.${i}.title`, 'Title') %>><%= s.title %></span></h3><p class="lines"<%- ed(`items.${i}.text`, 'Details') %>><%= s.text %></p><% if (link) { %></a><% } else { %></div><% } %></li>
     <% }) %>
   </ul>
 </section>

@@ -1,10 +1,9 @@
-<footer class="bottom">
-  <div class="bottom-row">
-    <p>© <%= new Date().getFullYear() %> <%= site.name %></p>
-    <p class="bottom-links"><% [...site.menus.header.filter((i) => i.url), ...site.menus.footer].forEach((i) => { %><a href="<%= i.url %>"<%- i.newTab ? ' target="_blank" rel="noopener"' : '' %>><%= i.label %></a> <% }); site.social.forEach((s) => { if (s.url) { %><a href="<%= s.url %>" target="_blank" rel="noopener"><%= s.label || s.url %></a> <% } }) %></p>
-    <% if (site.location) { %><p><%= site.location %></p><% } %>
+<footer class="bottom dark">
+  <div class="bottom-in">
+    <div><p class="brand"><%- include('mark') %><%= site.name %></p><% if (site.tagline) { %><p><%= site.tagline %></p><% } %></div>
+    <nav class="bottom-links" aria-label="Footer"><% [...site.menus.header.filter((i) => i.url), ...site.menus.footer].forEach((i) => { %><a href="<%= i.url %>"<%- i.newTab ? ' target="_blank" rel="noopener"' : '' %>><%= i.label %></a> <% }); site.social.forEach((s) => { if (s.url) { %><a href="<%= s.url %>" target="_blank" rel="noopener"><%= s.label || s.url %></a> <% } }) %></nav>
   </div>
-  <div class="bottom-name" aria-hidden="true"><%- headline(site.name, { tag: 'p', wide: Math.max(4, site.name.length * 0.62), tall: Math.max(3, site.name.length * 0.45), classes: 'soft' }) %></div>
+  <div class="bottom-line"><p>© <%= new Date().getFullYear() %> <%= site.name %></p><% if (site.location) { %><p><%= site.location %></p><% } %></div>
 </footer>
 <% if (locals.user && !locals.edit) { %>
 <aside class="staff" aria-label="Site tools">

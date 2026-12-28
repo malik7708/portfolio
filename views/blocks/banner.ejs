@@ -1,8 +1,6 @@
-<section <%- at('banner') %>>
-  <div class="page-head">
-    <%- big('title', b.title, { tag: 'h1', wide: 8, tall: 4.4, most: 150, placeholder: 'Page title', classes: 'crumple' }) %>
-    <% if (b.text || edit) { %><p class="lines"<%- ed('text', 'One or two sentences') %>><%= b.text %></p><% } %>
-    <% if (b.button || edit) { %><p class="acts"><a class="btn" href="<%= b.href || '#' %>"><span<%- ed('button', 'Button text') %>><%= b.button %></span></a></p><% } %>
-  </div>
-  <% if (image(b.image)) { %><div class="lead"><%- include('../partials/picture', { name: b.image, sizes: '94vw', kind: 'post-image', eager: true }) %></div><% } %>
+<section <%- at('page-head') %>>
+  <h1 class="lines"<%- ed('title', 'Page title') %>><%= b.title %></h1>
+  <% if (b.text || edit) { %><p class="big lines"<%- ed('text', 'One or two sentences') %>><%= b.text %></p><% } %>
+  <% if (b.button || edit) { %><p class="acts"><a class="btn" href="<%= b.href || '#' %>"><span<%- ed('button', 'Button text') %>><%= b.button %></span></a></p><% } %>
+  <% if (image(b.image)) { %><div class="banner-image"><%- include('../partials/picture', { name: b.image, sizes: '94vw', kind: 'post-image', eager: true }) %></div><% } %>
 </section>
