@@ -104,6 +104,7 @@ const syncSoon = () => { clearTimeout(syncTimer); syncTimer = setTimeout(sync, 1
 async function sync() {
   if (!canvas) return;
   clearTimeout(syncTimer);
+  canvas.color(doc.meta.color);
   for (const name of ['title', 'excerpt']) canvas.patchEntry(name, doc[name]);
   const mine = ++turn;
   const order = doc.blocks.map((b) => b.id);
@@ -343,11 +344,11 @@ function pagePanel() {
   if (doc.type === 'page') {
     const hasTitle = ['banner', 'hero'].includes(doc.blocks.find((b) => !b.hidden)?.type);
     const parent = { parent_id: doc.parent_id ? String(doc.parent_id) : '' };
-    out.push(h('div', { class: 'form' }, title, slug, date, !isHome && parents.length > 0 && makeForm([{ name: 'parent_id', label: 'Parent page', type: 'select', options: [['', 'None'], ...parents] }], parent, { change: () => { doc.parent_id = Number(parent.parent_id) || null; address.textContent = addressOf(); changed(); } }), !hasTitle && form([{ name: 'bare', label: 'Hide the title on the page', type: 'toggle' }], doc.meta)));
+    out.push(h('div', { class: 'form' }, title, form([{ name: 'color', label: 'Page color', type: 'color', optional: true, help: 'Fills the whole page. The text turns black or white by itself.' }], doc.meta), slug, date, !isHome && parents.length > 0 && makeForm([{ name: 'parent_id', label: 'Parent page', type: 'select', options: [['', 'None'], ...parents] }], parent, { change: () => { doc.parent_id = Number(parent.parent_id) || null; address.textContent = addressOf(); changed(); } }), !hasTitle && form([{ name: 'bare', label: 'Hide the title on the page', type: 'toggle' }], doc.meta)));
   } else if (doc.type === 'post') {
     out.push(h('div', { class: 'form' }, title, slug, date, h('div', { class: 'f' }, h('span', { class: 'label' }, 'Categories'), categoryBoxes()), tagField(), form([{ name: 'image', label: 'Main picture', type: 'image' }], doc), form([{ name: 'showImage', label: 'Show it at the top of the post', type: 'toggle' }], doc.meta), form([{ name: 'excerpt', label: 'Summary', type: 'textarea', help: 'Shown in post lists. Leave empty to use the opening lines.' }], doc), form([{ name: 'comments', label: 'Allow comments', type: 'toggle' }], doc.meta)));
   } else {
-    out.push(h('div', { class: 'form' }, title, form([{ name: 'excerpt', label: 'Summary', type: 'textarea' }], doc), form([{ name: 'images', label: 'Computer screens', type: 'images', help: 'The first one stands next to the tablet and the phone.' }, { name: 'tablet', label: 'Tablet screen', type: 'image' }, { name: 'phone', label: 'Phone screen', type: 'image' }, { name: 'category', label: 'Category', type: 'text', placeholder: 'Online store' }, { name: 'live_url', label: 'Live site', type: 'text', placeholder: 'https://' }, { name: 'repo_url', label: 'Code', type: 'text', placeholder: 'https://', help: 'Only shown when Settings allow it.' }, { name: 'features', label: 'What it does', type: 'lines', help: 'One per line.' }, { name: 'tech', label: 'Built with', type: 'lines', help: 'One per line.' }, { name: 'featured', label: 'Show large on the homepage', type: 'toggle' }], doc.meta), slug, date));
+    out.push(h('div', { class: 'form' }, title, form([{ name: 'excerpt', label: 'Summary', type: 'textarea' }], doc), form([{ name: 'images', label: 'Computer screens', type: 'images', help: 'The first one stands next to the tablet and the phone.' }, { name: 'tablet', label: 'Tablet screen', type: 'image' }, { name: 'phone', label: 'Phone screen', type: 'image' }, { name: 'color', label: 'Page color', type: 'color', optional: true, help: 'Also the color of its band on the Work page.' }, { name: 'category', label: 'Category', type: 'text', placeholder: 'Online store' }, { name: 'live_url', label: 'Live site', type: 'text', placeholder: 'https://' }, { name: 'repo_url', label: 'Code', type: 'text', placeholder: 'https://', help: 'Only shown when Settings allow it.' }, { name: 'features', label: 'What it does', type: 'lines', help: 'One per line.' }, { name: 'tech', label: 'Built with', type: 'lines', help: 'One per line.' }, { name: 'featured', label: 'Featured', help: 'For sections that show only featured projects.', type: 'toggle' }], doc.meta), slug, date));
   }
   if (doc.id) out.push(h('div', { class: 'actions' }, h('button', { type: 'button', class: 'btn', onclick: history }, icon('history'), 'History'), doc.live && h('a', { class: 'btn', href: doc.path, target: '_blank' }, 'View'), !isHome && h('button', { type: 'button', class: 'btn danger', onclick: async () => { if (!(await ask(`Move this ${noun} to the trash? You can restore it from there.`, 'Move to trash'))) return; try { await api('POST', '/entries/bulk', { ids: [doc.id], action: 'trash' }); leaveQuietly(back); } catch (err) { complain(err); } } }, 'Trash')));
   return out;
@@ -361,7 +362,7 @@ function categoryBoxes() {
   input.addEventListener('keydown', (e) => { if (e.key === 'Enter') { e.preventDefault(); add(); } });
   return [box, h('div', { class: 'add-term' }, input, h('button', { type: 'button', class: 'btn', onclick: add }, 'Add'))];
 }
-const tagField = () => h('label', { class: 'f' }, h('span', { class: 'label' }, 'Tags'), h('input', { type: 'text', value: doc.tags.join(', '), list: 'all-tags', placeholder: 'speed, security', onchange: (e) => { doc.tags = [...new Set(e.target.value.split(/[,،]/).map((t) => t.trim()).filter(Boolean))]; changed(); syncSoon(); } }), h('datalist', { id: 'all-tags' }, tags.map((t) => h('option', { value: t }))), h('small', {}, 'Separate them with commas.'));
+const tagField = () => h('label', { class: 'f' }, h('span', { class: 'label' }, 'Tags'), h('input', { type: 'text', value: doc.tags.join(', '), list: 'all-tags', placeholder: 'speed, security', onchange: (e) => { doc.tags = [...new Set(e.target.value.split(',').map((t) => t.trim()).filter(Boolean))]; changed(); syncSoon(); } }), h('datalist', { id: 'all-tags' }, tags.map((t) => h('option', { value: t }))), h('small', {}, 'Separate them with commas.'));
 
 /* -------------------------------------------------------------------- SEO */
 const ruler = document.createElement('canvas').getContext('2d');

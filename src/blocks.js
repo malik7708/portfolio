@@ -13,7 +13,7 @@ export const blocks = {
     fields: [
       { name: 'html', label: 'Text', type: 'rich', inline: true, placeholder: 'Write here' },
       t('label', 'Side heading', { placeholder: 'Side heading', help: 'A small heading in the left column.' }),
-      pick('place', 'Position', [['right', 'Right column'], ['center', 'Centre'], ['wide', 'Full width']]),
+      pick('place', 'Position', [['right', 'Right column'], ['center', 'Center'], ['wide', 'Full width']]),
       { name: 'large', label: 'Large text', type: 'toggle' },
     ],
     start: { html: '', label: '', place: 'right', large: false },
@@ -45,8 +45,8 @@ export const blocks = {
   },
   buttons: {
     label: 'Buttons', icon: 'square-mouse-pointer', group: 'Basics', about: 'One or more links that stand out',
-    fields: [{ name: 'items', label: 'Buttons', type: 'list', item: 'button', max: 6, fields: [t('label', 'Text', { placeholder: 'Button' }), link('href', 'Link'), pick('style', 'Style', [['solid', 'Solid'], ['brick', 'Brick mark']])] }, pick('place', 'Position', [['left', 'Left'], ['right', 'Right column'], ['center', 'Centre']])],
-    start: { items: [{ label: 'Contact us', href: '/#contact', style: 'solid' }], place: 'left' },
+    fields: [{ name: 'items', label: 'Buttons', type: 'list', item: 'button', max: 6, fields: [t('label', 'Text', { placeholder: 'Button' }), link('href', 'Link'), pick('style', 'Style', [['solid', 'Solid'], ['brick', 'Underlined']])] }, pick('place', 'Position', [['left', 'Left'], ['right', 'Right column'], ['center', 'Center']])],
+    start: { items: [{ label: 'Contact us', href: '/contact', style: 'solid' }], place: 'left' },
   },
   quote: {
     label: 'Quote', icon: 'quote', group: 'Basics', about: 'Words from a customer',
@@ -84,39 +84,59 @@ export const blocks = {
     start: { code: '' },
   },
   hero: {
-    label: 'Brick wall', icon: 'brick-wall', group: 'Pakka', about: 'The 3D wall with your word and headline',
-    fields: [t('title', 'Headline', { long: true, placeholder: 'Headline' }), { name: 'word', label: 'Word on the wall', type: 'text', help: 'Short words read best. Urdu and English both work.' }, t('button', 'Button', { placeholder: 'Button text' }), link('href', 'Button link'), { name: 'knock', label: '“Break it” button', type: 'text', help: 'Leave empty to hide it.' }],
-    start: { title: 'Your headline', word: 'پکا', button: 'Start a project', href: '#contact', knock: 'Break this one' },
+    label: 'Crash headline', icon: 'person-standing', group: 'Crashworthy', about: 'A huge headline with the 3D crash test dummy',
+    fields: [t('title', 'Headline', { long: true, placeholder: 'Headline' }), t('text', 'Text', { long: true, placeholder: 'One or two sentences' }), t('button', 'Button', { placeholder: 'Button text' }), link('href', 'Button link'), t('more', 'Second link', { placeholder: 'Second link' }), link('moreHref', 'Second link goes to'), pick('pose', 'The dummy', [['throw', 'Flies into the headline'], ['hang', 'Hangs from a cable'], ['sit', 'Sits on the headline'], ['none', 'Not here']])],
+    start: { title: 'Your headline', text: '', button: 'Start a project', href: '/contact', more: '', moreHref: '', pose: 'throw' },
+  },
+  panel: {
+    label: 'Color panel', icon: 'panel-top', group: 'Crashworthy', about: 'A full screen of color. The next one crushes it as people scroll',
+    fields: [{ name: 'color', label: 'Color', type: 'color' }, pick('project', 'Show a project', 'projects', { none: 'None', help: 'Uses its pictures, and its name and summary where you leave the text empty.' }), t('title', 'Title', { long: true, placeholder: 'Title' }), t('text', 'Text', { long: true, placeholder: 'Text' }), t('button', 'Button', { placeholder: 'Button text' }), link('href', 'Button link')],
+    start: { color: '#1b46f5', project: '', title: '', text: '', button: '', href: '' },
   },
   intro: {
-    label: 'Statement', icon: 'whole-word', group: 'Pakka', about: 'Large words that darken as people read',
+    label: 'Statement', icon: 'whole-word', group: 'Crashworthy', about: 'Large words that darken as people read',
     fields: [t('main', 'First part', { long: true, placeholder: 'First part' }), t('more', 'Second part', { long: true, placeholder: 'Second part' })],
     start: { main: 'Say the one thing people should remember.', more: '' },
   },
   work: {
-    label: 'Projects', icon: 'layout-grid', group: 'Pakka', about: 'Your projects as large pictures or a list',
-    fields: [t('heading', 'Heading', { placeholder: 'Heading (hidden when empty)' }), pick('source', 'Which projects', [['featured', 'Featured'], ['other', 'Not featured'], ['all', 'All']]), pick('look', 'Look', [['grid', 'Large pictures'], ['list', 'List']]), { name: 'limit', label: 'How many', type: 'number', min: 0, max: 60, help: '0 shows all of them.' }],
-    start: { heading: '', source: 'featured', look: 'grid', limit: 0 },
+    label: 'Projects', icon: 'layout-grid', group: 'Crashworthy', about: 'Your projects as color bands, large pictures or a list',
+    fields: [t('heading', 'Heading', { placeholder: 'Heading (hidden when empty)' }), pick('source', 'Which projects', [['featured', 'Featured'], ['other', 'Not featured'], ['all', 'All']]), pick('look', 'Look', [['bands', 'Color bands that open'], ['grid', 'Large pictures'], ['list', 'List']]), { name: 'limit', label: 'How many', type: 'number', min: 0, max: 60, help: '0 shows all of them.' }],
+    start: { heading: '', source: 'all', look: 'bands', limit: 0 },
+  },
+  demos: {
+    label: 'Services with demos', icon: 'hand', group: 'Crashworthy', about: 'Each service next to something people can try',
+    fields: [{ name: 'items', label: 'Services', type: 'list', item: 'service', max: 8, fields: [t('title', 'Title', { placeholder: 'Title' }), t('text', 'Text', { long: true, placeholder: 'What it includes' }), pick('demo', 'What people can try', [['none', 'Nothing'], ['resize', 'Resize a real site'], ['orders', 'Run a restaurant’s orders'], ['password', 'Crash a password'], ['cleanup', 'Clean up a messy list']])] }],
+    start: { items: [{ title: 'First service', text: 'What it includes.', demo: 'resize' }, { title: 'Second service', text: 'What it includes.', demo: 'orders' }] },
+  },
+  breaker: {
+    label: 'Break this form', icon: 'hammer', group: 'Crashworthy', about: 'Two forms take the same six hits. One of them holds',
+    fields: [t('title', 'Title', { long: true, placeholder: 'Title' }), t('text', 'Text', { long: true, placeholder: 'Text' }), t('weak', 'Name of the weak form', { placeholder: 'A typical form' }), t('strong', 'Name of the strong form', { placeholder: 'Ours' })],
+    start: { title: 'Pick a way to break it.', text: 'Both forms run right here in your browser. Nothing you do is sent anywhere.', weak: 'A typical form', strong: 'Ours' },
+  },
+  stages: {
+    label: 'Stages', icon: 'list-ordered', group: 'Crashworthy', about: 'Numbered steps whose titles stretch as people scroll',
+    fields: [t('heading', 'Heading', { placeholder: 'Heading (hidden when empty)' }), { name: 'items', label: 'Stages', type: 'list', item: 'stage', max: 12, fields: [t('title', 'Title', { placeholder: 'Title' }), t('text', 'Text', { long: true, placeholder: 'What happens' })] }],
+    start: { heading: '', items: [{ title: 'First step', text: 'What happens.' }, { title: 'Second step', text: 'What happens.' }] },
   },
   compare: {
-    label: 'Guest and attacker', icon: 'square-split-horizontal', group: 'Pakka', about: 'Drag to see what hides behind a page',
+    label: 'Guest and attacker', icon: 'square-split-horizontal', group: 'Crashworthy', about: 'Drag to see what hides behind a page',
     fields: [t('title', 'Title', { long: true, placeholder: 'Title' }), { name: 'image', label: 'Picture', type: 'image' }, { name: 'checks', label: 'Points', type: 'list', item: 'point', max: 4, fields: [t('title', 'Question', { placeholder: 'Question' }), t('text', 'Answer', { long: true, placeholder: 'Answer' })] }, t('note', 'Note on the left', { long: true, placeholder: 'Note' }), t('more', 'Note on the right', { long: true, placeholder: 'Second note' })],
     start: { title: 'What visitors see, and what we check.', image: '', checks: [{ title: 'Question', text: 'Answer' }], note: 'Drag to compare.', more: '' },
   },
   squeeze: {
-    label: 'Resize a site', icon: 'monitor-smartphone', group: 'Pakka', about: 'Drag a brick to shrink a project from computer to phone',
-    fields: [t('title', 'Title', { long: true, placeholder: 'Title' }), t('note', 'Note', { long: true, placeholder: 'Note' }), pick('project', 'Project', 'projects', { help: 'Needs a computer, a tablet and a phone picture.' }), { name: 'behind', label: 'Words behind the page', type: 'text' }],
-    start: { title: 'Pull the brick.', note: 'The page has to fit every screen your customers own.', project: '', behind: 'Still fits.' },
+    label: 'Resize a site', icon: 'monitor-smartphone', group: 'Crashworthy', about: 'Drag a handle to shrink a project from desktop to phone',
+    fields: [t('title', 'Title', { long: true, placeholder: 'Title' }), t('note', 'Note', { long: true, placeholder: 'Note' }), pick('project', 'Project', 'projects', { none: 'The first one', help: 'Needs a computer, a tablet and a phone picture.' }), { name: 'behind', label: 'Words behind the page', type: 'text' }],
+    start: { title: 'Squeeze it.', note: 'The page has to fit every screen your customers own.', project: '', behind: 'Still fits.' },
   },
   posts: {
-    label: 'Latest posts', icon: 'newspaper', group: 'Pakka', about: 'The newest posts from your blog',
+    label: 'Latest posts', icon: 'newspaper', group: 'Crashworthy', about: 'The newest posts from your blog',
     fields: [t('heading', 'Heading', { placeholder: 'Heading' }), { name: 'limit', label: 'How many', type: 'number', min: 1, max: 12 }, pick('category', 'Category', 'categories')],
     start: { heading: 'From the blog', limit: 3, category: '' },
   },
   contact: {
-    label: 'Contact form', icon: 'mail', group: 'Pakka', about: 'Messages arrive in this panel',
-    fields: [t('title', 'Title', { placeholder: 'Title' }), { name: 'askPhone', label: 'Ask for a phone number', type: 'toggle' }, t('button', 'Button', { placeholder: 'Send message' }), { name: 'thanks', label: 'After sending, say', type: 'text' }],
-    start: { title: 'Tell us what you need.', askPhone: false, button: 'Send message', thanks: 'Message sent. We’ll reply by email.' },
+    label: 'Contact form', icon: 'mail', group: 'Crashworthy', about: 'A form with huge fields. Messages arrive in this panel',
+    fields: [t('title', 'Title', { long: true, placeholder: 'Title' }), t('text', 'Text', { long: true, placeholder: 'Text' }), { name: 'askPhone', label: 'Ask for a phone number', type: 'toggle' }, t('button', 'Button', { placeholder: 'Send message' }), { name: 'thanks', label: 'After sending, say', type: 'text' }],
+    start: { title: 'What are we building?', text: '', askPhone: false, button: 'Send message', thanks: 'Got it. We’ll reply by email.' },
   },
 };
 
@@ -129,8 +149,8 @@ export const makeBlock = (type, data = {}) => ({ id: newId(), type, data: JSON.p
 export const layouts = {
   blank: { label: 'Blank', about: 'A title and an empty text section', make: (title) => [makeBlock('banner', { title }), makeBlock('text')] },
   about: { label: 'About', about: 'Your story, a picture and a quote', make: (title) => [makeBlock('banner', { title, text: 'Say who you are in one sentence.' }), makeBlock('image'), makeBlock('text', { label: 'Our story', html: '<p>How it started, and why you do this work.</p>' }), makeBlock('list', { heading: 'How we work', items: [{ title: 'First thing we care about', text: 'Why it matters to customers.', href: '' }, { title: 'Second thing', text: 'Why it matters to customers.', href: '' }] }), makeBlock('contact')] },
-  service: { label: 'Service', about: 'What you offer, questions and a contact form', make: (title) => [makeBlock('banner', { title, text: 'What the customer gets, in one sentence.', button: 'Ask for a price', href: '#contact' }), makeBlock('list', { heading: 'What you get' }), makeBlock('work', { heading: 'Recent work', limit: 2 }), makeBlock('faq'), { ...makeBlock('contact'), anchor: 'contact' }] },
-  landing: { label: 'Landing page', about: 'The brick wall, a statement, projects and a form', make: (title) => [makeBlock('hero', { title }), makeBlock('intro'), makeBlock('work', { limit: 4 }), { ...makeBlock('contact'), anchor: 'contact' }] },
+  service: { label: 'Service', about: 'What you offer, questions and a contact form', make: (title) => [makeBlock('banner', { title, text: 'What the customer gets, in one sentence.', button: 'Ask for a price', href: '#contact' }), makeBlock('list', { heading: 'What you get' }), makeBlock('work', { heading: 'Recent work', source: 'featured', look: 'grid', limit: 2 }), makeBlock('faq'), { ...makeBlock('contact'), anchor: 'contact' }] },
+  landing: { label: 'Landing page', about: 'The dummy, two color panels and a form', make: (title) => [makeBlock('hero', { title }), makeBlock('panel', { title: 'What you offer.', text: 'Why it matters to customers.' }), makeBlock('panel', { color: '#ff4a22', title: 'Why it works.', text: 'Your best proof.' }), { ...makeBlock('contact'), anchor: 'contact' }] },
   contact: { label: 'Contact', about: 'Form, details and a map', make: (title) => [makeBlock('banner', { title }), makeBlock('contact', { title: 'Send a message.' }), makeBlock('map')] },
 };
 

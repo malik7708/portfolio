@@ -1,9 +1,10 @@
 <footer class="bottom">
-  <p>© <%= new Date().getFullYear() %> <%= site.name %></p>
-  <% if (site.location) { %><p><%= site.location %></p><% } %>
-  <% if (site.phone) { %><p><a href="<%= site.phoneHref %>"><%= site.phone %></a></p><% } %>
-  <% if (site.menus.footer.length || site.social.length) { %><p class="bottom-links"><% site.menus.footer.forEach((i) => { %><a href="<%= i.url %>"<%- i.newTab ? ' target="_blank" rel="noopener"' : '' %>><%= i.label %></a> <% }); site.social.forEach((s) => { if (s.url) { %><a href="<%= s.url %>" target="_blank" rel="noopener"><%= s.label || s.url %></a> <% } }) %></p><% } %>
-  <% if (site.showLights) { %><p><button class="lights" type="button"><%= lights === 'off' ? 'Lights on' : 'Lights off' %></button></p><% } %>
+  <div class="bottom-row">
+    <p>© <%= new Date().getFullYear() %> <%= site.name %></p>
+    <p class="bottom-links"><% [...site.menus.header.filter((i) => i.url), ...site.menus.footer].forEach((i) => { %><a href="<%= i.url %>"<%- i.newTab ? ' target="_blank" rel="noopener"' : '' %>><%= i.label %></a> <% }); site.social.forEach((s) => { if (s.url) { %><a href="<%= s.url %>" target="_blank" rel="noopener"><%= s.label || s.url %></a> <% } }) %></p>
+    <% if (site.location) { %><p><%= site.location %></p><% } %>
+  </div>
+  <div class="bottom-name" aria-hidden="true"><%- headline(site.name, { tag: 'p', wide: Math.max(4, site.name.length * 0.62), tall: Math.max(3, site.name.length * 0.45), classes: 'soft' }) %></div>
 </footer>
 <% if (locals.user && !locals.edit) { %>
 <aside class="staff" aria-label="Site tools">

@@ -1,4 +1,5 @@
 // Small building blocks shared by the panel and the editor.
+import { swatches } from '../../src/theme.js';
 import Sortable from 'sortablejs';
 
 export const $ = (selector, from = document) => from.querySelector(selector);
@@ -83,7 +84,7 @@ export const ask = (text, yes = 'Delete') => new Promise((done) => {
   const el = dialog(yes, h('p', {}, text), { kind: 'small', onclose: () => done(answer), actions: [h('button', { type: 'button', class: 'btn', onclick: () => el.close() }, 'Cancel'), h('button', { type: 'button', class: 'btn main', onclick: () => { answer = true; el.close(); } }, yes)] });
 });
 
-/** Moves the lights, and remembers it for the site too. */
+/** Turns the panel dark or light, and remembers it. */
 export function setLights(value) {
   document.documentElement.dataset.lights = value;
   document.cookie = `lights=${value}; path=/; max-age=31536000; samesite=lax`;
@@ -141,12 +142,14 @@ export function makeForm(fields, data, options) {
     number: (f, id) => h('input', { id, type: 'number', min: f.min, max: f.max, value: data[f.name] ?? f.min, oninput: (e) => set(f, Number(e.target.value)) }),
     select: (f, id) => {
       const choices = Array.isArray(f.options) ? f.options : sources[f.options] || [];
-      return h('select', { id, value: String(data[f.name] ?? ''), onchange: (e) => set(f, e.target.value) }, choices.map(([key, label]) => h('option', { value: key }, label)));
+      return h('select', { id, value: String(data[f.name] ?? ''), onchange: (e) => set(f, e.target.value) }, choices.map(([key, label]) => h('option', { value: key }, key === '' && f.none ? f.none : label)));
     },
     color: (f, id) => {
-      const text = h('input', { type: 'text', value: data[f.name], maxlength: 7, 'aria-label': `${f.label}, code`, onchange: (e) => { if (/^#[0-9a-f]{6}$/i.test(e.target.value)) { box.value = e.target.value; set(f, box.value); } else e.target.value = data[f.name]; } });
-      const box = h('input', { id, type: 'color', value: data[f.name], oninput: () => { text.value = box.value; set(f, box.value); } });
-      return h('div', { class: 'color' }, box, text);
+      const text = h('input', { type: 'text', value: data[f.name] ?? '', maxlength: 7, 'aria-label': `${f.label}, code`, onchange: (e) => { if (/^#[0-9a-f]{6}$/i.test(e.target.value)) { box.value = e.target.value; set(f, box.value); } else e.target.value = data[f.name] ?? ''; } });
+      const box = h('input', { id, type: 'color', value: data[f.name] || '#ffffff', oninput: () => { text.value = box.value; set(f, box.value); } });
+      const use = (color) => { box.value = color || '#ffffff'; text.value = color; set(f, color); };
+      return h('div', {}, h('div', { class: 'color' }, box, text, f.optional && h('button', { type: 'button', class: 'btn', onclick: () => use('') }, 'None')),
+        h('div', { class: 'swatches' }, swatches.map((color) => h('button', { type: 'button', style: `background:${color}`, 'aria-label': `Use ${color}`, title: color, onclick: () => use(color) }))));
     },
     link: (f, id) => linkInput(data[f.name], (value) => set(f, value), { id }),
     image: (f, id) => {
@@ -168,7 +171,7 @@ export function makeForm(fields, data, options) {
       const box = h('div', { class: 'list-field' }), items = h('div', {});
       const nameOf = (row, i) => { const v = f.fields.map((x) => (['text', 'rich'].includes(x.type) ? String(row[x.name] || '').replace(/<[^>]+>/g, ' ').trim() : '')).find(Boolean); return v ? v.slice(0, 42) : `${f.item[0].toUpperCase()}${f.item.slice(1)} ${i + 1}`; };
       const add = h('button', { type: 'button', class: 'btn', onclick: () => {
-        const row = Object.fromEntries(f.fields.map((x) => [x.name, x.type === 'select' ? x.options[0][0] : x.type === 'toggle' ? false : x.type === 'rich' ? '<p></p>' : '']));
+        const row = Object.fromEntries(f.fields.map((x) => [x.name, x.type === 'select' ? x.options[0][0] : x.type === 'toggle' ? false : x.type === 'rich' ? '<p></p>' : x.default ?? (x.type === 'color' ? '#ffffff' : x.type === 'number' ? x.min || 0 : '')]));
         set(f, [...data[f.name], row]); draw(data[f.name].length - 1);
       } }, `Add ${f.item}`);
       const draw = (open = -1) => {

@@ -1,7 +1,10 @@
-<%- include('partials/head') %>
-<main id="main" class="entry"><section class="case-head alone">
-  <h1 class="big"><%= status === 404 ? 'There’s a brick missing here.' : status === 503 ? 'Back shortly.' : 'This page didn’t load.' %></h1>
-  <div><p><%= status === 404 ? 'No page lives at this address.' : status === 503 ? site.maintenanceText : 'Reload the page in a minute. If it keeps happening, call us.' %></p>
-  <% if (status !== 503) { %><a class="go" href="/">Go to the homepage</a><% } %></div>
+<%- include('partials/head', { paper: '#ffc21a' }) %>
+<% const words = status === 404 ? ['This page\ndidn’t make it.', 'There’s nothing at this address. The dummy checked.'] : status === 503 ? ['Back shortly.', site.maintenanceText] : ['Well, that\nbroke.', 'Reload the page in a minute. If it keeps happening, send us a message.']; %>
+<main id="main" class="entry"><section class="hero hero-throw" data-pose="throw">
+  <div class="hero-in">
+    <%- headline(words[0], { tag: 'h1', wide: 7.4, tall: 3.6, classes: 'crumple' }) %>
+    <canvas aria-hidden="true"></canvas>
+    <div class="hero-foot"><p><%= words[1] %></p><% if (status !== 503) { %><p class="acts"><a class="btn" href="/">Go to the homepage</a></p><% } %></div>
+  </div>
 </section></main>
 <%- include('partials/foot') %>

@@ -1,6 +1,6 @@
 <% const list = posts.filter((p) => !b.category || p.terms.some((t) => t.kind === 'category' && String(t.id) === b.category)).slice(0, b.limit); if (list.length || edit) { %>
 <section <%- at('latest') %>>
-  <div class="latest-head"><h2 class="big"<%- ed('heading', 'Heading') %>><%= b.heading %></h2><a class="go" href="/blog">All posts</a></div>
+  <div class="latest-head"><h2 class="mid"<%- ed('heading', 'Heading') %>><%= b.heading %></h2><a class="under" href="/blog">All posts</a></div>
   <% if (list.length) { %><%- include('../partials/post-list', { list }) %><% } else { %><div class="slot">Your newest posts will appear here once you publish one</div><% } %>
 </section>
 <% } %>

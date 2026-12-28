@@ -1,10 +1,9 @@
 <%- include('partials/head') %>
 <main id="main" class="entry">
-  <section class="case-head">
-    <h1 class="big" dir="auto"><%= title %></h1>
-    <div><% if (about) { %><p class="lines"><%= about %></p><% } %>
-      <% if (locals.query !== undefined || total > 6) { %><form class="find" action="/search" role="search"><label class="sr" for="q">Search</label><input id="q" name="q" type="search" value="<%= locals.query || '' %>" placeholder="Search" maxlength="100"><button type="submit">Search</button></form><% } %>
-    </div>
+  <section class="page-head">
+    <%- headline(title, { tag: 'h1', wide: 8, tall: 4.4, most: 130 }) %>
+    <% if (about) { %><p class="lines"><%= about %></p><% } %>
+    <% if (locals.query !== undefined || total > 6) { %><form class="find" action="/search" role="search"><label class="sr" for="q">Search</label><input id="q" name="q" type="search" value="<%= locals.query || '' %>" placeholder="Search" maxlength="100"><button type="submit">Search</button></form><% } %>
   </section>
   <section class="archive">
     <% if (locals.results) { %>

@@ -2,6 +2,6 @@
 <section class="squeeze-block"><h2 class="sr">On every screen</h2><%- include('../partials/squeeze', { project, behind: 'Still fits.', edit: false }) %></section>
 <% } %>
 <% if (project.images.length > 1) { %>
-<div class="case-shots"><% project.images.slice(1).forEach((name) => { %><%- include('../partials/picture', { name, sizes: '94vw' }) %><% }) %></div>
+<div class="shots"><% project.images.slice(1).forEach((name) => { %><%- include('../partials/picture', { name, sizes: '(min-width: 900px) 62vw, 94vw' }) %><% }) %></div>
 <% } %>
-<% if (following) { %><a class="case-next" href="<%= following.path %>"><span>Next</span><strong class="big" dir="auto"><%= following.title %></strong></a><% } %>
+<% if (following) { const next = projects.find((p) => p.id === following.id) || following; %><a class="next tone" style="<%= tone(next.color || site.paper) %>" href="<%= following.path %>"><span>Next project</span><%- headline(following.title, { tag: 'strong', wide: 6.4, tall: 3.8 }) %></a><% } %>

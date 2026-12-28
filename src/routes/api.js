@@ -78,7 +78,7 @@ api.get('/entries/:id/revisions/:revision', async (req, res) => {
 
 /** Draws blocks exactly as the site does, for the editor. */
 api.post('/render', (req, res, next) => {
-  const locals = { ...pageLocals(), edit: true, lights: res.locals.lights };
+  const locals = { ...pageLocals(), edit: true };
   const draw = (view, data) => new Promise((done, fail) => { req.app.render(view, { ...locals, ...data }, (err, html) => (err ? fail(err) : done(html.trim()))); });
   const work = async () => {
     const out = {};

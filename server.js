@@ -71,10 +71,8 @@ app.use((req, res, next) => (now().settings.search.analytics && !req.path.starts
 if (config.uploads) for (const dir of ['img', 'files']) app.use(`/${dir}`, express.static(path.join(config.uploads, dir), { index: false, dotfiles: 'ignore', maxAge: '7d' }));
 app.use(express.static(path.join(root, 'public'), { index: false, dotfiles: 'ignore', ...(dev ? {} : { maxAge: '7d' }) }));
 app.use((req, res, next) => {
-  // The light switch is stored in a cookie, so the page arrives in the right colours.
-  const { lights, showLights } = now().settings.appearance;
-  const chosen = showLights && (req.headers.cookie || '').match(/(?:^|; )lights=(on|off)/)?.[1];
-  res.locals.lights = chosen || lights;
+  // The panel's dark mode is stored in a cookie, so its pages arrive in the right colors.
+  res.locals.lights = (req.headers.cookie || '').match(/(?:^|; )lights=(on|off)/)?.[1] || 'on';
   res.locals.analytics = now().settings.search.analytics;
   if (req.method === 'GET') res.set({ 'Cache-Control': 'private, no-cache', Vary: 'Cookie' });
   next();

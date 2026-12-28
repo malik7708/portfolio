@@ -5,13 +5,13 @@ import { TableKit } from '@tiptap/extension-table';
 import { TextAlign } from '@tiptap/extension-text-align';
 import { Placeholder } from '@tiptap/extensions';
 import StarterKit from '@tiptap/starter-kit';
+import { inkOn } from '../../src/theme.js';
 
 const host = window.parent.pakkaEditor;
 const $ = (selector, from = document) => from.querySelector(selector);
 const $$ = (selector, from = document) => [...from.querySelectorAll(selector)];
 const area = $('[data-blocks]');
 const editors = new Map(); // "block id, field" -> TipTap editor
-const walls = new Map();
 let selected = '', active = null;
 
 const Picture = Node.create({
@@ -33,7 +33,7 @@ function makeRich(el, id) {
     return pictures.length > 0;
   };
   const editor = new Editor({
-    element: { mount: el }, content, injectCSS: false, textDirection: 'auto',
+    element: { mount: el }, content, injectCSS: false, 
     extensions: [
       // Undo covers the whole page, so the editor around this keeps the history.
       StarterKit.configure({ undoRedo: false, heading: { levels: [2, 3, 4] }, link: { openOnClick: false, HTMLAttributes: { target: null, rel: null, class: null } }, dropcursor: { color: 'var(--brick)', width: 3 } }),
@@ -78,29 +78,14 @@ function makeText(el, change) {
 const free = (el) => {
   const id = el.dataset.block;
   for (const [key, editor] of editors) if (key.startsWith(`${id} `)) { if (active === editor) { active = null; host.formatting(null); } editor.destroy(); editors.delete(key); }
-  walls.get(id)?.destroy();
-  walls.delete(id);
 };
-
-async function startWall(el, id) {
-  const canvas = $('canvas', el), { word } = canvas.dataset;
-  const urdu = /^[پکا\s]*$/.test(word) ? 'Nastaliq' : '"Nastaliq Full"';
-  const [{ createWall }] = await Promise.all([import('../js/wall.js'), document.fonts.load(`500 100px ${urdu}`, word), document.fonts.load('500 100px Schibsted', word)]);
-  if (!el.isConnected) return;
-  let wall = null;
-  try { wall = createWall(canvas, { word, family: `${urdu}, Schibsted, serif`, dark: document.documentElement.dataset.lights === 'off', calm: true }); } catch { /* shown flat below */ }
-  if (!wall) { el.classList.add('plain'); return; }
-  walls.set(id, wall);
-  canvas.classList.add('ready');
-}
 
 function prepare(el) {
   const id = el.dataset.block;
   // Text inside a real button cannot be selected in every browser.
-  for (const button of $$('button.send, button.knock', el)) { const span = document.createElement('span'); span.className = button.className; span.append(...button.childNodes); button.replaceWith(span); }
+  for (const button of $$('button.send', el)) { const span = document.createElement('span'); span.className = button.className; span.append(...button.childNodes); button.replaceWith(span); }
   for (const text of $$('[data-edit]', el)) makeText(text, (value) => host.typed(id, text.dataset.edit, value));
   for (const rich of $$('[data-rich]', el)) makeRich(rich, id);
-  if (el.classList.contains('hero')) startWall(el, id);
 }
 
 function fromHtml(markup) {
@@ -205,9 +190,10 @@ window.canvas = {
     return Boolean(el);
   },
   patchEntry(name, value, force = false) { const el = $(`[data-entry="${name}"]`); if (el && (force || document.activeElement !== el) && el.innerText !== value) el.textContent = value; },
+  /** The page's own color, as on the site. */
+  color(value) { const { style } = document.documentElement; if (value) { style.setProperty('--bg', value); style.setProperty('--ink', inkOn(value)); } else { style.removeProperty('--bg'); style.removeProperty('--ink'); } },
   select,
   focus(id) { const editor = [...editors].find(([key]) => key.startsWith(`${id} `))?.[1]; if (editor) editor.commands.focus('start'); else $(`[data-block="${id}"] [data-edit]`)?.focus(); },
   editor: () => active,
-  lights(value) { document.documentElement.dataset.lights = value; for (const wall of walls.values()) wall.lights(value === 'on'); },
 };
 host.ready();

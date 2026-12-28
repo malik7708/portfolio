@@ -1,19 +1,20 @@
 <section <%- at('contact') %>>
-  <div>
-    <h2 class="big"<%- ed('title', 'Title') %>><%= b.title %></h2>
+  <%- big('title', b.title, { tag: heads ? 'h1' : 'h2', wide: 8.6, tall: 4.2, most: 140, classes: 'crumple' }) %>
+  <div class="contact-side">
+    <% if (b.text || edit) { %><p class="lines"<%- ed('text', 'Text') %>><%= b.text %></p><% } %>
     <address>
+      <% if (site.email) { %><a href="mailto:<%= site.email %>"><%= site.email %></a><% } %>
       <% if (site.phone) { %><a href="<%= site.phoneHref %>"><%= site.phone %></a><% } %>
       <% if (site.whatsapp) { %><a href="https://wa.me/<%= site.whatsapp.replace(/\D/g, '') %>" target="_blank" rel="noopener">WhatsApp</a><% } %>
-      <% if (site.email) { %><a href="mailto:<%= site.email %>"><%= site.email %></a><% } %>
     </address>
   </div>
-  <form class="send-form" action="/api/contact" method="post" novalidate data-thanks="<%= b.thanks %>">
+  <form class="send-form big-form" action="/api/contact" method="post" novalidate data-thanks="<%= b.thanks %>">
     <label class="trap" aria-hidden="true">Leave this empty<input name="website" tabindex="-1" autocomplete="off"></label>
-    <div class="field"><label for="<%= id %>-name">Name</label><input id="<%= id %>-name" name="name" autocomplete="name" maxlength="120" required aria-describedby="<%= id %>-name-error"><p class="field-error" id="<%= id %>-name-error"></p></div>
-    <div class="field"><label for="<%= id %>-email">Email</label><input id="<%= id %>-email" name="email" type="email" autocomplete="email" maxlength="200" required aria-describedby="<%= id %>-email-error"><p class="field-error" id="<%= id %>-email-error"></p></div>
-    <% if (b.askPhone) { %><div class="field"><label for="<%= id %>-phone">Phone</label><input id="<%= id %>-phone" name="phone" type="tel" autocomplete="tel" maxlength="60" aria-describedby="<%= id %>-phone-error"><p class="field-error" id="<%= id %>-phone-error"></p></div><% } %>
-    <div class="field"><label for="<%= id %>-message">Project</label><textarea id="<%= id %>-message" name="message" rows="3" maxlength="5000" required aria-describedby="<%= id %>-message-error"></textarea><p class="field-error" id="<%= id %>-message-error"></p></div>
-    <button class="send" type="submit"><span<%- ed('button', 'Send message') %>><%= b.button || (edit ? '' : 'Send message') %></span></button>
+    <div class="field"><label for="<%= id %>-name">Your name</label><input class="squash" id="<%= id %>-name" name="name" autocomplete="name" maxlength="120" required aria-describedby="<%= id %>-name-error"><p class="field-error" id="<%= id %>-name-error"></p></div>
+    <div class="field"><label for="<%= id %>-email">Email</label><input class="squash" id="<%= id %>-email" name="email" type="email" autocomplete="email" maxlength="200" required aria-describedby="<%= id %>-email-error"><p class="field-error" id="<%= id %>-email-error"></p></div>
+    <% if (b.askPhone) { %><div class="field"><label for="<%= id %>-phone">Phone</label><input class="squash" id="<%= id %>-phone" name="phone" type="tel" autocomplete="tel" maxlength="60" aria-describedby="<%= id %>-phone-error"><p class="field-error" id="<%= id %>-phone-error"></p></div><% } %>
+    <div class="field"><label for="<%= id %>-message">What you need</label><textarea id="<%= id %>-message" name="message" rows="3" maxlength="5000" required aria-describedby="<%= id %>-message-error"></textarea><p class="field-error" id="<%= id %>-message-error"></p></div>
+    <button class="btn send" type="submit"><span<%- ed('button', 'Send message') %>><%= b.button || (edit ? '' : 'Send message') %></span></button>
     <p class="form-status" role="status"></p>
   </form>
 </section>

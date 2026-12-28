@@ -1,0 +1,12 @@
+<div class="cleanup" data-demo="cleanup">
+  <table>
+    <caption class="sr">A customer list, before and after a script cleans it</caption>
+    <thead><tr><th>Name</th><th>Phone</th><th>State</th></tr></thead>
+    <tbody>
+      <% [['  maria LOPEZ', '555.013.4471', 'texas', 'Maria Lopez', '(555) 013-4471', 'TX'], ['Jon Park', '5550192206', 'ca', 'Jon Park', '(555) 019-2206', 'CA'], ['maria lopez', '555 013 4471', 'TX', '', '', ''], ['OWENS, tasha', '+1 555-017-8830', 'Ohio', 'Tasha Owens', '(555) 017-8830', 'OH'], ['jon park ', '555-019-2206', 'Calif.', '', '', '']].forEach((r) => { %>
+      <tr<%- r[3] ? '' : ' data-double' %>><% [0, 1, 2].forEach((i) => { %><td data-clean="<%= r[i + 3] %>"><%= r[i] %></td><% }) %></tr>
+      <% }) %>
+    </tbody>
+  </table>
+  <p><button type="button" class="btn">Run the script</button> <span class="demo-hint" role="status">5 messy rows</span></p>
+</div>

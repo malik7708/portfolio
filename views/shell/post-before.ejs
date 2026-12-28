@@ -1,8 +1,6 @@
-<% const category = entry.terms.find((t) => t.kind === 'category'); %>
-<section class="case-head">
-  <h1 class="big" dir="auto"<%- locals.edit ? ' data-entry="title" data-placeholder="Post title"' : '' %>><%= entry.title %></h1>
-  <div class="post-facts">
-    <p><time datetime="<%= (entry.published_at || new Date()).toISOString() %>"><%= showDate(entry.published_at || new Date()) %></time><br><% if (category) { %><a href="<%= category.path %>"><%= category.name %></a>, <% } %><%= minutes(entry) %> minute read</p>
-  </div>
+<% const category = entry.terms.find((t) => t.kind === 'category'); const mark = locals.edit ? ' data-entry="title" data-placeholder="Post title"' : ''; %>
+<section class="page-head post-head">
+  <%- headline(entry.title, { tag: 'h1', wide: 11, tall: 6, most: 120, mark }) %>
+  <p class="post-facts"><time datetime="<%= (entry.published_at || new Date()).toISOString() %>"><%= showDate(entry.published_at || new Date()) %></time><% if (category) { %>, in <a href="<%= category.path %>"><%= category.name %></a><% } %>, <%= minutes(entry) %> minute read</p>
 </section>
-<% if (entry.meta.showImage !== false && image(entry.image)) { %><div class="case-lead"><%- include('../partials/picture', { name: entry.image, sizes: '94vw', kind: 'post-image', eager: true }) %></div><% } %>
+<% if (entry.meta.showImage !== false && image(entry.image)) { %><div class="lead"><%- include('../partials/picture', { name: entry.image, sizes: '94vw', kind: 'post-image', eager: true }) %></div><% } %>

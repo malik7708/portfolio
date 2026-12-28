@@ -1,7 +1,7 @@
 <% const whole = (p) => image(p.images[0]) && image(p.tablet) && image(p.phone); const project = projects.find((p) => p.slug === b.project && whole(p)) || projects.find(whole); %>
 <% if (project || edit) { %><section <%- at('squeeze-block') %>>
   <div class="squeeze-words">
-    <h2 class="big lines"<%- ed('title', 'Title') %>><%= b.title %></h2>
+    <%- big('title', b.title, { wide: 8, tall: 4.4, most: 130 }) %>
     <p class="lines"<%- ed('note', 'Note') %>><%= b.note %></p>
   </div>
   <% if (project) { %><%- include('../partials/squeeze', { project, behind: b.behind, edit }) %><% } else { %><div class="slot">Add a computer, a tablet and a phone picture to a project first.</div><% } %>

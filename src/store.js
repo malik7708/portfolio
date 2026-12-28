@@ -96,7 +96,7 @@ export async function saveSettings(group, input) {
   const value = group === 'menus' ? cleanMenus(input) : cleanFields(groups[group].fields, input, defaults[group]);
   if (group === 'general') {
     if (!value.name) throw new Invalid({ name: 'Give the site a name.' });
-    try { new Intl.DateTimeFormat('en', { timeZone: value.timezone || 'x' }); } catch { throw new Invalid({ timezone: 'Use a name like Asia/Karachi.' }); }
+    try { new Intl.DateTimeFormat('en', { timeZone: value.timezone || 'x' }); } catch { throw new Invalid({ timezone: 'Use a name like America/New_York.' }); }
     value.url = address(value.url).replace(/\/+$/, '');
     if (value.homepage && state.byId.get(Number(value.homepage))?.type !== 'page') throw new Invalid({ homepage: 'Choose one of your pages.' });
   }

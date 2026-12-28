@@ -1,4 +1,5 @@
 /* Marks drawn over the page while it is being edited. */
+:root { --brick: #1b46f5; }
 .top { position: absolute; pointer-events: none; }
 .skip, .staff { display: none; }
 .entry { padding-bottom: 8rem; }
@@ -17,20 +18,26 @@ span[data-edit] { display: inline-block; }
 .ed-tools { position: absolute; z-index: 40; right: 0; display: flex; align-items: center; background: #000; color: #fff; font: 500 14px/1 "Schibsted", system-ui, sans-serif; }
 .ed-tools span { padding: 0 .4rem 0 .8rem; }
 .ed-tools button { display: grid; place-items: center; width: 38px; height: 38px; }
-.ed-tools button:hover { background: #b9371f; }
+.ed-tools button:hover { background: #1b46f5; }
 .ed-tools button:disabled { opacity: .35; pointer-events: none; }
 .ed-tools svg, .ed-plus svg { width: 18px; height: 18px; fill: none; stroke: currentColor; stroke-width: 1.75; stroke-linecap: round; stroke-linejoin: round; }
-.ed-plus { position: absolute; z-index: 40; left: 50%; translate: -50% 0; display: flex; align-items: center; gap: 6px; padding: 9px 14px 9px 10px; border-radius: 3px; background: #b9371f; color: #fff; font: 500 14px/1 "Schibsted", system-ui, sans-serif; }
+.ed-plus { position: absolute; z-index: 40; left: 50%; translate: -50% 0; display: flex; align-items: center; gap: 6px; padding: 9px 14px 9px 10px; background: #1b46f5; color: #fff; font: 500 14px/1 "Schibsted", system-ui, sans-serif; }
 .ed-plus:hover { background: #000; }
 .slot { display: grid; place-items: center; width: 100%; min-height: 15rem; padding: 1rem; background: var(--tile); color: var(--muted); font-weight: 500; }
 button.slot:hover { color: var(--ink); }
 .send-form .field { pointer-events: none; }
-.case-next, .following, [data-shell] .comments { pointer-events: none; opacity: .5; }
-.preview { display: none !important; }
+.next, [data-shell] .comments { pointer-events: none; opacity: .5; }
+.hero canvas { display: none; }
+.hero-in, .panel-in { min-height: 0; }
+.panel-in { min-height: 34rem; }
+.hero .fit, .panel .fit { font-size: calc(100cqw / var(--room)); }
+.fit.plain { font-size: clamp(2.5rem, 9cqw, 9rem) !important; }
+.breaker-tests button, .demo-stage, .bands a { pointer-events: none; }
 .inspect .shot { width: 46%; }
 .inspect .shot img { object-position: left top; }
 .video iframe, .map iframe { pointer-events: none; }
 .faq summary { cursor: default; }
+.tone [data-block]::before { mix-blend-mode: normal; }
 
 /* What the text editor needs to work */
 .ProseMirror { position: relative; min-height: 1.6em; white-space: break-spaces; word-wrap: break-word; font-variant-ligatures: none; cursor: text; }
@@ -47,6 +54,3 @@ button.slot:hover { color: var(--ink); }
 .ProseMirror-hideselection *::selection { background: transparent; }
 .ProseMirror [data-placeholder] { position: relative; }
 @media (prefers-reduced-motion: no-preference) { [data-block]::before { transition: border-color .15s; } }
-/* The wall must not catch clicks meant for the text on it. */
-.hero canvas { pointer-events: none; }
-.hero :is(h1, .hero-links) { position: relative; z-index: 2; pointer-events: auto; }

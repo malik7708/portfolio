@@ -15,7 +15,7 @@ const url = (over) => { const p = new URLSearchParams(Object.entries({ status, q
   <% if (status === 'trash') { %><button class="btn" data-do="restore">Restore</button><button class="btn danger" data-do="delete" data-ask="Delete these for good? This cannot be undone.">Delete for good</button>
   <% } else { %><button class="btn" data-do="publish">Publish</button><button class="btn" data-do="draft">Switch to draft</button><button class="btn danger" data-do="trash">Move to trash</button><% } %></div>
 <table class="list"<%- orderable ? ' data-order="/entries/order"' : '' %>>
-  <thead><tr><th class="check"><input type="checkbox" data-all aria-label="Select all"></th><th>Title</th><% if (type === 'post') { %><th class="mid">Categories</th><th class="mid">Author</th><% } %><% if (type === 'project') { %><th class="mid">Category</th><th class="mid">Homepage</th><% } %><% if (status !== 'trash') { %><th class="score">SEO</th><th class="score">Reading</th><% } %><th class="date">Date</th></tr></thead>
+  <thead><tr><th class="check"><input type="checkbox" data-all aria-label="Select all"></th><th>Title</th><% if (type === 'post') { %><th class="mid">Categories</th><th class="mid">Author</th><% } %><% if (type === 'project') { %><th class="mid">Category</th><th class="mid">Featured</th><% } %><% if (status !== 'trash') { %><th class="score">SEO</th><th class="score">Reading</th><% } %><th class="date">Date</th></tr></thead>
   <tbody>
     <% rows.forEach((e) => { const state = statusOf(e); %>
     <tr data-id="<%= e.id %>">
@@ -30,14 +30,14 @@ const url = (over) => { const p = new URLSearchParams(Object.entries({ status, q
           </div>
         </div></div></td>
       <% if (type === 'post') { %><td class="mid"><%= e.terms.filter((t) => t.kind === 'category').map((t) => t.name).join(', ') || 'None' %></td><td class="mid"><%= e.author %></td><% } %>
-      <% if (type === 'project') { %><td class="mid"><%= e.meta.category %></td><td class="mid"><label class="switch"><input type="checkbox" data-featured<%= e.meta.featured ? ' checked' : '' %>><span></span><b class="sr">Show <%= e.title %> large on the homepage</b></label></td><% } %>
+      <% if (type === 'project') { %><td class="mid"><%= e.meta.category %></td><td class="mid"><label class="switch"><input type="checkbox" data-featured<%= e.meta.featured ? ' checked' : '' %>><span></span><b class="sr">Feature <%= e.title %></b></label></td><% } %>
       <% if (status !== 'trash') { %><td class="score"><a href="/admin/edit/<%= e.id %>?tab=seo" title="<%= e.review.score %> out of 100"><i class="dot <%= grade(e.review.score) %>"></i><%= e.review.score %></a></td><td class="score"><a href="/admin/edit/<%= e.id %>?tab=seo" title="<%= e.review.readScore %> out of 100"><i class="dot <%= grade(e.review.readScore) %>"></i><%= e.review.readScore %></a></td><% } %>
       <td class="date"><%= state === 'scheduled' ? 'Goes live' : state === 'published' ? 'Published' : 'Changed' %><br><%= showDate(state === 'published' || state === 'scheduled' ? e.published_at : e.updated_at, 'medium') %></td>
     </tr>
     <% }) %>
   </tbody>
 </table>
-<% if (orderable && rows.length > 1) { %><p class="help">Drag projects into the order you want them on the site. The switch decides which ones get a large picture.</p><% } %>
+<% if (orderable && rows.length > 1) { %><p class="help">Drag projects into the order you want them on the site. Featured ones appear in sections that show only featured work.</p><% } %>
 <% if (pages > 1) { %><nav class="pager" aria-label="Pages"><% if (page > 1) { %><a class="btn" href="<%= url({ page: page - 1 }) %>">Previous</a><% } %><span>Page <%= page %> of <%= pages %>, <%= total %> in total</span><% if (page < pages) { %><a class="btn" href="<%= url({ page: page + 1 }) %>">Next</a><% } %></nav><% } %>
 <% } %>
 <%- include('bottom') %>

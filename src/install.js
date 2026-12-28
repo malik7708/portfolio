@@ -38,7 +38,7 @@ export async function install() {
   } finally { await conn.end(); }
 }
 
-const VERSION = 5;
+const VERSION = 6;
 const setVersion = () => query("INSERT INTO settings (name, value) VALUES ('version', ?) ON DUPLICATE KEY UPDATE value = VALUES(value)", [JSON.stringify({ number: VERSION })]);
 const starter = async () => ({ start: await import('../data/starter.js'), media: JSON.parse(await readFile(new URL('../data/media.json', import.meta.url), 'utf8')) });
 
@@ -53,36 +53,53 @@ const mediaRows = (start, media, date) => {
 };
 const projectRow = (p, media, order) => {
   const extra = (part) => (media[`${p.slug}-${part}`] ? `${p.slug}-${part}` : '');
-  return { type: 'project', title: p.title, slug: p.slug, excerpt: p.summary, image: p.images[0] || null, sort_order: order, seo: { description: p.summary }, meta: { category: p.category, tech: p.tech, features: p.features, live_url: p.live_url || '', repo_url: p.repo_url || '', images: p.images, tablet: extra('tablet'), phone: extra('phone'), featured: Boolean(p.featured) } };
+  return { type: 'project', title: p.title, slug: p.slug, excerpt: p.summary, image: p.images[0] || null, sort_order: order, seo: { description: p.summary }, meta: { color: p.color || '', category: p.category, tech: p.tech, features: p.features, live_url: p.live_url || '', repo_url: p.repo_url || '', images: p.images, tablet: extra('tablet'), phone: extra('phone'), featured: Boolean(p.featured) } };
 };
 const insertEntry = async (e, date) => (await query('INSERT INTO entries SET ?', [{ status: 'published', published_at: date, created_at: date, updated_at: date, ...e, blocks: JSON.stringify(e.blocks || []), seo: JSON.stringify(e.seo || {}), meta: JSON.stringify(e.meta || {}) }])).insertId;
 
-/** Brings a site made with an older version up to date, once. Text you wrote stays as it is. */
+const pageRow = (p) => ({ type: 'page', title: p.title, slug: p.slug, seo: p.seo, meta: { bare: true, color: p.color }, blocks: p.blocks.map(([type, data]) => makeBlock(type, data)) });
+const menuOf = (start) => start.menu.map(([label, url]) => ({ label, url }));
+
+/**
+ * Brings a site made with an older version up to date, once. Version 6 is a new design with
+ * its own pages, so the homepage is replaced; what was there stays under History.
+ */
 async function upgrade() {
   const saved = await one("SELECT value FROM settings WHERE name = 'version'");
   if (saved && JSON.parse(saved.value).number >= VERSION) return;
   const { start, media } = await starter();
   const date = new Date();
   await query('INSERT INTO media (name, kind, file, title, alt, mime, width, height, sizes, created_at) VALUES ? ON DUPLICATE KEY UPDATE width = VALUES(width), height = VALUES(height), sizes = VALUES(sizes)', [mediaRows(start, media, date)]);
-  const { entries, homepage } = now();
-  const projects = entries.filter((e) => e.type === 'project');
-  const missing = start.projects.filter((p) => p.live_url && !projects.some((e) => e.slug === p.slug));
-  const first = Math.min(0, ...projects.map((e) => e.sort_order));
-  for (const [i, p] of missing.entries()) await insertEntry(projectRow(p, media, first - missing.length + i), date);
-  for (const e of projects) {
-    const p = start.projects.find((x) => x.slug === e.slug);
-    if (!p) continue;
-    const { meta } = projectRow(p, media, 0);
-    const images = e.meta.images?.length ? e.meta.images : meta.images;
-    await query('UPDATE entries SET image = ?, meta = ? WHERE id = ?', [e.image || images[0] || null, JSON.stringify({ ...e.meta, images, tablet: e.meta.tablet || meta.tablet, phone: e.meta.phone || meta.phone }), e.id]);
+  const { entries, homepage, settings } = now();
+
+  // Projects: pictures and colors for all of them, new words only where nobody changed the old ones.
+  for (const [i, p] of start.projects.entries()) {
+    const e = entries.find((x) => x.type === 'project' && x.slug === p.slug);
+    const row = projectRow(p, media, i);
+    if (!e) { await insertEntry(row, date); continue; }
+    const images = e.meta.images?.length ? e.meta.images : row.meta.images;
+    const kept = { ...e.meta, images, color: e.meta.color || row.meta.color, tablet: e.meta.tablet || row.meta.tablet, phone: e.meta.phone || row.meta.phone };
+    const untouched = e.version === 1;
+    await query('UPDATE entries SET ? WHERE id = ?', [{ sort_order: i, image: e.image || images[0] || null, meta: JSON.stringify(untouched ? { ...kept, category: row.meta.category, features: row.meta.features } : kept), ...(untouched && { excerpt: row.excerpt, seo: JSON.stringify(row.seo) }) }, e.id]);
   }
-  const home = now().byId.get(homepage);
+
+  // Pages. A page someone already made at the same address is left alone.
+  for (const p of start.pages) {
+    const { blocks, seo, meta, ...row } = pageRow(p);
+    if (p.slug === 'home') continue;
+    if (!entries.some((e) => e.type === 'page' && e.status !== 'trash' && !e.parent_id && e.slug === p.slug)) await insertEntry({ ...row, blocks, seo, meta }, date);
+  }
   await load();
-  // The page as it was stays under History.
-  if (home && !home.blocks.some((b) => b.type === 'squeeze')) {
-    const at = home.blocks.findIndex((b) => b.type === 'work') + 1;
-    if (at) await saveEntry(home.id, { ...home, blocks: home.blocks.toSpliced(at, 0, makeBlock('squeeze', start.squeeze)) }, null);
-  }
+  const home = now().byId.get(homepage), first = start.pages.find((p) => p.slug === 'home');
+  if (home) { const { blocks, seo, meta } = pageRow(first); await saveEntry(home.id, { ...home, blocks, seo: { ...home.seo, ...seo }, meta: { ...home.meta, ...meta } }, null); }
+
+  // Settings: only what still has its old starting value.
+  const { general, contact, appearance, menus } = settings;
+  const old = (value, ...starts) => starts.includes(value);
+  await saveSettings('general', { ...general, name: old(general.name, 'Pakka', 'My site') ? start.site.name : general.name, tagline: old(general.tagline, 'Websites and web apps that hold up', '') ? start.site.tagline : general.tagline });
+  await saveSettings('contact', { ...contact, location: old(contact.location, 'Rawalpindi, Pakistan') ? '' : contact.location });
+  await saveSettings('appearance', { ...appearance, paper: old(appearance.paper, '#e9eaeb') ? undefined : appearance.paper });
+  await saveSettings('menus', { header: [...menuOf(start), ...menus.header.filter((i) => !/^\/#(work|services|contact)$/.test(i.url))], footer: menus.footer.filter((i) => !/^\/#/.test(i.url)) });
   await setVersion();
 }
 
@@ -90,31 +107,18 @@ async function fill() {
   const { start, media } = await starter();
   const date = new Date();
   await query('INSERT INTO media (name, kind, file, title, alt, mime, width, height, sizes, created_at) VALUES ?', [mediaRows(start, media, date)]);
-  const add = (e) => insertEntry(e, date);
-  for (const [i, p] of start.projects.entries()) await add(projectRow(p, media, i));
+  for (const [i, p] of start.projects.entries()) await insertEntry(projectRow(p, media, i), date);
   // Projects that an older version of this site had imported from GitHub.
   const older = await query("SELECT * FROM projects WHERE source = 'github'").catch(() => []);
   const list = (v) => (typeof v === 'string' ? JSON.parse(v) : v) || [];
-  for (const p of older) await add({ type: 'project', title: p.title, slug: p.slug, excerpt: p.summary, sort_order: 100, published_at: p.pushed_at || date, meta: { category: p.category || '', tech: list(p.tech), features: [], live_url: p.live_url || '', repo_url: p.repo_url || '', images: [], tablet: '', phone: '', featured: false, source: 'github' } });
-  const { site, intro, inspection, services, credentials } = start;
-  const section = (type, data, anchor = '') => ({ ...makeBlock(type, data), anchor });
-  const home = await add({
-    type: 'page', title: 'Home', slug: 'home', meta: { bare: true }, seo: { title: site.title, description: site.description },
-    blocks: [
-      section('hero', { title: 'We build websites, then try to break them.', word: site.wallWord }),
-      section('intro', intro),
-      section('work', {}, 'work'),
-      section('squeeze', start.squeeze),
-      section('list', { heading: 'Services', items: services.map((s) => ({ title: s.title, text: s.text, href: '' })) }, 'services'),
-      section('compare', { title: 'Your customer sees a menu. We see ways in.', image: inspection.image, checks: inspection.checks, note: `Drag to compare. This is ${inspection.project}, an ordering system for restaurants.`, more: credentials }),
-      section('work', { heading: 'Also made', source: 'other', look: 'list' }),
-      section('contact', {}, 'contact'),
-    ],
-  });
+  for (const p of older) await insertEntry({ type: 'project', title: p.title, slug: p.slug, excerpt: p.summary, sort_order: 100, published_at: p.pushed_at || date, meta: { category: p.category || '', tech: list(p.tech), features: [], live_url: p.live_url || '', repo_url: p.repo_url || '', images: [], tablet: '', phone: '', featured: false, source: 'github' } }, date);
+  let home = '';
+  for (const p of start.pages) { const id = await insertEntry(pageRow(p), date); if (p.slug === 'home') home = String(id); }
   await load();
-  await saveSettings('general', { name: site.name, tagline: 'Websites and web apps that hold up', homepage: String(home), url: '', showCode: site.showCode });
+  const { site } = start;
+  await saveSettings('general', { name: site.name, tagline: site.tagline, homepage: home, url: '', showCode: site.showCode });
   await saveSettings('contact', { phone: site.phone, email: site.email, location: site.location });
-  await saveSettings('menus', { header: [['Work', '/#work'], ['Services', '/#services'], ['Contact', '/#contact']].map(([label, url]) => ({ label, url })), footer: [] });
+  await saveSettings('menus', { header: menuOf(start), footer: [] });
 }
 
 /** For `npm run admin:password`: sets a password, creating the administrator if there is none. */

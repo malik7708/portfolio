@@ -1,3 +1,3 @@
-<% items.forEach((i) => { const kids = i.children || []; const target = i.newTab ? ' target="_blank" rel="noopener"' : ''; if (!kids.length) { %><a href="<%= i.url %>"<%- target %>><%= i.label %></a>
-<% } else { %><div class="more"><a href="<%= i.url || kids[0].url %>"<%- target %>><%= i.label %></a><div><% kids.forEach((k) => { %><a href="<%= k.url %>"<%- k.newTab ? ' target="_blank" rel="noopener"' : '' %>><%= k.label %></a><% }) %></div></div>
+<% items.forEach((i) => { const kids = i.children || []; const target = i.newTab ? ' target="_blank" rel="noopener"' : ''; const color = colorOf(i.url); const attrs = `${color ? ` style="--to:${color};${tone(color).replace('--bg:', '--to-bg:').replace('--ink:', '--to-ink:')}"` : ''}${here && i.url === here ? ' aria-current="page"' : ''}`; if (!kids.length) { %><a href="<%= i.url %>"<%- target + attrs %>><span><%= i.label %></span></a>
+<% } else { %><div class="more"><a href="<%= i.url || kids[0].url %>"<%- target + attrs %>><span><%= i.label %></span></a><div><% kids.forEach((k) => { %><a href="<%= k.url %>"<%- k.newTab ? ' target="_blank" rel="noopener"' : '' %>><%= k.label %></a><% }) %></div></div>
 <% } }) %>

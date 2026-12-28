@@ -122,9 +122,8 @@ td .mail-body { margin-top: .25rem; font-size: inherit; }
 aside.looks, .beside > aside { position: sticky; top: 6rem; display: grid; gap: 1.1rem; justify-items: start; }
 .beside > aside > div { width: 100%; }
 .sample { display: grid; align-content: space-between; min-height: 9.5rem; margin-bottom: .5rem; padding: 1.1rem; border: 1px solid var(--line); }
-.sample strong { font-size: 1.6rem; line-height: 1.05; letter-spacing: -.035em; }
-.sample-go { display: flex; align-items: center; gap: .55rem; font-weight: 500; }
-.sample-go::before { content: ""; width: 1rem; height: .5rem; border-radius: 1px; background: var(--brick); }
+.sample strong { font: 800 1.9rem/.92 "Anybody", sans-serif; letter-spacing: -.02em; }
+.sample-go { justify-self: start; padding: .6rem .95rem; font-weight: 600; }
 .found { font-size: 1.15rem; color: #1a0dab; }
 :root[data-lights="off"] .found { color: #99c3ff; }
 .menus { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 3rem; }
@@ -150,12 +149,8 @@ aside.looks, .beside > aside { position: sticky; top: 6rem; display: grid; gap: 
 .door .btn { justify-self: start; margin-top: .4rem; }
 .door-links { display: flex; gap: 1.5rem; margin-top: auto; }
 .door pre { margin: 0; padding: .9rem 1rem; overflow-x: auto; background: var(--tile); }
-/* One brick in the wall is red, as on the site. */
-.door-wall { --b: 5.5rem; --m: 4px; background:
-  linear-gradient(var(--brick), var(--brick)) calc(var(--b) * 3 + var(--m)) calc(var(--b) * 3 + var(--m)) / calc(var(--b) * 2 - var(--m)) calc(var(--b) - var(--m)) no-repeat,
-  linear-gradient(var(--bg) var(--m), transparent 0) 0 0 / 100% var(--b),
-  linear-gradient(90deg, var(--bg) var(--m), transparent 0) 0 0 / calc(var(--b) * 2) calc(var(--b) * 2),
-  linear-gradient(90deg, var(--bg) var(--m), var(--side) 0) var(--b) 0 / calc(var(--b) * 2) calc(var(--b) * 2); }
+/* The marker painted on crash test cars, cut off by the edge of the window. */
+.door-wall { background: radial-gradient(circle at 60% 50%, transparent 0 43vmin, #000 43.2vmin 47vmin, transparent 47.2vmin), radial-gradient(circle at 60% 50%, transparent 0 43vmin, var(--side) 43.2vmin), conic-gradient(from 0deg at 60% 50%, #000 90deg, #fff 0 180deg, #000 0 270deg, #fff 0); }
 
 @media (max-width: 1000px) {
   .pair, .beside, .menus { grid-template-columns: minmax(0, 1fr); }

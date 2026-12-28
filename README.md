@@ -1,4 +1,4 @@
-# Pakka
+# Crashworthy
 
 Agency ki website aur us ka apna admin panel. Node.js (Express), MySQL, GSAP aur WebGL.
 
@@ -26,7 +26,7 @@ Database aur tables khud ban jate hain. MySQL ka password hai to `.env` mein `DB
 2. Panel se apni tasveerein upload ki thin to purane folder se `uploads`, `public/img` aur `public/files` naye folder mein copy karein. Jo file pehle se mojood ho use Skip karein, Replace nahi.
 3. `npm install`, phir `npm run dev`.
 
-Aap ka likha hua, messages aur accounts waise hi rehte hain. Naye projects, tablet ki tasveerein aur homepage ka "Pull the brick" hissa khud aa jate hain. Homepage ka purana version us ke History mein hota hai.
+Aap ka likha hua, messages aur accounts waise hi rehte hain. Naye pages (Work, Services, Crash test, About, Contact), un ka menu, projects ke rang aur naya homepage khud aa jate hain. Homepage ka purana version us ke History mein hota hai.
 
 ## Panel mein kya kahan hai
 
@@ -40,10 +40,10 @@ Aap ka likha hua, messages aur accounts waise hi rehte hain. Naye projects, tabl
 | Comments manzoor karna, jawab dena | Comments |
 | Google ke titles, sitemap, robots, redirects, 404 | SEO |
 | Upar aur neeche ka menu | Menus |
-| Rang, deewar ka lafz, animations | Appearance |
+| Rang aur animations | Appearance |
 | Team ke accounts | Users |
 | Backup, restore, GitHub se projects | Tools |
-| Site ka naam, phone, email, maintenance | Settings |
+| Agency ka naam, phone, email, maintenance | Settings |
 
 ## Page badalna
 
@@ -52,6 +52,8 @@ Aap ka likha hua, messages aur accounts waise hi rehte hain. Naye projects, tabl
 - Dayein taraf teen tab hain: Section (us hisse ki settings), Page (address, tasveer, tareekh) aur SEO.
 - `Ctrl+S` save, `Ctrl+Z` wapas.
 - Draft khud save hota hai. Jo page live hai wo sirf Update dabane par badalta hai.
+- Har page ka apna rang hai: Page tab mein Page color.
+- Bari headline mein nayi line ke liye Enter dabayein. Lafzon ki chaurai khud theek hoti hai.
 - Purana version chahiye to Page tab mein History kholein.
 
 ## Project ki teen tasveerein
@@ -64,7 +66,7 @@ Har project mein PC, tablet aur mobile aik saath nazar aate hain. Projects mein 
 | Tablet screen | 820 x 1180 |
 | Phone screen | 390 x 844 |
 
-Screenshot lene ke liye Chrome mein site kholein, `F12` phir `Ctrl+Shift+M` dabayein, upar size likhein, phir teen nuqton wale menu se Capture screenshot. Jis project mein teeno tasveerein hon us mein laal eent wala hissa bhi khud aa jata hai.
+Screenshot lene ke liye Chrome mein site kholein, `F12` phir `Ctrl+Shift+M` dabayein, upar size likhein, phir teen nuqton wale menu se Capture screenshot. Project ka rang bhi isi tab mein hai; Work page par wahi patti banti hai.
 
 ## Users
 
@@ -119,6 +121,9 @@ Panel mein login ke baad har kaam par "another site" wala error aaye to `PROXIES
 | Kya | Kahan |
 | --- | --- |
 | Design | `assets/css/site.css` |
-| Animations, 3D deewar | `assets/js/main.js`, `assets/js/wall.js` |
+| Animations | `assets/js/main.js`, `assets/js/crumple.js` |
+| 3D dummy | `assets/js/dummy.js`, `assets/js/hero.js` |
+| Services aur Crash test ke demo | `assets/js/demos.js` |
+| Shuru ka likha hua | `data/starter.js` |
 | Hisson ki list | `src/blocks.js`, `views/blocks/` |
 | Panel | `assets/admin/`, `views/admin/` |

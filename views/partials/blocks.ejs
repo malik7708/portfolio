@@ -1,2 +1,2 @@
-<% list.forEach((block) => { if ((block.hidden && !locals.edit) || !known(block.type)) return; %><%- include(`../blocks/${block.type}`, { b: block.data, id: block.id, ...toolsFor(block, Boolean(locals.edit)) }) %>
+<% const top = list.find((x) => !x.hidden); list.forEach((block) => { if ((block.hidden && !locals.edit) || !known(block.type)) return; %><%- include(`../blocks/${block.type}`, { b: block.data, id: block.id, heads: block === top && Boolean(locals.lead), ...toolsFor(block, Boolean(locals.edit)) }) %>
 <% }) %>

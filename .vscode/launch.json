@@ -1,6 +1,6 @@
 {
   "version": "0.2.0",
   "configurations": [
-    { "name": "Run Pakka", "type": "node", "request": "launch", "program": "${workspaceFolder}/server.js", "args": ["--dev"], "console": "integratedTerminal" }
+    { "name": "Run the site", "type": "node", "request": "launch", "program": "${workspaceFolder}/server.js", "args": ["--dev"], "console": "integratedTerminal" }
   ]
 }

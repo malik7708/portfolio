@@ -1,10 +1,27 @@
 <% let list = projects.filter((p) => b.source === 'all' || Boolean(p.featured) === (b.source === 'featured')); if (b.limit) list = list.slice(0, b.limit); %>
-<% if (b.look === 'grid') { %>
+<% if (b.look === 'bands') { %>
+<section <%- at('bands') %>>
+  <% if (b.heading || edit) { %><div class="bands-head"><%- big('heading', b.heading, { tag: heads ? 'h1' : 'h2', wide: 7.4, tall: 3.9, placeholder: 'Heading (hidden when empty)', classes: 'crumple' }) %></div><% } else { %><h2 class="sr">Projects</h2><% } %>
+  <ul style="--n:<%= list.length %>">
+    <% list.forEach((p, i) => { const pic = image(p.images[0]) || image(p.phone); %>
+    <li class="band tone<%= i ? '' : ' open' %><%= image(p.tablet) || image(p.phone) ? '' : ' band-pc' %>" style="--i:<%= i %>;<%= tone(p.color || '#000000') %>">
+      <a href="<%= p.path %>">
+        <span class="band-name"><%= p.title %></span>
+        <span class="band-kind"><%= p.category %></span>
+        <span class="band-text"><%= p.summary %></span>
+        <% if (pic) { %><span class="band-set"><%- include('../partials/tile', { project: p, alt: '' }) %></span><% } %>
+      </a>
+    </li>
+    <% }) %>
+  </ul>
+  <% if (!list.length && edit) { %><div class="slot">No projects match. Add one under Projects.</div><% } %>
+</section>
+<% } else if (b.look === 'grid') { %>
 <section <%- at('work') %>>
-  <% if (b.heading || edit) { %><h2 class="big work-heading"<%- ed('heading', 'Heading (hidden when empty)') %>><%= b.heading %></h2><% } else { %><h2 class="sr">Projects</h2><% } %>
-  <% const odd = list.length % 2; list.forEach((p, i) => { const full = odd && !i, narrow = !full && [1, 2].includes((i - odd) % 4); %>
-  <a class="project<%= full ? ' full' : narrow ? ' narrow' : '' %>" href="<%= p.path %>">
-    <%- include('../partials/tile', { project: p, narrow, full }) %>
+  <% if (b.heading || edit) { %><div class="work-heading"><%- big('heading', b.heading, { wide: 9, tall: 5, most: 120, placeholder: 'Heading (hidden when empty)' }) %></div><% } else { %><h2 class="sr">Projects</h2><% } %>
+  <% list.forEach((p) => { %>
+  <a class="project tone" style="<%= tone(p.color || '#000000') %>" href="<%= p.path %>">
+    <%- include('../partials/tile', { project: p }) %>
     <h3><%= p.title %></h3>
     <p><%= p.category %></p>
   </a>
@@ -14,13 +31,6 @@
 <% } else { %>
 <section <%- at('row tools') %>>
   <h2<%- ed('heading', 'Heading') %>><%= b.heading %></h2>
-  <ul>
-    <% list.forEach((p) => { %>
-    <li data-slug="<%= p.slug %>"><a href="<%= p.path %>"><h3><%= p.title %></h3><p><%= p.summary || p.tech.join(', ') %></p></a></li>
-    <% }) %>
-  </ul>
-  <div class="preview" aria-hidden="true">
-    <% list.filter((p) => image(p.images[0])).forEach((p) => { %><div data-for="<%= p.slug %>"><%- include('../partials/picture', { name: p.images[0], alt: '', sizes: '320px' }) %></div><% }) %>
-  </div>
+  <ul><% list.forEach((p) => { %><li><a href="<%= p.path %>"><h3><%= p.title %></h3><p><%= p.summary || p.tech.join(', ') %></p></a></li><% }) %></ul>
 </section>
 <% } %>

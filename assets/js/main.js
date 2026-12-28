@@ -1,6 +1,7 @@
 import gsap from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import Lenis from 'lenis';
+import { joinLines, soften } from './crumple.js';
 
 const $ = (selector, el = document) => el.querySelector(selector);
 const $$ = (selector, el = document) => [...el.querySelectorAll(selector)];
@@ -30,7 +31,7 @@ document.addEventListener('click', (e) => {
   target.focus({ preventScroll: true });
 });
 
-/* Header: slides away going down, returns going up */
+/* Header: slides away going down, returns going up, and matches the color under it */
 const top = $('.top');
 const menu = $('.menu-button');
 function setMenu(open) {
@@ -44,60 +45,117 @@ menu.addEventListener('click', () => setMenu(!top.classList.contains('open')));
 document.addEventListener('keydown', (e) => {
   if (e.key === 'Escape' && top.classList.contains('open')) { setMenu(false); menu.focus(); }
 });
+const tones = $$('main .tone');
+let tone = null;
+function matchColor() {
+  const under = tones.findLast((el) => { const r = el.getBoundingClientRect(); return r.top <= 32 && r.bottom > 32; }) || null;
+  if (under === tone) return;
+  tone = under;
+  for (const [mine, theirs] of [['--bar', '--bg'], ['--bar-ink', '--ink']]) if (under) top.style.setProperty(mine, under.style.getPropertyValue(theirs)); else top.style.removeProperty(mine);
+}
 let lastY = scrollY;
 addEventListener('scroll', () => {
   const y = scrollY;
+  matchColor();
   if (Math.abs(y - lastY) < 6) return;
-  top.classList.toggle('away', y > lastY && y > innerHeight * 0.5);
-  top.classList.toggle('solid', y > innerHeight * 0.85);
+  top.classList.toggle('away', y > lastY && y > innerHeight * 0.4);
+  top.classList.toggle('solid', y > innerHeight * 0.5 && !$('.stack'));
   lastY = y;
 }, { passive: true });
+matchColor();
 top.addEventListener('focusin', () => top.classList.remove('away'));
 
-/* Lights: one switch for the whole site, remembered in a cookie the server reads */
-const root = document.documentElement;
-const saved = document.cookie.match(/(?:^|; )lights=(on|off)/)?.[1] || root.dataset.lights;
-root.dataset.lights = saved;
-let wall = null;
-function setLights(value, remember = true) {
-  root.dataset.lights = value;
-  for (const b of $$('.lights')) b.textContent = value === 'on' ? 'Lights off' : 'Lights on';
-  const tint = $('meta[name="theme-color"]');
-  tint.content = value === 'on' ? tint.dataset.on : tint.dataset.off;
-  if (remember) document.cookie = `lights=${value}; path=/; max-age=31536000; samesite=lax`;
-  wall?.lights(value === 'on');
-}
-if ($('.lights')) setLights(saved, false);
-for (const b of $$('.lights')) b.addEventListener('click', () => setLights(root.dataset.lights === 'on' ? 'off' : 'on'));
-
-/* Hero wall: loaded after the text is on screen */
-const canvas = $('.hero canvas');
-if (canvas) {
+/* The crash test dummy: loaded after the headline is on screen */
+for (const hero of $$('.hero')) {
+  if (!$('canvas', hero)) continue;
   const start = async () => {
-    const { word } = canvas.dataset;
-    // The small Urdu file only holds پکا; other Urdu words use the full one.
-    const urdu = /^[پکا\s]*$/.test(word) ? 'Nastaliq' : '"Nastaliq Full"';
-    const family = `${urdu}, Schibsted, serif`;
-    const [{ createWall }] = await Promise.all([import('./wall.js'), document.fonts.load(`500 100px ${urdu}`, word), document.fonts.load('500 100px Schibsted', word)]);
-    try { wall = createWall(canvas, { word, family, dark: root.dataset.lights === 'off', calm }); } catch (err) { console.error(err); }
-    if (!wall) { canvas.closest('.hero').classList.add('plain'); return; }
-    canvas.classList.add('ready');
-    const knock = $('.knock');
-    if (!calm && knock) {
-      knock.hidden = false;
-      knock.addEventListener('click', async () => {
-        if (knock.getAttribute('aria-disabled')) return;
-        knock.setAttribute('aria-disabled', 'true');
-        knock.textContent = 'Rebuilding it';
-        await wall.knockDown();
-        knock.removeAttribute('aria-disabled');
-        knock.textContent = 'Break it again';
-      });
+    const [{ startHero }] = await Promise.all([import('./hero.js'), document.fonts.ready]);
+    let dummy = null;
+    try { dummy = startHero(hero, calm); } catch (err) { console.error(err); }
+    if (!dummy || calm) return;
+    if (hero.dataset.pose === 'throw') {
+      const again = Object.assign(document.createElement('button'), { type: 'button', className: 'under', textContent: 'Throw it again' });
+      again.addEventListener('click', () => dummy.throwAgain());
+      ($('.acts', hero) || $('.hero-foot', hero)).append(again);
     }
-    if (!calm) ScrollTrigger.create({ trigger: '.hero', start: 'top top', end: 'bottom top', onUpdate: (t) => wall.scroll(t.progress) });
+    if (hero.dataset.pose === 'hang' && lenis) lenis.on('scroll', ({ velocity }) => dummy.push(velocity * 0.25));
   };
-  requestAnimationFrame(() => setTimeout(start, 0));
+  requestAnimationFrame(() => setTimeout(start, 350));
 }
+if (!calm && matchMedia('(hover: hover)').matches) for (const name of $$('.soft')) soften(name);
+
+/* Color panels: the next one crushes the one before it against the top of the window */
+if (!calm) for (const stack of $$('.stack')) {
+  const panels = [...stack.children].filter((el) => el.matches('.panel') || (el.matches('.hero') && el.nextElementSibling?.matches('.panel')));
+  const inner = panels.map((p) => p.firstElementChild);
+  const crush = () => {
+    const boxes = panels.map((p) => p.getBoundingClientRect());
+    panels.forEach((p, i) => {
+      if (i === panels.length - 1) return;
+      const left = Math.min(1, Math.max(0, (boxes[i + 1].top - boxes[i].top) / boxes[i].height));
+      inner[i].style.transform = left < 1 ? `scaleY(${left.toFixed(4)})` : '';
+      inner[i].style.visibility = left < 0.002 ? 'hidden' : '';
+    });
+  };
+  addEventListener('scroll', crush, { passive: true });
+  addEventListener('resize', crush);
+  crush();
+  // A crushed panel is still "in view" for the browser, so bring it back when a link in it gets the focus.
+  stack.addEventListener('focusin', (e) => {
+    const at = panels.findIndex((p) => p.contains(e.target));
+    if (at < 0 || !e.target.matches(':focus-visible')) return;
+    const y = stack.offsetTop + panels.slice(0, at).reduce((sum, p) => sum + p.offsetHeight, 0);
+    if (Math.abs(scrollY - y) > 4) { if (lenis) lenis.scrollTo(y, { immediate: true }); else scrollTo(0, y); }
+  });
+}
+
+/* Work: the band you point at springs open */
+if (matchMedia('(hover: hover) and (min-width: 900px)').matches) for (const list of $$('.bands ul')) {
+  const bands = [...list.children];
+  const open = (band) => { if (band && !band.classList.contains('open')) for (const b of bands) b.classList.toggle('open', b === band); };
+  list.addEventListener('pointermove', (e) => open(e.target.closest('.band')));
+  list.addEventListener('focusin', (e) => open(e.target.closest('.band')));
+  setTimeout(() => { for (const img of $$('img', list)) img.loading = 'eager'; }, 1200);
+}
+
+/* Stages: titles stretch to full width as they reach the middle of the window */
+const stages = $$('.stages .fit');
+if (stages.length && !calm) {
+  for (const el of stages) { joinLines(el); el.classList.add('squashable'); }
+  const stretch = () => {
+    const boxes = stages.map((el) => el.getBoundingClientRect());
+    stages.forEach((el, i) => {
+      const { top: y, height } = boxes[i];
+      if (y > innerHeight + 50 || y + height < -50) return;
+      const off = Math.min(1, Math.abs(y + height / 2 - innerHeight * 0.5) / (innerHeight * 0.5));
+      el.style.setProperty('--squash', (1 - 0.5 * gsap.parseEase('power1.inOut')(off)).toFixed(3));
+    });
+  };
+  addEventListener('scroll', stretch, { passive: true });
+  addEventListener('resize', stretch);
+  stretch();
+}
+
+/* Contact: what someone types is crushed until it fits the field */
+for (const input of $$('.squash')) {
+  const ruler = document.createElement('span');
+  ruler.className = 'squash';
+  Object.assign(ruler.style, { position: 'absolute', visibility: 'hidden', whiteSpace: 'pre', transition: 'none', left: '0', top: '0' });
+  ruler.setAttribute('aria-hidden', 'true');
+  const squeeze = () => {
+    ruler.textContent = input.value;
+    document.body.append(ruler);
+    const [narrow, wide] = [50, 118].map((n) => { ruler.style.setProperty('--squeeze', `${n}%`); return ruler.getBoundingClientRect().width; });
+    ruler.remove();
+    const room = input.clientWidth - 8;
+    input.style.setProperty('--squeeze', `${wide <= room ? 118 : Math.max(50, 50 + (68 * (room - narrow)) / (wide - narrow)).toFixed(1)}%`);
+  };
+  input.addEventListener('input', squeeze);
+  addEventListener('resize', squeeze);
+}
+
+/* Things to try on the Services and Crash test pages */
+if ($('[data-demo], .breaker')) import('./demos.js').then(({ startDemos }) => startDemos(calm));
 
 /* Guest view / attacker view */
 for (const inspect of $$('.inspect')) {
@@ -117,7 +175,7 @@ for (const inspect of $$('.inspect')) {
   }
 }
 
-/* Resize a site: drag the brick and let go, and it settles on the nearest screen */
+/* Resize a site: drag the handle and let go, and it settles on the nearest screen */
 for (const box of $$('.squeeze')) {
   const range = $('input', box), buttons = $$('.squeeze-sizes button', box);
   if (!range) continue;
@@ -159,68 +217,29 @@ if (!calm) {
     const words = $$('span', intro);
     gsap.fromTo(words, { '--read': '0%' }, {
       '--read': '100%', stagger: 0.1, ease: 'none',
-      scrollTrigger: { trigger: intro, start: 'top 75%', end: 'bottom 50%', scrub: 0.4 },
+      scrollTrigger: { trigger: intro, start: 'top 80%', end: 'bottom 55%', scrub: 0.4 },
     });
   }
 
-  /* Work: the tablet and the phone step out from behind the computer */
-  for (const tile of $$('.tile')) {
+  /* A project's page: the tablet and the phone jump out from behind the computer */
+  for (const tile of $$('.project-lead .tile')) {
     const pc = $('.pc', tile);
     if (!pc) continue;
     const { left, width } = pc.getBoundingClientRect();
-    const lead = Boolean(tile.closest('.case-lead'));
     for (const el of $$('.tab, .cell', tile)) {
       const box = el.getBoundingClientRect();
-      const behind = { x: (left + width / 2 - box.left - box.width / 2) * 0.62, y: -box.height * 0.18, scale: 0.86 };
-      const place = { x: 0, y: 0, scale: 1 };
-      // At the top of a project page nothing has been scrolled yet, so it plays by itself.
-      if (lead) gsap.fromTo(el, behind, { ...place, duration: 1.1, delay: 0.25, ease: 'back.out(1.4)' });
-      else gsap.fromTo(el, behind, { ...place, ease: 'power2.out', scrollTrigger: { trigger: tile, start: 'top 85%', end: 'center 55%', scrub: 0.5 } });
+      gsap.from(el, { x: (left + width / 2 - box.left - box.width / 2) * 0.62, y: -box.height * 0.18, scale: 0.8, duration: 1, delay: 0.35, ease: 'back.out(1.7)' });
     }
-  }
-
-  /* Tools: a preview follows the cursor */
-  if (matchMedia('(hover: hover) and (min-width: 900px)').matches) for (const preview of $$('.preview')) {
-    const x = gsap.quickTo(preview, 'x', { duration: 0.5, ease: 'power3' });
-    const y = gsap.quickTo(preview, 'y', { duration: 0.5, ease: 'power3' });
-    const lean = gsap.quickTo(preview, 'rotation', { duration: 0.6, ease: 'power3' });
-    const list = $('ul', preview.parentElement);
-    let shown = null;
-    gsap.set(preview, { scale: 0.6, autoAlpha: 0 });
-    list.addEventListener('pointermove', (e) => {
-      const row = e.target.closest('li');
-      const picture = row && $(`[data-for="${row.dataset.slug}"]`, preview);
-      if (picture !== shown) {
-        for (const p of preview.children) p.classList.toggle('on', p === picture);
-        gsap.to(preview, { scale: picture ? 1 : 0.6, autoAlpha: picture ? 1 : 0, duration: 0.35, ease: 'power3.out', overwrite: 'auto' });
-        shown = picture;
-      }
-      // Stays in the empty column on the left, so it never covers the text.
-      const edge = list.getBoundingClientRect().left - preview.offsetWidth - 48;
-      x(edge + (e.clientX / innerWidth - 1) * 40); y(e.clientY - preview.offsetHeight / 2); lean(gsap.utils.clamp(-4, 4, e.movementX * 0.4));
-    });
-    list.addEventListener('pointerleave', () => { shown = null; gsap.to(preview, { scale: 0.6, autoAlpha: 0, duration: 0.25, overwrite: 'auto' }); });
   }
 }
 
-/* Page changes: the clicked picture grows into the project page; pages load on hover */
+/* Pages load as soon as someone points at a link, so changing pages feels instant */
 const fetched = new Set([location.href]);
 document.addEventListener('pointerover', (e) => {
-  const link = e.target.closest('a[href^="/work/"]');
-  if (!link || fetched.has(link.href)) return;
+  const link = e.target.closest('a[href^="/"]');
+  if (!link || link.target || fetched.has(link.href) || /^\/(admin|files|img)\b/.test(link.pathname)) return;
   fetched.add(link.href);
   document.head.append(Object.assign(document.createElement('link'), { rel: 'prefetch', href: link.href }));
-});
-document.addEventListener('click', (e) => {
-  const link = e.target.closest('a[href^="/work/"]');
-  if (!link || e.ctrlKey || e.metaKey || e.shiftKey) return;
-  $('.case-lead')?.style.setProperty('view-transition-name', 'none');
-  const tile = $('.tile', link);
-  if (tile) tile.style.viewTransitionName = 'tile';
-});
-addEventListener('pageshow', (e) => {
-  if (!e.persisted) return;
-  for (const el of $$('[style*="view-transition-name"]')) el.style.viewTransitionName = '';
 });
 
 /* Contact and comment forms */
@@ -246,7 +265,7 @@ for (const form of $$('.send-form')) {
         body: JSON.stringify(Object.fromEntries(new FormData(form))),
       });
       const reply = await res.json();
-      if (res.ok) { form.reset(); status.textContent = form.dataset.thanks; }
+      if (res.ok) { form.reset(); form.classList.add('sent'); status.textContent = form.dataset.thanks; }
       else if (reply.errors && Object.keys(reply.errors).length) showErrors(reply.errors);
       else status.textContent = reply.error;
     } catch {

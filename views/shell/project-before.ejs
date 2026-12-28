@@ -1,13 +1,14 @@
-<section class="case-head">
-  <h1 class="big" dir="auto"<%- locals.edit ? ' data-entry="title" data-placeholder="Project name"' : '' %>><%= project.title %></h1>
-  <div>
-    <% if (project.summary || locals.edit) { %><p class="lines" dir="auto"<%- locals.edit ? ' data-entry="excerpt" data-placeholder="What it is, in one or two sentences"' : '' %>><%= project.summary %></p><% } %>
-    <% if (project.live_url) { %><a class="go" href="<%= project.live_url %>" target="_blank" rel="noopener">Visit live site</a><% } %>
-    <% if (site.showCode && project.repo_url) { %><a class="go" href="<%= project.repo_url %>" target="_blank" rel="noopener">View code</a><% } %>
+<% const mark = locals.edit ? ' data-entry="title" data-placeholder="Project name"' : ''; %>
+<section class="project-head">
+  <%- headline(project.title, { tag: 'h1', wide: 6.4, tall: 3.8, mark, classes: 'crumple' }) %>
+  <div class="project-intro">
+    <% if (project.summary || locals.edit) { %><p class="lines"<%- locals.edit ? ' data-entry="excerpt" data-placeholder="What it is, in one or two sentences"' : '' %>><%= project.summary %></p><% } %>
+    <% if (project.live_url || (site.showCode && project.repo_url)) { %><p class="acts"><% if (project.live_url) { %><a class="btn" href="<%= project.live_url %>" target="_blank" rel="noopener">Visit the live site</a><% } %>
+    <% if (site.showCode && project.repo_url) { %><a class="under" href="<%= project.repo_url %>" target="_blank" rel="noopener">View the code</a><% } %></p><% } %>
   </div>
+  <% if (image(project.images[0]) || image(project.phone)) { %><div class="project-lead"><%- include('../partials/tile', { project, alt: `${project.title}, main screen`, eager: true }) %></div><% } %>
 </section>
-<% if (image(project.images[0]) || image(project.phone)) { %><div class="case-lead"><%- include('../partials/tile', { project, alt: `${project.title}, main screen`, eager: true }) %></div><% } %>
-<% if (project.features.length || project.tech.length) { %><section class="row case-facts">
+<% if (project.features.length || project.tech.length) { %><section class="facts">
   <% if (project.features.length) { %><h2>What it does</h2><ul><% project.features.forEach((f) => { %><li><%= f %></li><% }) %></ul><% } %>
   <% if (project.tech.length) { %><h2>Built with</h2><p><%= project.tech.join(', ') %></p><% } %>
 </section><% } %>

@@ -93,11 +93,11 @@ export function cleanMeta(type, meta = {}) {
   if (type === 'project') {
     return {
       category: plain(meta.category, 80), tech: lines(meta.tech, 30), features: lines(meta.features, 30),
-      live_url: webAddress(meta.live_url), repo_url: webAddress(meta.repo_url),
+      color: color(meta.color, ''), live_url: webAddress(meta.live_url), repo_url: webAddress(meta.repo_url),
       images: (Array.isArray(meta.images) ? meta.images : []).map(mediaName).filter(Boolean).slice(0, 40),
       tablet: mediaName(meta.tablet), phone: mediaName(meta.phone), featured: meta.featured === true, source: meta.source === 'github' ? 'github' : '',
     };
   }
-  if (type === 'post') return { comments: meta.comments !== false, showImage: meta.showImage !== false };
-  return { bare: meta.bare === true };
+  if (type === 'post') return { comments: meta.comments !== false, showImage: meta.showImage !== false, color: color(meta.color, '') };
+  return { bare: meta.bare === true, color: color(meta.color, '') };
 }

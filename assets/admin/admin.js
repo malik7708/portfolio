@@ -1,7 +1,7 @@
 // Runs the panel's screens.
 import Sortable from 'sortablejs';
 import { groups } from '../../src/settings.js';
-import { contrast } from '../../src/theme.js';
+import { contrast, inkOn } from '../../src/theme.js';
 import { library, pickMedia } from './library.js';
 import { $, $$, api, ask, complain, dialog, formDialog, h, icon, iconButton, linkInput, makeForm, setLights, toast } from './ui.js';
 
@@ -66,7 +66,7 @@ for (const button of $$('[data-quick]')) button.addEventListener('click', () => 
     done('Saved');
   });
 });
-for (const box of $$('[data-featured]')) box.addEventListener('change', async () => { try { await api('PATCH', `/entries/${box.closest('tr').dataset.id}`, { featured: box.checked }); toast(box.checked ? 'Shown large on the homepage' : 'Moved to the short list'); } catch (err) { box.checked = !box.checked; complain(err); } });
+for (const box of $$('[data-featured]')) box.addEventListener('change', async () => { try { await api('PATCH', `/entries/${box.closest('tr').dataset.id}`, { featured: box.checked }); toast(box.checked ? 'Featured' : 'No longer featured'); } catch (err) { box.checked = !box.checked; complain(err); } });
 const ordered = $('[data-order]');
 if (ordered) Sortable.create($('tbody', ordered), { handle: '.grip', animation: 150, onEnd: async () => { try { await api('POST', ordered.dataset.order, { ids: $$('tbody tr', ordered).map((r) => Number(r.dataset.id)) }); toast('Order saved'); } catch (err) { complain(err); } } });
 for (const button of $$('[data-remove]')) button.addEventListener('click', async () => { if (!(await ask(button.dataset.ask))) return; try { await api('DELETE', button.dataset.remove); done('Deleted'); } catch (err) { complain(err); } });
@@ -147,15 +147,12 @@ if (settings) {
 
 function looks(value) {
   const box = h('aside', { class: 'looks' });
-  const sample = (title, paper, ink, accent) => {
-    const low = [contrast(ink, paper) < 7 && 'Text is hard to read on this background.', contrast(accent, paper) < 3 && 'The accent is hard to see on this background.'].filter(Boolean);
-    return h('div', {}, h('div', { class: 'sample', style: `background:${paper};color:${ink}` }, h('strong', {}, 'Websites that hold up'), h('span', { class: 'sample-go', style: `--brick:${accent}` }, 'Start a project')), h('p', { class: low.length ? 'wrong' : 'soft' }, low.join(' ') || `${title}: easy to read.`));
+  box.draw = () => {
+    const ink = inkOn(value.paper, value.ink), low = contrast(ink, value.paper) < 7;
+    box.replaceChildren(h('div', { class: 'sample', style: `background:${value.paper};color:${ink}` }, h('strong', {}, 'Websites, crash-tested'), h('span', { class: 'sample-go', style: `background:${ink};color:${value.paper}` }, 'Start a project')),
+      h('p', { class: low ? 'wrong' : 'soft' }, low ? 'Text is hard to read on this background.' : 'Easy to read.'),
+      h('p', { class: 'soft' }, 'To color one page, open it and choose Page color.'));
   };
-  box.draw = () => box.replaceChildren(sample('Lights on', value.paper, value.ink, value.accent), sample('Lights off', value.paperDark, value.inkDark, value.accentDark),
-    h('button', { type: 'button', class: 'btn', onclick: () => {
-      const start = { accent: '#b9371f', paper: '#e9eaeb', ink: '#000000', accentDark: '#cf4a30', paperDark: '#0d0d0d', inkDark: '#f1f1f0' };
-      for (const [key, color] of Object.entries(start)) { value[key] = color; const input = $$('.color input[type="color"]', settings)[Object.keys(start).indexOf(key)]; input.value = color; input.dispatchEvent(new Event('input')); }
-    } }, 'Use the original colours'));
   return box;
 }
 function snippet(value) {

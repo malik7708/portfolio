@@ -1,0 +1,9 @@
+<div class="orders" data-demo="orders">
+  <p class="demo-hint">You’re the kitchen. Click an order to move it along.</p>
+  <ul>
+    <% [['Table 4', 'Margherita, 2 lemonades', 31], ['Table 9', 'BBQ chicken, garlic bread', 42], ['Table 2', 'Pepperoni, side salad', 36]].forEach(([table, food, price]) => { %>
+    <li><button type="button" data-price="<%= price %>" data-step="0"><strong><%= table %></strong><span><%= food %></span><em>New</em></button></li>
+    <% }) %>
+  </ul>
+  <p class="orders-sum"><span>Paid tonight</span><output>$0</output></p>
+</div>

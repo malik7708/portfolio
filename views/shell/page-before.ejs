@@ -1,3 +1,3 @@
-<% const first = entry.blocks.find((b) => !b.hidden); if (!entry.meta.bare && !['hero', 'banner'].includes(first?.type)) { %>
-<section class="case-head"><h1 class="big" dir="auto"<%- locals.edit ? ' data-entry="title" data-placeholder="Title"' : '' %>><%= entry.title %></h1></section>
+<% const first = entry.blocks.find((b) => !b.hidden); if (!entry.meta.bare && !['hero', 'banner', 'work', 'contact', 'panel'].includes(first?.type)) { const mark = locals.edit ? ' data-entry="title" data-placeholder="Title"' : ''; %>
+<section class="page-head"><%- headline(entry.title, { tag: 'h1', wide: 8, tall: 4.4, most: 130, mark }) %></section>
 <% } %>

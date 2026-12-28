@@ -4,7 +4,7 @@
 
 <section class="visits">
   <div class="visits-head"><h2>Visits in the last 30 days</h2><p><strong><%= total.toLocaleString('en') %></strong><% if (before) { const change = Math.round(((total - before) / before) * 100); %> <span><%= change >= 0 ? `${change}% more` : `${-change}% fewer` %> than the 30 days before</span><% } %></p></div>
-  <% const most = Math.max(4, ...days.map((d) => d.hits)); const day = (d) => d.toLocaleDateString('en-GB', { day: 'numeric', month: 'short', timeZone: 'UTC' }); %>
+  <% const most = Math.max(4, ...days.map((d) => d.hits)); const day = (d) => d.toLocaleDateString('en-US', { day: 'numeric', month: 'short', timeZone: 'UTC' }); %>
   <div class="chart" role="img" aria-label="Bar chart of visits per day. The table below has the same numbers.">
     <span class="chart-top"><%= most %></span>
     <% days.forEach((d) => { %><div class="col" data-tip="<%= day(d.date) %>: <%= d.hits %> <%= d.hits === 1 ? 'visit' : 'visits' %>"><i style="height:<%= (d.hits / most) * 100 %>%"></i></div><% }) %>

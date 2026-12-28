@@ -103,7 +103,7 @@ export function check(page, { host = '', usedBy = [], titleWidth } = {}) {
     const without = c.images.filter((alt) => !alt).length;
     say(seo, 'alt', without ? 'bad' : 'good', without ? `${without} of ${c.images.length} pictures have no description. Add alt text in Media.` : 'Every picture has a description.');
   } else if (page.type === 'post') say(seo, 'images', 'ok', 'Add a picture.');
-  if (c.headings.filter((h) => h.level === 1).length > (page.type === 'page' ? 1 : 0)) say(seo, 'h1', 'bad', 'There is more than one main title. Keep one Page heading or Brick wall section.');
+  if (c.headings.filter((h) => h.level === 1).length > (page.type === 'page' ? 1 : 0)) say(seo, 'h1', 'bad', 'There is more than one main title. Keep one Page heading or Headline section.');
 
   const sentences = texts.flatMap(sentencesOf);
   if (words.length >= 30 && sentences.length) {

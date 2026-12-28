@@ -29,6 +29,8 @@ function organisation(base) {
 function crumbs(e) {
   const { titles } = now().settings;
   const trail = [{ name: 'Home', path: '/' }];
+  const work = e.type === 'project' && now().paths.get('/work');
+  if (work && isLive(work)) trail.push({ name: work.title, path: work.path });
   if (e.type === 'post') trail.push({ name: titles.blogTitle, path: '/blog' });
   if (e.type === 'page') {
     const up = [];
@@ -51,10 +53,10 @@ export function headFor(req, { entry = null, title = '', description = '', path 
   const picture = image(entry && pictureOf(entry)) || image(titles.shareImage);
   const hide = noindex || seo.noindex || search.discourage;
   const graph = [organisation(base), {
-    '@type': 'WebSite', '@id': `${base}/#website`, url: `${base}/`, name: general.name, publisher: { '@id': `${base}/#organization` }, inLanguage: general.language,
+    '@type': 'WebSite', '@id': `${base}/#website`, url: `${base}/`, name: general.name, publisher: { '@id': `${base}/#organization` }, inLanguage: 'en-US',
     potentialAction: { '@type': 'SearchAction', target: `${base}/search?q={search_term_string}`, 'query-input': 'required name=search_term_string' },
   }];
-  const page = { '@type': 'WebPage', '@id': url, url, name: pageTitle, description: about, isPartOf: { '@id': `${base}/#website` }, inLanguage: general.language };
+  const page = { '@type': 'WebPage', '@id': url, url, name: pageTitle, description: about, isPartOf: { '@id': `${base}/#website` }, inLanguage: 'en-US' };
   if (entry) {
     const type = seo.schema || (entry.type === 'post' ? 'BlogPosting' : entry.type === 'project' ? 'CreativeWork' : 'WebPage');
     if (/Page$/.test(type)) page['@type'] = type;
@@ -77,7 +79,7 @@ export function headFor(req, { entry = null, title = '', description = '', path 
     robots: [hide ? 'noindex' : 'index', seo.nofollow || search.discourage ? 'nofollow' : 'follow', ...(hide ? [] : ['max-image-preview:large'])].join(', '),
     og: {
       'og:type': entry?.type === 'post' ? 'article' : 'website', 'og:site_name': general.name, 'og:title': seo.shareTitle || pageTitle, 'og:description': seo.shareText || about, 'og:url': canonical,
-      'og:image': picture ? `${base}/img/${encodeURIComponent(picture.name)}-share.jpg` : `${base}/share.jpg`, 'og:image:width': '1200', 'og:image:height': '630', 'og:locale': general.language === 'ur' ? 'ur_PK' : 'en_US',
+      'og:image': picture ? `${base}/img/${encodeURIComponent(picture.name)}-share.jpg` : `${base}/share.jpg`, 'og:image:width': '1200', 'og:image:height': '630', 'og:locale': 'en_US',
       ...(entry?.type === 'post' && { 'article:published_time': entry.published_at?.toISOString(), 'article:modified_time': entry.updated_at?.toISOString() }),
     },
     names: {

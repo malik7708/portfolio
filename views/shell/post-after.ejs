@@ -2,4 +2,4 @@
 <section class="row"><h2>Tags</h2><p class="tags"><% tags.forEach((t) => { %><a href="<%= t.path %>"><%= t.name %></a> <% }) %></p></section>
 <% } %>
 <% if (locals.comments) { %><%- include('../partials/comments') %><% } %>
-<% if (following) { %><a class="case-next" href="<%= following.path %>"><span>Next post</span><strong class="big" dir="auto"><%= following.title %></strong></a><% } %>
+<% if (following) { %><a class="next" href="<%= following.path %>"><span>Next post</span><%- headline(following.title, { tag: 'strong', wide: 10, tall: 5.5, most: 120 }) %></a><% } %>

@@ -1,5 +1,5 @@
 <section <%- at('attack') %>>
-  <h2 class="big lines"<%- ed('title', 'Title') %>><%= b.title %></h2>
+  <%- big('title', b.title, { wide: 9.5, tall: 5, most: 130 }) %>
   <% if (!image(b.image) && edit) { %><button type="button" class="slot" data-pick="image">Choose a picture</button><% } %>
   <div class="inspect">
     <% if (image(b.image)) { %><%- include('../partials/picture', { name: b.image, sizes: '94vw' }) %><% } %>
